@@ -1,6 +1,6 @@
 # Build, test and release Vocaluxe (replaces appveyor.yml)
 #
-# - pull requests:          build + test x64/x86, ZIPs as workflow artifacts
+# - pull requests:          build + test x64/x86, ZIPs (with the .NET runtime included) as workflow artifacts
 #                           (installer only with "[build installer]" in the latest commit message)
 # - push to develop:        + installers, "Nightly" tag/release is moved to this commit
 # - push of any other tag:  + GitHub release for that tag (prerelease if the tag contains alpha/beta/rc)
@@ -185,6 +185,36 @@ jobs:
           $exclude | ForEach-Object { Write-Host "Excluded: $_" }
           $exclude | Set-Content -Encoding utf8 ../zip-exclude.txt
           7z a "../dist/$Env:ZIP" * '-x@../zip-exclude.txt'
+          Pop-Location
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+
+      - name: Add .NET runtime to ZIP
+        shell: pwsh
+        env:
+          ZIP: ${{ steps.vars.outputs.zip }}
+          ARCH: ${{ matrix.platform }}
+        run: |
+          $stage = Join-Path $Env:RUNNER_TEMP 'portable'
+          $publish = Join-Path $Env:RUNNER_TEMP 'publish'
+          New-Item -ItemType Directory -Force $stage | Out-Null
+          msbuild Vocaluxe/Vocaluxe.csproj /t:Publish /nologo /verbosity:minimal /p:NoBuild=true /p:PortableRuntime=true `
+              "/p:Configuration=$Env:BUILD_CONFIGURATION" "/p:Platform=$Env:ARCH" "/p:PublishDir=$publish\"
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          Copy-Item (Join-Path $publish 'Vocaluxe.exe') $stage
+
+          $releases = Invoke-RestMethod 'https://builds.dotnet.microsoft.com/dotnet/release-metadata/10.0/releases.json'
+          $runtime = $releases.releases[0].'aspnetcore-runtime'
+          $file = $runtime.files | Where-Object name -eq "aspnetcore-runtime-win-$Env:ARCH.zip" | Select-Object -First 1
+          if (-not $file) { throw "No ASP.NET Core runtime $($runtime.version) for win-$Env:ARCH found" }
+          Write-Host "ASP.NET Core runtime: $($runtime.version)"
+          $archive = Join-Path $Env:RUNNER_TEMP 'aspnetcore-runtime.zip'
+          Invoke-WebRequest $file.url -OutFile $archive
+          if ((Get-FileHash $archive -Algorithm SHA512).Hash -ne $file.hash) { throw 'Hash of the ASP.NET Core runtime does not match' }
+          7z x -y "-o$(Join-Path $stage 'dotnet')" $archive
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+
+          Push-Location $stage
+          7z a "$Env:GITHUB_WORKSPACE/dist/$Env:ZIP" *
           Pop-Location
           if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
 
