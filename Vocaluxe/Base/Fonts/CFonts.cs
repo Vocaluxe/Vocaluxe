@@ -179,6 +179,11 @@ namespace Vocaluxe.Base.Fonts
             return _GetFontStyle(font).GetTypeface();
         }
 
+        public static SKTypeface GetTypeface(CFont font, char chr)
+        {
+            return _GetFontStyle(font).GetTypeface(chr);
+        }
+
         public static float GetOutlineSize(CFont font)
         {
             return _FontFamilies[_GetFontIndex(font.Name)].Outline;
