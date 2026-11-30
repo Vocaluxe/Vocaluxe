@@ -32,7 +32,7 @@
     <Compile Remove="Animations\**" />
     <Compile Remove="Base\Font\**" />
     <None Remove="Animations\**;Base\Font\**" />
-    <Compile Remove="Lib\Draw\CDirect3D.cs;Lib\Sound\Record\NAudio\CNAudioRecord.cs;Lib\Webcam\CAForgeNet.cs" Condition="'$(IsWindowsConfig)' != 'true'" />
+    <Compile Remove="Lib\Draw\CDirect3D.cs;Lib\Sound\Record\NAudio\CNAudioRecord.cs" Condition="'$(IsWindowsConfig)' != 'true'" />
   </ItemGroup>
 
   <ItemGroup>
@@ -53,8 +53,6 @@
     <PackageReference Include="vocaluxe.dependencies.gstreamersharp" Version="1.0.1" />
     <PackageReference Include="vocaluxe.dependencies.portaudiosharp" Version="1.0.3" />
     <PackageReference Include="NAudio.Wasapi" Version="3.3.0" />
-    <PackageReference Include="System.Drawing.Common" Version="10.0.14" />
-    <PackageReference Include="vocaluxe.dependencies.aforgevideo" Version="1.0.1" />
     <PackageReference Include="Vortice.D3DCompiler" Version="3.8.3" />
     <PackageReference Include="Vortice.Direct3D11" Version="3.8.3" />
     <PackageReference Include="vocaluxe.dependencies.hidapi" Version="1.0.4" />

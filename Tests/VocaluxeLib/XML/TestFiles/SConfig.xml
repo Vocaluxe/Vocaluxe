@@ -95,7 +95,7 @@
     <GpuColorConversion>TR_CONFIG_ON</GpuColorConversion>
     <DecoderThreads>0</DecoderThreads>
     <VideoDownscaleResolution>TR_CONFIG_SCALING_DISABLED</VideoDownscaleResolution>
-    <WebcamLib>AForgeNet</WebcamLib>
+    <WebcamLib>FFmpeg</WebcamLib>
     <WebcamConfig />
   </Video>
   <Record>

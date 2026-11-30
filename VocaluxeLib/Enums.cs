@@ -195,10 +195,7 @@ namespace VocaluxeLib
 
     public enum EWebcamLib
     {
-        AForgeNet,
-#if MAC
         FFmpeg
-#endif
     }
 
     public enum ERecordLib
