@@ -17,6 +17,7 @@
 
 using System;
 using System.Collections.Generic;
+using System.Linq;
 using SkiaSharp;
 using VocaluxeLib;
 using VocaluxeLib.Draw;
@@ -33,6 +34,8 @@ namespace Vocaluxe.Base.Fonts
         private readonly Dictionary<char, CGlyph> _Glyphs = new Dictionary<char, CGlyph>();
         private SKTypeface _Typeface;
         private bool _TypefaceLoaded;
+        private readonly Dictionary<char, SKTypeface> _FallbackTypefaces = new Dictionary<char, SKTypeface>();
+        private readonly Dictionary<string, SKTypeface> _FallbackFamilies = new Dictionary<string, SKTypeface>();
 
         public CFontStyle(string file, float outline, SColorF outlineColor)
         {
@@ -83,6 +86,62 @@ namespace Vocaluxe.Base.Fonts
             }
 
             return _Typeface ?? SKTypeface.Default;
+        }
+
+        public SKTypeface GetTypeface(char chr)
+        {
+            var typeface = GetTypeface();
+            if (_ContainsGlyph(typeface, chr))
+            {
+                return typeface;
+            }
+
+            lock (_FallbackTypefaces)
+            {
+                SKTypeface fallback;
+                if (!_FallbackTypefaces.TryGetValue(chr, out fallback))
+                {
+                    fallback = _FallbackFamilies.Values.FirstOrDefault(known => _ContainsGlyph(known, chr));
+                    if (fallback != null)
+                    {
+                        _FallbackTypefaces.Add(chr, fallback);
+                        return fallback;
+                    }
+
+                    fallback = SKFontManager.Default.MatchCharacter(typeface.FamilyName, typeface.FontStyle, null, chr);
+                    if (fallback != null && !_ContainsGlyph(fallback, chr))
+                    {
+                        fallback.Dispose();
+                        fallback = null;
+                    }
+
+                    if (fallback != null)
+                    {
+                        SKTypeface known;
+                        if (_FallbackFamilies.TryGetValue(fallback.FamilyName, out known))
+                        {
+                            fallback.Dispose();
+                            fallback = known;
+                        }
+                        else
+                        {
+                            _FallbackFamilies.Add(fallback.FamilyName, fallback);
+                        }
+                    }
+
+                    _FallbackTypefaces.Add(chr, fallback);
+                }
+
+                return fallback ?? typeface;
+            }
+        }
+
+        private static bool _ContainsGlyph(SKTypeface typeface, char chr)
+        {
+            using (var font = new SKFont(typeface))
+            {
+                return font.ContainsGlyph(chr);
+            }
         }
 
         public void DrawGlyph(char chr, float fontHeight, float x, float y, float z, SColorF color, bool allMonitors = true)
@@ -159,6 +218,17 @@ namespace Vocaluxe.Base.Fonts
                 {
                     _Typeface.Dispose();
                     _Typeface = null;
+                }
+
+                lock (_FallbackTypefaces)
+                {
+                    foreach (var fallback in _FallbackFamilies.Values)
+                    {
+                        fallback.Dispose();
+                    }
+
+                    _FallbackFamilies.Clear();
+                    _FallbackTypefaces.Clear();
                 }
 
                 _UnloadGlyphs();
