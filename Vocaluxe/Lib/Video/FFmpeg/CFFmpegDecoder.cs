@@ -22,6 +22,7 @@ using System.Linq;
 using System.Runtime.InteropServices;
 using FFmpeg.AutoGen.Abstractions;
 using FFmpeg.AutoGen.Bindings.DynamicallyLoaded;
+using VocaluxeLib.Log;
 
 namespace Vocaluxe.Lib.Video.FFmpeg
 {
@@ -34,6 +35,9 @@ namespace Vocaluxe.Lib.Video.FFmpeg
     sealed unsafe class CFFmpegDecoder : IDisposable
     {
         private const AVSampleFormat _OutputSampleFormat = AVSampleFormat.AV_SAMPLE_FMT_S16;
+        private const int _MaxAutoDecoderThreads = 4;
+        private const int _MaxLogRepeats = 5;
+        private const int _MaxLogMessages = 500;
 
         private static readonly AVRational _TimeBaseQ = new AVRational { num = 1, den = ffmpeg.AV_TIME_BASE };
 
@@ -64,6 +68,15 @@ namespace Vocaluxe.Lib.Video.FFmpeg
         private static readonly object _HardwareDevicesLock = new object();
         private static readonly Dictionary<AVHWDeviceType, IntPtr> _HardwareDevices = new Dictionary<AVHWDeviceType, IntPtr>();
         private static readonly HashSet<AVHWDeviceType> _FailedHardwareDevices = new HashSet<AVHWDeviceType>();
+        private static volatile bool _HardwareDecodingFailed;
+        private static readonly HashSet<string> _UnsupportedHardwareFormats = new HashSet<string>();
+        private static readonly HashSet<string> _LoggedDecoders = new HashSet<string>();
+        private static readonly Dictionary<string, int> _LogMessageCounts = new Dictionary<string, int>();
+        private static readonly av_log_set_callback_callback _LogCallback = _OnLog;
+        private bool _Opened;
+        private string _FileName;
+        private bool _SoftwareFormatChosen;
+        private bool _DecoderLogged;
 
         public bool HardwareDecoding { get; set; }
         public bool OutputYuv { get; set; }
@@ -79,6 +92,7 @@ namespace Vocaluxe.Lib.Video.FFmpeg
         public int SamplesPerSecond { get; private set; }
         public int ChannelCount { get; private set; }
         public double Timecode { get; private set; }
+        public double SeekKeyframeTime { get; private set; }
         public IntPtr Buffer { get; private set; }
         public int BufferSize { get; private set; }
 
@@ -86,7 +100,51 @@ namespace Vocaluxe.Lib.Video.FFmpeg
         {
             DynamicallyLoadedBindings.LibrariesPath = _GetLibrariesPath();
             DynamicallyLoadedBindings.Initialize();
-            ffmpeg.av_log_set_level(ffmpeg.AV_LOG_QUIET);
+            ffmpeg.av_log_set_level(ffmpeg.AV_LOG_ERROR);
+            ffmpeg.av_log_set_callback(_LogCallback);
+        }
+
+        private static void _OnLog(void* context, int level, string format, byte* arguments)
+        {
+            if (level > ffmpeg.av_log_get_level())
+            {
+                return;
+            }
+
+            try
+            {
+                const int lineSize = 1024;
+                var line = stackalloc byte[lineSize];
+                var printPrefix = 0;
+                ffmpeg.av_log_format_line(context, level, format, arguments, line, lineSize, &printPrefix);
+                var message = Marshal.PtrToStringUTF8((IntPtr)line)?.Trim();
+                if (string.IsNullOrEmpty(message))
+                {
+                    return;
+                }
+
+                int count;
+                lock (_LogMessageCounts)
+                {
+                    _LogMessageCounts.TryGetValue(message, out count);
+                    if (count > _MaxLogRepeats || (count == 0 && _LogMessageCounts.Count >= _MaxLogMessages))
+                    {
+                        return;
+                    }
+
+                    _LogMessageCounts[message] = ++count;
+                }
+
+                if (count > _MaxLogRepeats)
+                {
+                    CLog.Warning("FFmpeg: {Message} (further identical messages are suppressed)", CLog.Params(message));
+                }
+                else
+                {
+                    CLog.Warning("FFmpeg: {Message}", CLog.Params(message));
+                }
+            }
+            catch (Exception) { }
         }
 
         /// <summary>
@@ -159,6 +217,8 @@ namespace Vocaluxe.Lib.Video.FFmpeg
                     return false;
                 }
 
+                _FileName = fileName;
+                _Opened = true;
                 return true;
             }
         }
@@ -174,13 +234,19 @@ namespace Vocaluxe.Lib.Video.FFmpeg
                 return false;
             }
 
-            if (_Type == EFFmpegStreamType.Video && HardwareDecoding && stream->codecpar->codec_id == AVCodecID.AV_CODEC_ID_AV1)
+            if (_Type == EFFmpegStreamType.Video && HardwareDecoding && !_HardwareDecodingFailed && stream->codecpar->codec_id == AVCodecID.AV_CODEC_ID_AV1 &&
+                !_IsUnsupportedHardwareFormat(stream))
             {
                 var hardwareCodec = ffmpeg.avcodec_find_decoder_by_name("av1");
                 if (hardwareCodec != null && hardwareCodec != codec && _CreateCodecContext(hardwareCodec, stream) && _HardwarePixelFormat != AVPixelFormat.AV_PIX_FMT_NONE &&
                     _ProbeHardwareFrame(stream))
                 {
                     return _InitOutput(stream);
+                }
+
+                lock (_HardwareDevicesLock)
+                {
+                    _UnsupportedHardwareFormats.Add(_GetHardwareFormatKey(stream));
                 }
 
                 _FreeCodecContext();
@@ -200,11 +266,20 @@ namespace Vocaluxe.Lib.Video.FFmpeg
 
             if (_Type == EFFmpegStreamType.Video)
             {
-                _CodecContext->thread_count = Math.Max(0, DecoderThreads);
-                _CodecContext->thread_type = ffmpeg.FF_THREAD_FRAME | ffmpeg.FF_THREAD_SLICE;
-                if (HardwareDecoding)
+                if (HardwareDecoding && !_HardwareDecodingFailed && !_IsUnsupportedHardwareFormat(stream))
                 {
                     _InitHardwareDecoding(codec);
+                }
+
+                if (HardwareDeviceName != null)
+                {
+                    _CodecContext->thread_count = 1;
+                    _CodecContext->thread_type = 0;
+                }
+                else
+                {
+                    _CodecContext->thread_count = DecoderThreads > 0 ? DecoderThreads : Math.Min(Environment.ProcessorCount, _MaxAutoDecoderThreads);
+                    _CodecContext->thread_type = ffmpeg.FF_THREAD_FRAME | ffmpeg.FF_THREAD_SLICE;
                 }
             }
 
@@ -259,6 +334,21 @@ namespace Vocaluxe.Lib.Video.FFmpeg
 
             _HardwarePixelFormat = AVPixelFormat.AV_PIX_FMT_NONE;
             HardwareDeviceName = null;
+            _SoftwareFormatChosen = false;
+        }
+
+        private static string _GetHardwareFormatKey(AVStream* stream)
+        {
+            var parameters = stream->codecpar;
+            return parameters->codec_id + "/" + parameters->profile + "/" + parameters->format;
+        }
+
+        private static bool _IsUnsupportedHardwareFormat(AVStream* stream)
+        {
+            lock (_HardwareDevicesLock)
+            {
+                return _UnsupportedHardwareFormats.Contains(_GetHardwareFormatKey(stream));
+            }
         }
 
         private bool _InitOutput(AVStream* stream)
@@ -478,6 +568,7 @@ namespace Vocaluxe.Lib.Video.FFmpeg
             }
 
             HardwareDeviceName = null;
+            _SoftwareFormatChosen = fallback != AVPixelFormat.AV_PIX_FMT_NONE;
             return fallback;
         }
 
@@ -500,7 +591,28 @@ namespace Vocaluxe.Lib.Video.FFmpeg
                 if (result >= 0)
                 {
                     _UpdateTimecode();
+                    if (_SoftwareFormatChosen && _Opened && _Type == EFFmpegStreamType.Video)
+                    {
+                        if (!_ReopenWithSoftwareThreads())
+                        {
+                            return false;
+                        }
+
+                        continue;
+                    }
+
+                    _LogDecoder();
                     return true;
+                }
+
+                if (result != ffmpeg.AVERROR(ffmpeg.EAGAIN) && result != ffmpeg.AVERROR_EOF && _CanFallbackToSoftware())
+                {
+                    if (!_FallbackToSoftware())
+                    {
+                        return false;
+                    }
+
+                    continue;
                 }
 
                 if (result != ffmpeg.AVERROR(ffmpeg.EAGAIN) || _EndOfFile)
@@ -518,18 +630,113 @@ namespace Vocaluxe.Lib.Video.FFmpeg
                     }
 
                     var isOwnStream = _Packet->stream_index == _StreamIndex;
+                    var sendResult = 0;
                     if (isOwnStream)
                     {
-                        ffmpeg.avcodec_send_packet(_CodecContext, _Packet);
+                        sendResult = ffmpeg.avcodec_send_packet(_CodecContext, _Packet);
                     }
 
                     ffmpeg.av_packet_unref(_Packet);
+                    if (sendResult < 0 && sendResult != ffmpeg.AVERROR(ffmpeg.EAGAIN) && _CanFallbackToSoftware())
+                    {
+                        if (!_FallbackToSoftware())
+                        {
+                            return false;
+                        }
+
+                        break;
+                    }
+
                     if (isOwnStream)
                     {
                         break;
                     }
                 }
             }
+        }
+
+        private bool _CanFallbackToSoftware()
+        {
+            return _Opened && _Type == EFFmpegStreamType.Video && HardwareDeviceName != null;
+        }
+
+        private bool _FallbackToSoftware()
+        {
+            var deviceName = HardwareDeviceName;
+            _HardwareDecodingFailed = true;
+            if (!_ReopenInSoftware())
+            {
+                CLog.Error("Hardware video decoding ({Device}) failed for {File} and software decoding could not be started", CLog.Params(deviceName, _FileName));
+                return false;
+            }
+
+            CLog.Warning("Hardware video decoding ({Device}) failed for {File}, switched to software decoding", CLog.Params(deviceName, _FileName));
+            return true;
+        }
+
+        private bool _ReopenWithSoftwareThreads()
+        {
+            var stream = _FormatContext->streams[_StreamIndex];
+            lock (_HardwareDevicesLock)
+            {
+                _UnsupportedHardwareFormats.Add(_GetHardwareFormatKey(stream));
+            }
+
+            if (!_ReopenInSoftware())
+            {
+                CLog.Error("Software video decoding could not be started for {File}", CLog.Params(_FileName));
+                return false;
+            }
+
+            return true;
+        }
+
+        private bool _ReopenInSoftware()
+        {
+            var stream = _FormatContext->streams[_StreamIndex];
+            var timecode = Timecode;
+
+            HardwareDecoding = false;
+            _DecoderLogged = false;
+            ffmpeg.av_frame_unref(_Frame);
+            _FreeCodecContext();
+
+            var codec = ffmpeg.avcodec_find_decoder(stream->codecpar->codec_id);
+            if (codec == null || !_CreateCodecContext(codec, stream))
+            {
+                _FreeCodecContext();
+                return false;
+            }
+
+            var position = ffmpeg.av_rescale_q((long)(timecode * ffmpeg.AV_TIME_BASE), _TimeBaseQ, _TimeBase);
+            ffmpeg.av_seek_frame(_FormatContext, _StreamIndex, position, ffmpeg.AVSEEK_FLAG_BACKWARD);
+            _EndOfFile = false;
+            return true;
+        }
+
+        private void _LogDecoder()
+        {
+            if (_DecoderLogged || !_Opened || _Type != EFFmpegStreamType.Video)
+            {
+                return;
+            }
+
+            _DecoderLogged = true;
+            var parameters = _FormatContext->streams[_StreamIndex]->codecpar;
+            var codecName = ffmpeg.avcodec_get_name(parameters->codec_id);
+            var profile = ffmpeg.avcodec_profile_name(parameters->codec_id, parameters->profile) ?? "-";
+            var pixelFormat = ffmpeg.av_get_pix_fmt_name((AVPixelFormat)parameters->format) ?? "-";
+            var decoder = _Frame->hw_frames_ctx != null && HardwareDeviceName != null ? HardwareDeviceName : "software";
+            lock (_HardwareDevicesLock)
+            {
+                if (!_LoggedDecoders.Add(codecName + "/" + profile + "/" + pixelFormat + "/" + decoder))
+                {
+                    return;
+                }
+            }
+
+            CLog.Information("Video decoding: {Codec} ({Profile}, {PixelFormat}) with {Decoder}, {Threads} thread(s)",
+                CLog.Params(codecName, profile, pixelFormat, decoder, _CodecContext->thread_count));
         }
 
         private void _UpdateTimecode()
@@ -549,7 +756,7 @@ namespace Vocaluxe.Lib.Video.FFmpeg
                 ffmpeg.av_frame_unref(_TransferFrame);
                 if (ffmpeg.av_hwframe_transfer_data(_TransferFrame, frame, 0) < 0)
                 {
-                    return false;
+                    return _CanFallbackToSoftware() && _FallbackToSoftware() && _ReceiveFrame() && _ConvertVideoFrame();
                 }
 
                 frame = _TransferFrame;
@@ -678,6 +885,29 @@ namespace Vocaluxe.Lib.Video.FFmpeg
 
                 _EndOfFile = false;
                 return true;
+            }
+        }
+
+        public bool SeekToFrame(long targetMilliseconds)
+        {
+            lock (_Lock)
+            {
+                if (_CodecContext == null || !Seek(true, targetMilliseconds) || !_ReceiveFrame())
+                {
+                    return false;
+                }
+
+                SeekKeyframeTime = Timecode;
+                var target = targetMilliseconds / 1000.0 - (FramesPerSecond > 0 ? 0.5 / FramesPerSecond : 0);
+                while (Timecode < target)
+                {
+                    if (!_ReceiveFrame())
+                    {
+                        return false;
+                    }
+                }
+
+                return _Type != EFFmpegStreamType.Video || _ConvertVideoFrame();
             }
         }
 

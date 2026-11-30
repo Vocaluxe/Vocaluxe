@@ -23,6 +23,7 @@ using SkiaSharp;
 using Vocaluxe.Base;
 using VocaluxeLib;
 using VocaluxeLib.Draw;
+using VocaluxeLib.Log;
 
 namespace Vocaluxe.Lib.Draw
 {
@@ -84,6 +85,7 @@ namespace Vocaluxe.Lib.Draw
             }
 
             _BlankTexture = AddTexture(1, 1, new byte[] { 255, 255, 255, 255 });
+            CLog.Information("Renderer: Software");
             return true;
         }
 

@@ -191,6 +191,8 @@ void main()
 
             SDL3.SDL_GL_MakeCurrent(_Window, _Context);
             GL.LoadBindings(new CSdlBindingsContext());
+            CLog.Information("Renderer: OpenGL {Version} on {Renderer} ({Vendor})",
+                CLog.Params(GL.GetString(StringName.Version), GL.GetString(StringName.Renderer), GL.GetString(StringName.Vendor)));
             SDL3.SDL_GL_SetSwapInterval(CConfig.Config.Graphics.VSync == EOffOn.TR_CONFIG_ON ? 1 : 0);
 
             _NonPowerOf2TextureSupported = true;

@@ -28,6 +28,7 @@ namespace Vocaluxe.Base.ThemeSystem
     static class CThemes
     {
         private static readonly List<CTheme> _Themes = new List<CTheme>();
+        private static readonly HashSet<string> _LoggedMissingElements = new HashSet<string>();
         public static string[] ThemeNames
         {
             get { return _Themes.Where(th => th is CBaseTheme).Select(th => th.Name).Distinct().ToArray(); }
@@ -198,6 +199,14 @@ namespace Vocaluxe.Base.ThemeSystem
 
         private static void _LogMissingElement(int partyModeId, string elType, string elName)
         {
+            lock (_LoggedMissingElements)
+            {
+                if (!_LoggedMissingElements.Add(CurrentThemes[partyModeId].CurrentSkin + "/" + elType + "/" + elName))
+                {
+                    return;
+                }
+            }
+
             CLog.Error("Skin " + CurrentThemes[partyModeId].CurrentSkin + " is missing the " + elType + " \"" + elName + "\"! Expect visual problems!");
         }
 

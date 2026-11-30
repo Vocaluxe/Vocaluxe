@@ -37,13 +37,8 @@ namespace Vocaluxe
 
         public static void AddEnvironmentPath(string path)
         {
-            var newPath = Environment.GetEnvironmentVariable("PATH") ?? string.Empty;
-            if (newPath.Length > 0)
-            {
-                newPath += Path.PathSeparator;
-            }
-
-            newPath += path;
+            var oldPath = Environment.GetEnvironmentVariable("PATH") ?? string.Empty;
+            var newPath = oldPath.Length > 0 ? path + Path.PathSeparator + oldPath : path;
 
             Environment.SetEnvironmentVariable("PATH", newPath);
         }

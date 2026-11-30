@@ -251,7 +251,7 @@ namespace Vocaluxe.Base
                 {
                     theme = xml.Deserialize<SThemeCover>(Path.Combine(folderPath, file));
                 }
-                catch (CXmlException e)
+                catch (Exception e) when (e is CXmlException || e is System.Xml.XmlException)
                 {
                     CLog.Error("Error loading cover theme " + file + ": " + e);
                     continue;
