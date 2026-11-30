@@ -45,7 +45,14 @@ namespace VocaluxeWeb.Services
             public CMeta Meta;
         }
 
-        public sealed class CForbiddenException : Exception { }
+        public sealed class CForbiddenException : Exception
+        {
+            public CForbiddenException() { }
+
+            public CForbiddenException(string message) : base(message) { }
+
+            public CForbiddenException(string message, Exception innerException) : base(message, innerException) { }
+        }
 
         private readonly IVocaluxeRemote _Remote;
         private readonly CMainThreadDispatcher _Dispatcher;

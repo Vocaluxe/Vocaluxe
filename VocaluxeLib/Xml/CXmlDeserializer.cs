@@ -99,6 +99,16 @@ namespace VocaluxeLib.Xml
         public readonly XmlNode Node;
         public readonly bool IsError;
 
+        public CXmlException() : this(null, (XmlNode)null) { }
+
+        public CXmlException(string message) : this(message, (XmlNode)null) { }
+
+        public CXmlException(string message, Exception innerException)
+            : base(message, innerException)
+        {
+            IsError = true;
+        }
+
         public CXmlException(string msg, XmlNode node, bool isError = true)
             : base(msg)
         {
@@ -123,6 +133,12 @@ namespace VocaluxeLib.Xml
     {
         public readonly SFieldInfo Field;
 
+        public CXmlMissingElementException() { }
+
+        public CXmlMissingElementException(string message) : base(message) { }
+
+        public CXmlMissingElementException(string message, Exception innerException) : base(message, innerException) { }
+
         public CXmlMissingElementException(XmlNode parent, SFieldInfo field, bool isError = true) : base("Element: " + field.Name + " is missing in %n", parent, isError)
         {
             Field = field;
@@ -132,6 +148,12 @@ namespace VocaluxeLib.Xml
     public class CXmlInvalidValueException : CXmlException
     {
         private readonly string _Value;
+
+        public CXmlInvalidValueException() { }
+
+        public CXmlInvalidValueException(string message) : base(message) { }
+
+        public CXmlInvalidValueException(string message, Exception innerException) : base(message, innerException) { }
 
         public CXmlInvalidValueException(string msg, XmlNode node, string value, bool isError = true) : base(msg, node, isError)
         {
@@ -671,7 +693,7 @@ namespace VocaluxeLib.Xml
         {
             if (reader.IsEmptyElement)
             {
-                _ErrorHandler.HandleError(new CXmlException("No content in xml!", null));
+                _ErrorHandler.HandleError(new CXmlException("No content in xml!"));
                 return (T)o;
             }
 
@@ -679,7 +701,7 @@ namespace VocaluxeLib.Xml
             xDoc.Load(reader);
             if (xDoc.DocumentElement == null)
             {
-                _ErrorHandler.HandleError(new CXmlException("Root element not found!", null));
+                _ErrorHandler.HandleError(new CXmlException("Root element not found!"));
                 return (T)o;
             }
 
