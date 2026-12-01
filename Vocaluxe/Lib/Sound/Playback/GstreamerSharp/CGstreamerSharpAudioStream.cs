@@ -25,6 +25,8 @@ namespace Vocaluxe.Lib.Sound.Playback.GstreamerSharp
 {
     class CGstreamerSharpAudioStream : CAudioStreamBase
     {
+        private const ulong _PrescanTimeout = 5UL * 1000 * 1000 * 1000;
+
         private Element _Element;
         private bool _FileOpened;
 
@@ -246,10 +248,14 @@ namespace Vocaluxe.Lib.Sound.Playback.GstreamerSharp
             _Element.Connect("about-to-finish", _OnAboutToFinish);
             _Element.SetState(State.Paused);
 
-            // Passing CLOCK_TIME_NONE here causes the pipeline to block for a long time so with
-            // prescan enabled the pipeline will wait 500ms for stream to initialize and then continue
-            // if it takes more than 500ms, duration queries will be performed asynchronously
-            var msg = _Element.Bus.TimedPopFiltered(prescan ? ulong.MaxValue : 0L, MessageType.AsyncDone | MessageType.Error);
+            // With prescan enabled the pipeline waits up to 5 s for the stream to initialize,
+            // if it takes longer, duration queries will be performed asynchronously
+            var msg = _Element.Bus.TimedPopFiltered(prescan ? _PrescanTimeout : 0L, MessageType.AsyncDone | MessageType.Error);
+            if (prescan && (msg == null || msg.Handle == IntPtr.Zero))
+            {
+                CLog.Warning("Timeout while opening {File}, continuing asynchronously", CLog.Params(_Medium));
+            }
+
             if (!_OnMessage(msg))
             {
                 _Dispose(true);

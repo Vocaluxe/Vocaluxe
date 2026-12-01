@@ -196,6 +196,39 @@ float4 PS(SPixel input) : SV_TARGET
         private readonly List<STexturedColoredVertex> _Vertices = new List<STexturedColoredVertex>();
         private readonly List<ID3D11ShaderResourceView> _VerticesTextures = new List<ID3D11ShaderResourceView>();
 
+        private void _LogAdapter()
+        {
+            try
+            {
+                using (var dxgiDevice = _Device.QueryInterface<IDXGIDevice>())
+                {
+                    IDXGIAdapter adapter;
+                    if (dxgiDevice.GetAdapter(out adapter).Failure || adapter == null)
+                    {
+                        return;
+                    }
+
+                    using (adapter)
+                    {
+                        var description = adapter.Description;
+                        var driver = "unknown";
+                        long version;
+                        if (adapter.CheckInterfaceSupport(typeof(IDXGIDevice).GUID, out version).Success)
+                        {
+                            driver = ((version >> 48) & 0xFFFF) + "." + ((version >> 32) & 0xFFFF) + "." + ((version >> 16) & 0xFFFF) + "." + (version & 0xFFFF);
+                        }
+
+                        CLog.Information("Renderer: Direct3D 11 ({FeatureLevel}) on {Adapter} (vendor {VendorId}, device {DeviceId}), driver {Driver}",
+                            CLog.Params(_Device.FeatureLevel, description.Description, description.VendorId.ToString("X4"), description.DeviceId.ToString("X4"), driver));
+                    }
+                }
+            }
+            catch (Exception e)
+            {
+                CLog.Warning("Could not read the graphics adapter: {Message}", CLog.Params(e.Message));
+            }
+        }
+
         /// <summary>
         ///     Creates a new Instance of the CDirect3D Class
         /// </summary>
@@ -222,6 +255,8 @@ float4 PS(SPixel input) : SV_TARGET
                 CLog.Fatal("Direct3D 11 is not available on this system.");
                 return;
             }
+
+            _LogAdapter();
 
             using (var factory5 = _Factory.QueryInterfaceOrNull<IDXGIFactory5>())
             {

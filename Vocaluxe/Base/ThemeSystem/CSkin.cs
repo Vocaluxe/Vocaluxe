@@ -99,7 +99,7 @@ namespace Vocaluxe.Base.ThemeSystem
             {
                 _Required = xml.Deserialize<SRequiredElements>(path);
             }
-            catch (CXmlException e)
+            catch (Exception e) when (e is CXmlException || e is System.Xml.XmlException)
             {
                 CLog.Error("Error reading required elements: " + e);
                 return false;

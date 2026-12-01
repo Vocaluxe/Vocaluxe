@@ -28,29 +28,48 @@ namespace Vocaluxe.Lib.Sound.Playback.GstreamerSharp
     {
 #if MAC
         [DllImport("libc", EntryPoint = "setenv")]
-        private static extern int _SetEnv(string name, string value, int overwrite);
+        private static extern int _SetEnvNative(string name, string value, int overwrite);
+#endif
+
+        private static void _SetEnv(string name, string value)
+        {
+#if MAC
+            _SetEnvNative(name, value, 1);
+#else
+            Environment.SetEnvironmentVariable(name, value);
+#endif
+        }
 
         /// <summary>
-        ///     Lets GStreamer use only the plugins shipped with the app bundle (libs/unmanaged/gstreamer, see MacOS/build-dependencies.sh).
-        ///     The variables must be set in the native environment, Environment.SetEnvironmentVariable is not visible to GStreamer.
+        ///     Lets GStreamer use only the plugins shipped with the program (libs/unmanaged/gstreamer*, see MacOS/build-dependencies.sh).
+        ///     On macOS the variables must be set in the native environment, Environment.SetEnvironmentVariable is not visible to GStreamer.
         /// </summary>
-        private static void _UseBundledPlugins()
+        private static void _UseBundledPlugins(string gstreamer)
         {
-            var gstreamer = Path.Combine(AppDomain.CurrentDomain.BaseDirectory, "libs", "unmanaged", "gstreamer");
             if (!Directory.Exists(gstreamer))
             {
                 return; // e.g. a development build with GStreamer from Homebrew
             }
 
-            _SetEnv("GST_PLUGIN_SYSTEM_PATH_1_0", Path.Combine(gstreamer, "lib", "gstreamer-1.0"), 1);
-            _SetEnv("GST_PLUGIN_PATH_1_0", "", 1);
-            _SetEnv("GST_PLUGIN_SCANNER_1_0", Path.Combine(gstreamer, "libexec", "gstreamer-1.0", "gst-plugin-scanner"), 1);
+            var pluginDirectory = Path.Combine(gstreamer, "lib", "gstreamer-1.0");
+            _SetEnv("GST_PLUGIN_SYSTEM_PATH_1_0", pluginDirectory);
+            _SetEnv("GST_PLUGIN_SYSTEM_PATH", pluginDirectory);
+            _SetEnv("GST_PLUGIN_PATH_1_0", "");
+            _SetEnv("GST_PLUGIN_PATH", "");
+            var scanner = Path.Combine(gstreamer, "libexec", "gstreamer-1.0", OperatingSystem.IsWindows() ? "gst-plugin-scanner.exe" : "gst-plugin-scanner");
+            if (File.Exists(scanner))
+            {
+                _SetEnv("GST_PLUGIN_SCANNER_1_0", scanner);
+                _SetEnv("GST_PLUGIN_SCANNER", scanner);
+            }
+
             // own registry: the plugin cache of another GStreamer installation must not be used
             var cache = Path.Combine(CSettings.DataFolder, "Cache");
             Directory.CreateDirectory(cache);
-            _SetEnv("GST_REGISTRY_1_0", Path.Combine(cache, "gstreamer-registry.bin"), 1);
+            var registry = Path.Combine(cache, "gstreamer-registry-" + RuntimeInformation.ProcessArchitecture.ToString().ToLowerInvariant() + ".bin");
+            _SetEnv("GST_REGISTRY_1_0", registry);
+            _SetEnv("GST_REGISTRY", registry);
         }
-#endif
 
         public override bool Init()
         {
@@ -61,19 +80,18 @@ namespace Vocaluxe.Lib.Sound.Playback.GstreamerSharp
 #if WIN
 #if ARCH_X86
             const string varName = "GSTREAMER_1_0_ROOT_X86";
+            var gstreamerDirectory = Path.Combine(AppDomain.CurrentDomain.BaseDirectory, "libs", "unmanaged", "gstreamer86");
 #endif
 #if ARCH_X64
             const string varName = "GSTREAMER_1_0_ROOT_X86_64";
+            var gstreamerDirectory = Path.Combine(AppDomain.CurrentDomain.BaseDirectory, "libs", "unmanaged", "gstreamer64");
 #endif
-            string dllDirectory;
-
-#if ARCH_X86
-            dllDirectory = Path.Combine(AppDomain.CurrentDomain.BaseDirectory, "libs\\unmanaged\\gstreamer86\\bin\\");
-#endif
-#if ARCH_X64
-            dllDirectory = Path.Combine(AppDomain.CurrentDomain.BaseDirectory, "libs\\unmanaged\\gstreamer64\\bin\\");
-#endif
-            if (!Directory.Exists(dllDirectory))
+            var dllDirectory = Path.Combine(gstreamerDirectory, "bin");
+            if (Directory.Exists(dllDirectory))
+            {
+                _UseBundledPlugins(gstreamerDirectory);
+            }
+            else
             {
                 var gstreamerEnvVar = Environment.GetEnvironmentVariable(varName, EnvironmentVariableTarget.User);
 
@@ -82,17 +100,14 @@ namespace Vocaluxe.Lib.Sound.Playback.GstreamerSharp
                     CLog.Error("Gstreamer not found! Make sure you installed it correctly and if it set the environment variable '" + varName + "'!", true);
                     return false;
                 }
-                else
-                {
-                    dllDirectory = gstreamerEnvVar + "bin\\";
-                }
-            }
 
+                dllDirectory = Path.Combine(gstreamerEnvVar, "bin");
+            }
 
             COSFunctions.AddEnvironmentPath(dllDirectory);
 #endif
 #if MAC
-            _UseBundledPlugins();
+            _UseBundledPlugins(Path.Combine(AppDomain.CurrentDomain.BaseDirectory, "libs", "unmanaged", "gstreamer"));
 #endif
             Application.Init();
 

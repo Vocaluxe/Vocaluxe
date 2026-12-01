@@ -360,6 +360,7 @@ namespace Vocaluxe
 
         private static void _CloseProgram()
         {
+            CLog.Information("Closing program");
             // Unloading in reverse order
             try
             {
@@ -488,6 +489,7 @@ namespace Vocaluxe
             }
 
             GC.Collect(); // Do a GC run here before we close logs to have finalizers run
+            CLog.Information("Program closed");
             try
             {
                 CLog.Close(); // Do this last, so we get all log entries!

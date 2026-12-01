@@ -350,9 +350,10 @@ namespace Vocaluxe.Lib.Video.FFmpeg
                 skipTime = 0;
             }
 
+            var hasFrameDecoded = false;
             try
             {
-                _Decoder.Seek(true, (Int64)(skipTime * 1000f));
+                hasFrameDecoded = _Decoder.SeekToFrame((Int64)(skipTime * 1000f));
             }
             catch (Exception e)
             {
@@ -361,7 +362,7 @@ namespace Vocaluxe.Lib.Video.FFmpeg
 
             _LastDecodedTime = skipTime;
 
-            _FrameAvailable = false;
+            _FrameAvailable = hasFrameDecoded;
         }
 
         private void _Decode()
@@ -432,13 +433,19 @@ namespace Vocaluxe.Lib.Video.FFmpeg
         private bool _DropWithSeek(float videoTime, int frameDropCount)
         {
             var hasFrameDecoded = false;
+            var position = _LastDecodedTime;
             try
             {
-                hasFrameDecoded = _Decoder.Seek(false, (long)videoTime * 1000L);
+                hasFrameDecoded = _Decoder.SeekToFrame((long)(videoTime * 1000f));
             }
             catch (Exception)
             {
                 CLog.Error("Error AcSeek " + _FileName);
+            }
+
+            if (hasFrameDecoded && _Decoder.SeekKeyframeTime <= position)
+            {
+                _DropSeekEnabled = false;
             }
 
             if (!hasFrameDecoded)
