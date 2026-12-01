@@ -36,6 +36,7 @@ namespace Vocaluxe.Lib.Video.FFmpeg
     {
         private const AVSampleFormat _OutputSampleFormat = AVSampleFormat.AV_SAMPLE_FMT_S16;
         private const int _MaxAutoDecoderThreads = 4;
+        private const int _MaxProbePackets = 100;
         private const int _MaxLogRepeats = 5;
         private const int _MaxLogMessages = 500;
 
@@ -76,6 +77,8 @@ namespace Vocaluxe.Lib.Video.FFmpeg
         private bool _Opened;
         private string _FileName;
         private bool _SoftwareFormatChosen;
+        private bool _Probing;
+        private int _ProbedPackets;
         private bool _DecoderLogged;
 
         public bool HardwareDecoding { get; set; }
@@ -303,7 +306,18 @@ namespace Vocaluxe.Lib.Video.FFmpeg
 
         private bool _ProbeHardwareFrame(AVStream* stream)
         {
-            var hardwareFrame = _ReceiveFrame() && _Frame->hw_frames_ctx != null;
+            bool hardwareFrame;
+            _Probing = true;
+            _ProbedPackets = 0;
+            try
+            {
+                hardwareFrame = _ReceiveFrame() && _Frame->hw_frames_ctx != null;
+            }
+            finally
+            {
+                _Probing = false;
+            }
+
             ffmpeg.av_frame_unref(_Frame);
             _Rewind(stream);
             ffmpeg.avcodec_flush_buffers(_CodecContext);
@@ -637,6 +651,11 @@ namespace Vocaluxe.Lib.Video.FFmpeg
                     }
 
                     ffmpeg.av_packet_unref(_Packet);
+                    if (_Probing && ((sendResult < 0 && sendResult != ffmpeg.AVERROR(ffmpeg.EAGAIN)) || (isOwnStream && ++_ProbedPackets > _MaxProbePackets)))
+                    {
+                        return false;
+                    }
+
                     if (sendResult < 0 && sendResult != ffmpeg.AVERROR(ffmpeg.EAGAIN) && _CanFallbackToSoftware())
                     {
                         if (!_FallbackToSoftware())
