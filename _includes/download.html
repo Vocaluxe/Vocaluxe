@@ -35,6 +35,13 @@
             <div class="hidden card-overlay">
               <span class="fa fa-times close-icon" aria-hidden="true"></span>
               <h3>{{currentReleaseTitle}}</h3>
+              {% assign winZip86 = nil %}
+              {% assign winZip64 = nil %}
+              {% assign winExe86 = nil %}
+              {% assign winExe64 = nil %}
+              {% assign linux86 = nil %}
+              {% assign linux64 = nil %}
+              {% assign macOS = nil %}
               {% for asset in release_nightly.assets %}
                 {% assign currentReleaseData = asset.name | remove:".zip" | remove:".exe" | split:"_" %}
                 {% assign currentReleaseFileEnding = asset.name | split:"." | last %}
@@ -52,7 +59,7 @@
                   {% assign linux86 = asset.browser_download_url %}
                 {% elsif currentReleaseOs == "Linux" and currentReleaseArch == "x64" %}
                   {% assign linux64 = asset.browser_download_url %}
-                {% elsif currentReleaseOs == "MacOS" %}
+                {% elsif currentReleaseOs == "macOS" or currentReleaseOs == "MacOS" %}
                   {% assign macOS = asset.browser_download_url %}
                 {% endif %}
               {% endfor %}
@@ -64,7 +71,7 @@
                 {% include downloadRow.html x86=winExe86 x64=winExe64 os="Windows" type="Installer" %}
               {% endif %}
               {% if macOS %}
-                {% include downloadRow.html x64=macOS os="MacOS" type="MacOS" %}
+                {% include downloadRow.html arm64=macOS os="MacOS" type="MacOS" %}
               {% endif %}
               {% if linux86 or linux64 %}
                 {% include downloadRow.html x86=linux86 x64=linux64 os="Linux" type="Linux" %}
@@ -89,6 +96,13 @@
             <div class="hidden card-overlay">
               <span class="fa fa-times close-icon" aria-hidden="true"></span>
               <h3>{{currentReleaseTitle}}</h3>
+              {% assign winZip86 = nil %}
+              {% assign winZip64 = nil %}
+              {% assign winExe86 = nil %}
+              {% assign winExe64 = nil %}
+              {% assign linux86 = nil %}
+              {% assign linux64 = nil %}
+              {% assign macOS = nil %}
               {% for asset in release_pre.assets %}
                 {% assign currentReleaseData = asset.name | remove:".zip" | remove:".exe" | split:"_" %}
                 {% assign currentReleaseFileEnding = asset.name | split:"." | last %}
@@ -106,7 +120,7 @@
                   {% assign linux86 = asset.browser_download_url %}
                 {% elsif currentReleaseOs == "Linux" and currentReleaseArch == "x64" %}
                   {% assign linux64 = asset.browser_download_url %}
-                {% elsif currentReleaseOs == "MacOS" %}
+                {% elsif currentReleaseOs == "macOS" or currentReleaseOs == "MacOS" %}
                   {% assign macOS = asset.browser_download_url %}
                 {% endif %}
               {% endfor %}
@@ -118,7 +132,7 @@
                 {% include downloadRow.html x86=winExe86 x64=winExe64 os="Windows" type="Installer" %}
               {% endif %}
               {% if macOS %}
-                {% include downloadRow.html x64=macOS os="MacOS" type="MacOS" %}
+                {% include downloadRow.html arm64=macOS os="MacOS" type="MacOS" %}
               {% endif %}
               {% if linux86 or linux64 %}
                 {% include downloadRow.html x86=linux86 x64=linux64 os="Linux" type="Linux" %}
@@ -143,6 +157,13 @@
               <div class="hidden card-overlay">
                 <span class="fa fa-times close-icon" aria-hidden="true"></span>
                 <h3>{{currentReleaseTitle}}</h3>
+                {% assign winZip86 = nil %}
+                {% assign winZip64 = nil %}
+                {% assign winExe86 = nil %}
+                {% assign winExe64 = nil %}
+                {% assign linux86 = nil %}
+                {% assign linux64 = nil %}
+                {% assign macOS = nil %}
                 {% for asset in release_stable.assets %}
                   {% assign currentReleaseData = asset.name | remove:".zip" | remove:".exe" | split:"_" %}
                   {% assign currentReleaseFileEnding = asset.name | split:"." | last %}
@@ -160,7 +181,7 @@
                     {% assign linux86 = asset.browser_download_url %}
                   {% elsif currentReleaseOs == "Linux" and currentReleaseArch == "x64" %}
                     {% assign linux64 = asset.browser_download_url %}
-                  {% elsif currentReleaseOs == "MacOS" %}
+                  {% elsif currentReleaseOs == "macOS" or currentReleaseOs == "MacOS" %}
                     {% assign macOS = asset.browser_download_url %}
                   {% endif %}
                 {% endfor %}
@@ -172,7 +193,7 @@
                   {% include downloadRow.html x86=winExe86 x64=winExe64 os="Windows" type="Installer" %}
                 {% endif %}
                 {% if macOS %}
-                  {% include downloadRow.html x64=macOS os="MacOS" type="MacOS" %}
+                  {% include downloadRow.html arm64=macOS os="MacOS" type="MacOS" %}
                 {% endif %}
                 {% if linux86 or linux64 %}
                   {% include downloadRow.html x86=linux86 x64=linux64 os="Linux" type="Linux" %}

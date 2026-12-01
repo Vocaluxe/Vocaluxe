@@ -12,12 +12,18 @@
   <span class="right">
     {% if include.x86 != nil %}
       <a href={{include.x86}}>x86</a>
-      {% if include.x64 != nil %}
+      {% if include.x64 != nil or include.arm64 != nil %}
         <span> | </span>
       {% endif %}
     {% endif %}
     {% if include.x64 != nil %}
       <a href={{include.x64}}>x64</a>
+      {% if include.arm64 != nil %}
+        <span> | </span>
+      {% endif %}
+    {% endif %}
+    {% if include.arm64 != nil %}
+      <a href={{include.arm64}}>arm64</a>
     {% endif %}
   </span>
 </p>
