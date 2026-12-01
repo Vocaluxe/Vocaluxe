@@ -1,9 +1,9 @@
 http://www.portaudio.com/
 
-Version: January 30, 2014, SVN rev 1919
+Version: PortAudio v19.7.0
 
+Windows: built from source without ASIO (VocaluxeDependencies, zips/dependencies/portaudio_x64.zip and portaudio_x86.zip)
 Files:
-x86/PortAudio.dll
-x64/PortAudio.dll
+libs/unmanaged/portaudio.dll
 
 macOS: PortAudio v19.7.0, built from source (MacOS/build-dependencies.sh)

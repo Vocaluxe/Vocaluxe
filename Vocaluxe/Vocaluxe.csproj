@@ -108,6 +108,19 @@
     <Unzip SourceFiles="$(FFmpegZipFolder)ffmpeg_$(Platform).zip" DestinationFolder="$(TargetDir)libs\unmanaged\" Condition="'$(FFmpegDownload)' == 'true'" />
   </Target>
 
+  <Target Name="portaudioAfterBuild" AfterTargets="Build" Condition="'$(IsWindowsConfig)' == 'true'">
+    <PropertyGroup>
+      <PortAudioVersion>19.7.0</PortAudioVersion>
+      <PortAudioZipAddress>https://github.com/Vocaluxe/VocaluxeDependencies/raw/master/zips/dependencies/portaudio_$(Platform).zip</PortAudioZipAddress>
+      <PortAudioZipFolder>$(MSBuildProjectDirectory)\$(IntermediateOutputPath)</PortAudioZipFolder>
+      <PortAudioZipFile>portaudio-$(PortAudioVersion)_$(Platform).zip</PortAudioZipFile>
+    </PropertyGroup>
+    <Message Text="PortAudio is missing - download started: $(PortAudioZipAddress)" Importance="normal" Condition="!Exists('$(PortAudioZipFolder)$(PortAudioZipFile)')" />
+    <DownloadFile SourceUrl="$(PortAudioZipAddress)" DestinationFolder="$(PortAudioZipFolder)" DestinationFileName="$(PortAudioZipFile)" Condition="!Exists('$(PortAudioZipFolder)$(PortAudioZipFile)')" />
+    <Unzip SourceFiles="$(PortAudioZipFolder)$(PortAudioZipFile)" DestinationFolder="$(TargetDir)libs\unmanaged\" SkipUnchangedFiles="false" />
+    <Delete Files="$(TargetDir)libs\unmanaged\portaudio.pdb" />
+  </Target>
+
   <Target Name="copyWebAppAfterBuild" AfterTargets="Build">
     <Message Text="copy the WebApp (built by VocaluxeWeb) to the Website folder" Importance="normal" />
     <ItemGroup>
