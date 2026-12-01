@@ -43,8 +43,13 @@ namespace Vocaluxe
 {
     class CLoadingException : Exception
     {
+        public CLoadingException() { }
+
         public CLoadingException(string component)
             : base("Failed to load " + component) { }
+
+        public CLoadingException(string message, Exception innerException)
+            : base(message, innerException) { }
     }
 
     static class CMainProgram

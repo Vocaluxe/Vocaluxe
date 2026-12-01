@@ -277,7 +277,7 @@ namespace Vocaluxe.Reporting
             var responseString = "";
             try
             {
-                var response = await _Client.PostAsync("https://api.github.com/gists", content);
+                var response = await _Client.PostAsync(new Uri("https://api.github.com/gists"), content);
 
                 responseString = await response.Content.ReadAsStringAsync();
             }
