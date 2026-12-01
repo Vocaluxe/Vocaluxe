@@ -29,6 +29,7 @@ namespace VocaluxeLib.Utils.Player
         private bool _VideoEnabled;
         private CVideoStream _Video;
         private CFading _VideoFading;
+        private bool _VideoFadingPending;
 
         public bool VideoEnabled
         {
@@ -119,6 +120,12 @@ namespace VocaluxeLib.Utils.Player
                     var texture = video.Texture;
                     if (texture != null)
                     {
+                        if (_VideoFadingPending)
+                        {
+                            _VideoFadingPending = false;
+                            _VideoFading = new CFading(0f, 1f, 3f);
+                        }
+
                         if (_VideoFading != null)
                         {
                             bool finished;
@@ -199,7 +206,8 @@ namespace VocaluxeLib.Utils.Player
                 }
 
                 _Video = video;
-                _VideoFading = new CFading(0f, 1f, 3f);
+                _VideoFading = null;
+                _VideoFadingPending = true;
 
                 if (IsPlaying)
                 {
