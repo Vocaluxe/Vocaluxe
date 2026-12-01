@@ -152,6 +152,34 @@ namespace Vocaluxe.Lib.Video.FFmpeg
         /// </summary>
         public static void Initialize() { }
 
+        public static void Preload(bool hardwareDecoding)
+        {
+            try
+            {
+                ffmpeg.avformat_version();
+                ffmpeg.avcodec_version();
+                ffmpeg.swscale_version();
+                ffmpeg.swresample_version();
+
+                if (hardwareDecoding)
+                {
+                    foreach (var type in _GetHardwareDeviceTypes())
+                    {
+                        var device = _GetHardwareDevice(type);
+                        if (device != null)
+                        {
+                            ffmpeg.av_buffer_unref(&device);
+                            break;
+                        }
+                    }
+                }
+            }
+            catch (Exception e)
+            {
+                CLog.Warning(e, "Could not preload FFmpeg");
+            }
+        }
+
         private static string _GetLibrariesPath()
         {
             var baseDirectory = AppDomain.CurrentDomain.BaseDirectory;
