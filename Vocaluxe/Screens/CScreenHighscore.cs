@@ -55,6 +55,7 @@ namespace Vocaluxe.Screens
         private List<SDBScoreEntry>[] _Scores;
         private List<int> _NewEntryIds;
         private int _Round;
+        private int _Pos;
         private bool _IsDuet;
         private bool _FromScreenSong = false;
 
@@ -188,6 +189,14 @@ namespace Vocaluxe.Screens
                         _LeaveScreen();
                         break;
 
+                    case Keys.Down:
+                        _ChangePos(1);
+                        break;
+
+                    case Keys.Up:
+                        _ChangePos(-1);
+                        break;
+
                     case Keys.Left:
                         _ChangeRound(-1);
                         break;
@@ -226,6 +235,7 @@ namespace Vocaluxe.Screens
                 }
             }
 
+            _ChangePos(mouseEvent.Wheel);
             return true;
         }
 
@@ -240,8 +250,9 @@ namespace Vocaluxe.Screens
 
             for (var p = 0; p < _NumEntrys; p++)
             {
-                var isEntry = p < numScores;
-                var isNew = isEntry && _IsNewEntry(_Scores[_Round][p].Id);
+                var entry = p < _NumPodium ? p : p + _Pos;
+                var isEntry = entry < numScores;
+                var isNew = isEntry && _IsNewEntry(_Scores[_Round][entry].Id);
 
                 _Texts[_TextNumber[p]].Visible = isEntry || (p < _NumPodium && numScores > 0);
                 _Texts[_TextName[p]].Visible = isEntry;
@@ -250,7 +261,7 @@ namespace Vocaluxe.Screens
                 _ParticleEffects[_ParticleEffectNew[p]].Visible = isNew;
                 _SetNewEntryStyle(p, isNew);
 
-                _Texts[_TextNumber[p]].Text = (p + 1).ToString();
+                _Texts[_TextNumber[p]].Text = (entry + 1).ToString();
 
                 if (p < _NumPodium)
                 {
@@ -262,7 +273,7 @@ namespace Vocaluxe.Screens
                     var row = p - _NumPodium;
                     _ProgressBars[_ProgressBarScore[row]].Visible = isEntry;
 
-                    var progress = isEntry ? (float)_Scores[_Round][p].Score / CSettings.MaxScore : 0f;
+                    var progress = isEntry ? (float)_Scores[_Round][entry].Score / CSettings.MaxScore : 0f;
                     if (_ProgressBars[_ProgressBarScore[row]].Progress != progress)
                     {
                         _ProgressBars[_ProgressBarScore[row]].Progress = progress;
@@ -274,11 +285,11 @@ namespace Vocaluxe.Screens
                     continue;
                 }
 
-                var name = _Scores[_Round][p].Name;
-                name += " [" + CLanguage.Translate(Enum.GetName(typeof(EGameDifficulty), _Scores[_Round][p].Difficulty)) + "]";
+                var name = _Scores[_Round][entry].Name;
+                name += " [" + CLanguage.Translate(Enum.GetName(typeof(EGameDifficulty), _Scores[_Round][entry].Difficulty)) + "]";
                 if (_IsDuet)
                 {
-                    var voiceNr = _Scores[_Round][p].VoiceNr;
+                    var voiceNr = _Scores[_Round][entry].VoiceNr;
                     string voiceName = null;
 
                     var song = _GetCurrentSong();
@@ -306,8 +317,8 @@ namespace Vocaluxe.Screens
 
                 _Texts[_TextName[p]].Text = name;
 
-                _Texts[_TextScore[p]].Text = _Scores[_Round][p].Score.ToString("D");
-                _Texts[_TextDate[p]].Text = _Scores[_Round][p].Date;
+                _Texts[_TextScore[p]].Text = _Scores[_Round][entry].Score.ToString("D");
+                _Texts[_TextDate[p]].Text = _Scores[_Round][entry].Date;
 
                 if (isNew && !_HasPlayedHighscoreSound)
                 {
@@ -325,6 +336,7 @@ namespace Vocaluxe.Screens
             _HasPlayedHighscoreSound = false;
             _PulseTimer.Restart();
             _Round = 0;
+            _Pos = 0;
             _NewEntryIds.Clear();
             _AddScoresToDB();
             _LoadScores();
@@ -419,6 +431,7 @@ namespace Vocaluxe.Screens
         private void _UpdateRound()
         {
             _IsDuet = false;
+            _Pos = 0;
             var points = CGame.GetPoints();
 
             for (var p = 0; p < _NumPodium; p++)
@@ -477,6 +490,19 @@ namespace Vocaluxe.Screens
         {
             var profile = CProfiles.GetProfiles().FirstOrDefault(pr => pr.PlayerName == playerName && pr.Avatar != null);
             return profile == null ? null : profile.Avatar.Texture;
+        }
+
+        private void _ChangePos(int num)
+        {
+            if (_Scores[_Round].Count <= _NumEntrys)
+            {
+                _Pos = 0;
+            }
+            else
+            {
+                _Pos += num;
+                _Pos = _Pos.Clamp(0, _Scores[_Round].Count - _NumEntrys, true);
+            }
         }
 
         private void _ChangeRound(int num)
