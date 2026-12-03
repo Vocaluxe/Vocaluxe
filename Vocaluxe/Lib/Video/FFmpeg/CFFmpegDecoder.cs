@@ -77,6 +77,8 @@ namespace Vocaluxe.Lib.Video.FFmpeg
         private bool _Opened;
         private string _FileName;
         private bool _SoftwareFormatChosen;
+        private double _ResumeTimecode = double.NaN;
+        private double _HardwareFailureTimecode = double.NaN;
         private bool _Probing;
         private int _ProbedPackets;
         private bool _DecoderLogged;
@@ -643,6 +645,22 @@ namespace Vocaluxe.Lib.Video.FFmpeg
                         continue;
                     }
 
+                    if (!double.IsNaN(_ResumeTimecode))
+                    {
+                        if (Timecode <= _ResumeTimecode)
+                        {
+                            continue;
+                        }
+
+                        _ResumeTimecode = double.NaN;
+                    }
+
+                    if (!double.IsNaN(_HardwareFailureTimecode) && Timecode > _HardwareFailureTimecode)
+                    {
+                        _HardwareDecodingFailed = true;
+                        _HardwareFailureTimecode = double.NaN;
+                    }
+
                     _LogDecoder();
                     return true;
                 }
@@ -710,13 +728,16 @@ namespace Vocaluxe.Lib.Video.FFmpeg
         private bool _FallbackToSoftware()
         {
             var deviceName = HardwareDeviceName;
-            _HardwareDecodingFailed = true;
+            var timecode = Timecode;
             if (!_ReopenInSoftware())
             {
+                _HardwareDecodingFailed = true;
                 CLog.Error("Hardware video decoding ({Device}) failed for {File} and software decoding could not be started", CLog.Params(deviceName, _FileName));
                 return false;
             }
 
+            _ResumeTimecode = timecode;
+            _HardwareFailureTimecode = timecode;
             CLog.Warning("Hardware video decoding ({Device}) failed for {File}, switched to software decoding", CLog.Params(deviceName, _FileName));
             return true;
         }
@@ -918,6 +939,7 @@ namespace Vocaluxe.Lib.Video.FFmpeg
                 }
 
                 Timecode = targetMilliseconds / 1000.0;
+                _ResumeTimecode = double.NaN;
                 var position = ffmpeg.av_rescale_q(targetMilliseconds * 1000, _TimeBaseQ, _TimeBase);
                 if (ffmpeg.av_seek_frame(_FormatContext, _StreamIndex, position, backward ? ffmpeg.AVSEEK_FLAG_BACKWARD : 0) < 0)
                 {
