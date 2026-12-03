@@ -35,19 +35,8 @@ namespace Vocaluxe.Base
                 return false;
             }
 
-#if WIN
-            switch (CConfig.Config.Video.WebcamLib)
-            {
-                case EWebcamLib.AForgeNet:
-                    _Webcam = new CAForgeNet();
-                    break;
-
-                default:
-                    _Webcam = new CAForgeNet();
-                    break;
-            }
-#elif MAC
-            // AVFoundation through FFmpeg (libavdevice)
+#if WIN || MAC
+            // DirectShow (Windows) or AVFoundation (macOS) through FFmpeg (libavdevice)
             _Webcam = new CFFmpegWebcam();
 #else
             return true;

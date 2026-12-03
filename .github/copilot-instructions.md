@@ -19,7 +19,7 @@ code reviews and suggestions in this repository.
 - Configurations: `DebugWin`, `ReleaseWin`, `InstallerWin`, `DebugLinux`, `ReleaseLinux`;
   platforms `x64` and `x86` (see `Directory.Build.props`)
 - Preprocessor symbols: `WIN` / `LINUX`, `ARCH_X64` / `ARCH_X86`, `INSTALLER`
-- Windows-only code (Direct3D, NAudio, AForge webcam, ...) must stay behind `#if WIN` or be excluded
+- Windows-only code (Direct3D, NAudio, ...) must stay behind `#if WIN` or be excluded
   for Linux builds, so `ReleaseLinux` keeps compiling
 - In the `InstallerWin` configuration user data (config, profiles, highscores, songs, logs) is stored in
   `Documents\Vocaluxe`, because the program folder is not writable

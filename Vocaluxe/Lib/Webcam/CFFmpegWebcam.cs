@@ -32,14 +32,18 @@ using VocaluxeLib.Log;
 namespace Vocaluxe.Lib.Webcam
 {
     /// <summary>
-    ///     Webcam capture with FFmpeg (libavdevice). Used on macOS (AVFoundation), where AForge/DirectShow is not available.
-    ///     The camera is opened by its name, which AVFoundation accepts as input.
+    ///     Webcam capture with FFmpeg (libavdevice), DirectShow on Windows and AVFoundation on macOS.
+    ///     The camera is opened by its name (Windows: its unique device name), which both accept as input.
     /// </summary>
     sealed unsafe class CFFmpegWebcam : IWebcam
     {
+#if WIN
+        private const string _InputFormat = "dshow";
+#else
         private const string _InputFormat = "avfoundation";
+#endif
 
-        // AVFoundation offers no list of the supported modes through the FFmpeg API, so the usual modes are offered.
+        // FFmpeg offers no list of the supported modes of a camera, so the usual modes are offered.
         // If a mode is not supported, the camera is opened with its default mode instead.
         private static readonly SCapabilities[] _CommonCapabilities =
         {
@@ -64,6 +68,12 @@ namespace Vocaluxe.Lib.Webcam
             CFFmpegDecoder.Initialize();
             ffmpeg.avdevice_register_all();
 
+#if WIN
+            foreach (var (name, uniqueName) in _GetDirectShowCameras())
+            {
+                _Devices.Add(new SWebcamDevice { Name = name, MonikerString = uniqueName, Capabilities = _CommonCapabilities.ToList() });
+            }
+#else
             foreach (var name in _GetCameraNames())
             {
                 _Devices.Add(new SWebcamDevice { Name = name, MonikerString = name, Capabilities = _CommonCapabilities.ToList() });
@@ -74,10 +84,58 @@ namespace Vocaluxe.Lib.Webcam
                 // camera list not available: use the default camera
                 _Devices.Add(new SWebcamDevice { Name = "Default camera", MonikerString = "0", Capabilities = _CommonCapabilities.ToList() });
             }
+#endif
 
             return true;
         }
 
+#if WIN
+        private static IEnumerable<(string Name, string UniqueName)> _GetDirectShowCameras()
+        {
+            var cameras = new List<(string, string)>();
+            AVDeviceInfoList* list = null;
+            try
+            {
+                if (ffmpeg.avdevice_list_input_sources(ffmpeg.av_find_input_format(_InputFormat), null, null, &list) < 0 || list == null)
+                {
+                    CLog.Warning("Could not list the cameras");
+                    return cameras;
+                }
+
+                for (var i = 0; i < list->nb_devices; i++)
+                {
+                    var device = list->devices[i];
+                    var isVideo = device->nb_media_types == 0;
+                    for (var j = 0; j < device->nb_media_types; j++)
+                    {
+                        isVideo |= device->media_types[j] == AVMediaType.AVMEDIA_TYPE_VIDEO;
+                    }
+
+                    var uniqueName = Marshal.PtrToStringUTF8((IntPtr)device->device_name);
+                    if (!isVideo || string.IsNullOrEmpty(uniqueName))
+                    {
+                        continue;
+                    }
+
+                    var name = Marshal.PtrToStringUTF8((IntPtr)device->device_description);
+                    cameras.Add((string.IsNullOrEmpty(name) ? uniqueName : name, uniqueName));
+                }
+            }
+            catch (Exception e)
+            {
+                CLog.Warning(e, "Could not list the cameras");
+            }
+            finally
+            {
+                if (list != null)
+                {
+                    ffmpeg.avdevice_free_list_devices(&list);
+                }
+            }
+
+            return cameras;
+        }
+#else
         private static IEnumerable<string> _GetCameraNames()
         {
             var names = new List<string>();
@@ -115,6 +173,7 @@ namespace Vocaluxe.Lib.Webcam
 
             return names;
         }
+#endif
 
         public void Close()
         {
@@ -130,7 +189,7 @@ namespace Vocaluxe.Lib.Webcam
                 return false;
             }
 
-            var device = _Devices.FirstOrDefault(d => d.MonikerString == config.MonikerString);
+            var device = _Devices.FirstOrDefault(d => d.MonikerString == config.MonikerString || d.MonikerString == config.MonikerString?.Replace(':', '_'));
             if (device.MonikerString == null)
             {
                 device = _Devices[0];
@@ -395,6 +454,16 @@ namespace Vocaluxe.Lib.Webcam
                 return null;
             }
 
+#if WIN
+            var attempts = new List<(string Size, string Framerate, string PixelFormat)>
+            {
+                (config.Width + "x" + config.Height, config.Framerate.ToString(), null),
+                (config.Width + "x" + config.Height, null, null),
+                (null, "30", null),
+                (null, null, null)
+            };
+            var url = "video=" + config.MonikerString;
+#else
             // uyvy422 is supported by most cameras and avoids a conversion in AVFoundation;
             // the last attempt lets the camera choose the pixel format, the mode and the frame rate
             var attempts = new List<(string Size, string Framerate, string PixelFormat)>
@@ -405,6 +474,8 @@ namespace Vocaluxe.Lib.Webcam
                 (null, "30", null),
                 (null, null, null)
             };
+            var url = config.MonikerString + ":none";
+#endif
             foreach (var (size, framerate, pixelFormat) in attempts)
             {
                 AVDictionary* options = null;
@@ -423,8 +494,12 @@ namespace Vocaluxe.Lib.Webcam
                     ffmpeg.av_dict_set(&options, "pixel_format", pixelFormat, 0);
                 }
 
+#if WIN
+                ffmpeg.av_dict_set(&options, "rtbufsize", "64M", 0);
+#endif
+
                 AVFormatContext* format = null;
-                var result = ffmpeg.avformat_open_input(&format, config.MonikerString + ":none", inputFormat, &options);
+                var result = ffmpeg.avformat_open_input(&format, url, inputFormat, &options);
                 ffmpeg.av_dict_free(&options);
                 if (result >= 0 && ffmpeg.avformat_find_stream_info(format, null) >= 0)
                 {

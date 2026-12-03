@@ -226,11 +226,7 @@ namespace Vocaluxe.Base
             public int DecoderThreads;
             [DefaultValue(EVideoDownscaleResolution.TR_CONFIG_SCALING_DISABLED)]
             public EVideoDownscaleResolution VideoDownscaleResolution;
-#if MAC
             [DefaultValue(EWebcamLib.FFmpeg)]
-#else
-            [DefaultValue(EWebcamLib.AForgeNet)]
-#endif
             public EWebcamLib WebcamLib;
             public SWebcamConfig? WebcamConfig;
         }
@@ -429,7 +425,7 @@ namespace Vocaluxe.Base
 
             // Init config file
             _LoadConfig();
-            if (!File.Exists(_FileConfig))
+            if (!File.Exists(_FileConfig) || _RewriteConfig)
             {
                 SaveConfig();
             }
@@ -438,15 +434,18 @@ namespace Vocaluxe.Base
         }
 
         private static bool _XmlErrorsOccured;
+        private static bool _RewriteConfig;
 
         private static void _HandleXmlError(CXmlException e)
         {
             _XmlErrorsOccured = true;
+            CLog.Warning("Config: {Message}", CLog.Params(e.ToString()));
         }
 
         private static void _LoadConfig()
         {
             _XmlErrorsOccured = false;
+            _RewriteConfig = false;
             var xml = new CXmlDeserializer(new CXmlErrorHandler(_HandleXmlError));
             if (File.Exists(_FileConfig))
             {
@@ -464,11 +463,21 @@ namespace Vocaluxe.Base
                     catch (Exception) { }
 
                     Config = xml.DeserializeString<SConfig>("<root />");
+                    _XmlErrorsOccured = false;
+                    _RewriteConfig = true;
                 }
 
                 if (_XmlErrorsOccured)
                 {
-                    CLog.Error("There were some warnings or errors loading the config file. Some values might have been reset to their defaults.");
+                    CLog.Error("There were some warnings or errors loading the config file. The affected values were reset to their defaults, the old file is kept as {File}.",
+                        CLog.Params(_FileConfig + ".old"));
+                    try
+                    {
+                        File.Copy(_FileConfig, _FileConfig + ".old", true);
+                    }
+                    catch (Exception) { }
+
+                    _RewriteConfig = true;
                 }
             }
             else
