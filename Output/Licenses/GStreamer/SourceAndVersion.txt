@@ -2,6 +2,9 @@ https://gstreamer.freedesktop.org/
 
 GStreamer is licensed under the GNU Lesser General Public License, version 2.1 or later (LICENSE.txt).
 
+gstreamer-sharp and glib-sharp (gstreamer-sharp.dll, glib-sharp.dll, libgstreamersharpglue-1.0.0.dll):
+https://gitlab.freedesktop.org/gstreamer/gstreamer-sharp (NuGet package vocaluxe.dependencies.gstreamersharp), LGPL 2.1 or later
+
 Windows: gstreamer_x64.zip/gstreamer_x86.zip of https://github.com/Vocaluxe/VocaluxeDependencies
 macOS: official GStreamer 1.28.8 framework (only the libraries and plugins Vocaluxe uses, see MacOS/build-dependencies.sh)
 

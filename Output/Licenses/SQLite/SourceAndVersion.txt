@@ -1,0 +1,18 @@
+https://sqlite.org/
+https://github.com/ericsink/SQLitePCL.raw
+https://github.com/dotnet/efcore
+https://code.google.com/archive/p/csharp-sqlite/
+
+SQLite is in the public domain (https://sqlite.org/copyright.html).
+
+Version: Microsoft.Data.Sqlite 10.0.14 (NuGet, MIT, LICENSE-Microsoft.Data.Sqlite.txt),
+SQLitePCLRaw.bundle_e_sqlite3 3.0.5 (NuGet, Apache 2.0, LICENSE-SQLitePCLRaw.txt), SQLite 3.53.4 (NuGet, public domain),
+C#-SQLite (Community.CsharpSqlite, MIT)
+
+Files:
+Microsoft.Data.Sqlite.dll
+SQLitePCLRaw.batteries_v2.dll
+SQLitePCLRaw.core.dll
+SQLitePCLRaw.provider.e_sqlite3.dll
+e_sqlite3.dll / libe_sqlite3.so / libe_sqlite3.dylib
+Community.CsharpSqlite.dll

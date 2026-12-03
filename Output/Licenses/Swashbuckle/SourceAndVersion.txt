@@ -1,0 +1,15 @@
+https://github.com/domaindrivendev/Swashbuckle.AspNetCore
+https://github.com/microsoft/OpenAPI.NET
+https://github.com/swagger-api/swagger-ui
+
+Version: Swashbuckle.AspNetCore 10.3.1 (NuGet), Microsoft.OpenApi 2.7.5 (NuGet, MIT, LICENSE-OpenAPI.NET.txt)
+
+Swashbuckle.AspNetCore.SwaggerUI contains swagger-ui (Copyright 2020-2021 SmartBear Software Inc.,
+Apache 2.0, LICENSE-swagger-ui.txt).
+
+Files:
+Swashbuckle.AspNetCore.Newtonsoft.dll
+Swashbuckle.AspNetCore.Swagger.dll
+Swashbuckle.AspNetCore.SwaggerGen.dll
+Swashbuckle.AspNetCore.SwaggerUI.dll
+Microsoft.OpenApi.dll

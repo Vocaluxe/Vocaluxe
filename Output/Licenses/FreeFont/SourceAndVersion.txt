@@ -1,0 +1,11 @@
+https://www.gnu.org/software/freefont/
+
+GNU FreeFont is licensed under the GNU General Public License, version 3 or later (LICENSE.txt).
+
+Version: FreeSans (Revision 1.344)
+
+Files:
+Fonts/FreeSans/FreeSans.ttf
+Fonts/FreeSans/FreeSansBold.ttf
+Fonts/FreeSans/FreeSansBoldOblique.ttf
+Fonts/FreeSans/FreeSansOblique.ttf

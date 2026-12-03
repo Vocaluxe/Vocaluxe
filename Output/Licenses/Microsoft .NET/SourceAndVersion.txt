@@ -1,0 +1,17 @@
+https://github.com/dotnet/runtime
+https://github.com/dotnet/aspnetcore
+
+Version: .NET 10 and ASP.NET Core 10
+
+The portable Windows version contains the ASP.NET Core runtime of Microsoft (it includes the .NET runtime) in the
+folder "dotnet", with its own LICENSE.txt and ThirdPartyNotices.txt. The macOS app contains the .NET runtime as well.
+
+Files:
+dotnet/ (portable Windows version)
+Microsoft.AspNetCore.JsonPatch.dll
+Microsoft.AspNetCore.Mvc.NewtonsoftJson.dll
+Microsoft.Win32.SystemEvents.dll
+System.CodeDom.dll
+System.Drawing.Common.dll
+System.Management.dll
+System.Numerics.Tensors.dll
