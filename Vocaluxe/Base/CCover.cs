@@ -39,7 +39,7 @@ namespace Vocaluxe.Base
         private const string _NoCoverName = "No Cover";
         private const string _NoCoverNameAlt = "NoCover";
         private const string _CoverCacheFolderName = "CoverCache";
-        private const int _CoverCacheVersion = 1;
+        private const int _CoverCacheVersion = 2;
         private static readonly Dictionary<string, CTextureRef> _Covers = new Dictionary<string, CTextureRef>();
         private static readonly Dictionary<ECoverGeneratorType, CCoverGenerator> _CoverGenerators = new Dictionary<ECoverGeneratorType, CCoverGenerator>();
         private static readonly List<SThemeCover> _CoverThemes = new List<SThemeCover>();

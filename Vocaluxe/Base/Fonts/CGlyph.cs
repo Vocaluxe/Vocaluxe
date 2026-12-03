@@ -40,18 +40,22 @@ namespace Vocaluxe.Base.Fonts
             var outlineSize = fontStyle.Outline * maxHeight;
             var chrString = chr.ToString();
 
-            var typeface = fontStyle.GetTypeface();
+            var baseTypeface = fontStyle.GetTypeface();
+            var typeface = fontStyle.GetTypeface(chr);
+            var isWhiteSpace = char.IsWhiteSpace(chr);
             SizeF fullSize;
             Size bmpSize;
             float ascent;
-            using (var fo = new SKFont(typeface, maxHeight))
+            using (var fo = new SKFont(baseTypeface, maxHeight))
+            using (var glyphFont = new SKFont(typeface, maxHeight))
             {
                 ascent = -fo.Metrics.Ascent;
                 var lineSpacing = fo.Spacing;
-                fullSize = new SizeF(fo.MeasureText(chrString) + maxHeight / 3, lineSpacing);
-                if (chr != ' ')
+                var width = glyphFont.MeasureText(chrString);
+                fullSize = new SizeF(width + maxHeight / 3, lineSpacing);
+                if (!isWhiteSpace)
                 {
-                    _BoundingBox = new SizeF(fo.MeasureText(chrString), lineSpacing);
+                    _BoundingBox = new SizeF(width, lineSpacing);
 
                     // ReSharper disable CompareOfFloatsByEqualityOperator
                     if (_BoundingBox.Height == 0)
@@ -67,7 +71,7 @@ namespace Vocaluxe.Base.Fonts
                 }
                 else
                 {
-                    fullSize.Width = maxHeight / 3;
+                    fullSize.Width = chr == ' ' || width <= 0 ? maxHeight / 3 : width;
                     _BoundingBox = fullSize;
                     _BoundingBox.Height += outlineSize;
                     bmpSize = new Size(1, 1);
@@ -79,7 +83,7 @@ namespace Vocaluxe.Base.Fonts
             {
                 g.Clear(SKColors.Transparent);
 
-                if (chr == ' ')
+                if (isWhiteSpace)
                 {
                     _Texture = CDraw.AddTexture(bmp);
                     _DrawBounding = new RectangleF(0, 0, 0, 0);
@@ -87,9 +91,10 @@ namespace Vocaluxe.Base.Fonts
                 else
                 {
                     //Have to use size in em not pixels!
+                    using (var metricsFont = new SKFont(baseTypeface, ascent))
                     using (var drawFont = new SKFont(typeface, ascent) { Edging = SKFontEdging.Antialias, Subpixel = true })
                     {
-                        var point = new SKPoint(outlineSize / 2 + ascent / 6, outlineSize / 4 - drawFont.Metrics.Ascent);
+                        var point = new SKPoint(outlineSize / 2 + ascent / 6, outlineSize / 4 - metricsFont.Metrics.Ascent);
 
                         using (var path = drawFont.GetTextPath(chrString, point))
                         using (var pen = new SKPaint { Style = SKPaintStyle.Stroke, StrokeWidth = outlineSize, StrokeJoin = SKStrokeJoin.Round, IsAntialias = true, Color = _ToSKColor(fontStyle.OutlineColor) })

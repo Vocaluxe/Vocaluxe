@@ -74,6 +74,7 @@ namespace Vocaluxe.Base
             public readonly string Text;
             public float Width, Height;
             private readonly SKFont _Font;
+            private readonly CFont _CFont;
             private float _WidthTrimmed = -1;
             public float WidthTrimmed
             {
@@ -82,7 +83,7 @@ namespace Vocaluxe.Base
                     if (_WidthTrimmed < 0f)
                     {
                         var text = Text.TrimEnd(null);
-                        _WidthTrimmed = text.Length == Text.Length ? Width : _MeasureString(text, _Font).Width;
+                        _WidthTrimmed = text.Length == Text.Length ? Width : _MeasureString(text, _Font, _CFont).Width;
                     }
 
                     return _WidthTrimmed;
@@ -90,13 +91,14 @@ namespace Vocaluxe.Base
             }
             public int Line;
 
-            public CTextElement(string text, SKFont font)
+            public CTextElement(string text, SKFont font, CFont cFont)
             {
                 Text = text;
-                var dimensions = _MeasureString(text, font);
+                var dimensions = _MeasureString(text, font, cFont);
                 Width = dimensions.Width;
                 Height = (dimensions.Height + (float)Math.Ceiling(font.Spacing)) / 2;
                 _Font = font;
+                _CFont = cFont;
             }
 
             public void AdjustSize(float factor)
@@ -107,9 +109,60 @@ namespace Vocaluxe.Base
             }
         }
 
-        private static SizeF _MeasureString(string text, SKFont font)
+        private static SizeF _MeasureString(string text, SKFont font, CFont cFont)
         {
-            return new SizeF(font.MeasureText(text.TrimEnd(' ')) + font.Size / 3, font.Spacing);
+            return new SizeF(_MeasureText(text.TrimEnd(' '), font.Size, cFont) + font.Size / 3, font.Spacing);
+        }
+
+        private static IEnumerable<(string Text, SKTypeface Typeface)> _GetRuns(string text, CFont font)
+        {
+            var start = 0;
+            SKTypeface current = null;
+            for (var i = 0; i < text.Length; i++)
+            {
+                var typeface = CFonts.GetTypeface(font, text[i]);
+                if (current != null && typeface != current)
+                {
+                    yield return (text.Substring(start, i - start), current);
+                    start = i;
+                }
+
+                current = typeface;
+            }
+
+            if (current != null)
+            {
+                yield return (text.Substring(start), current);
+            }
+        }
+
+        private static float _MeasureText(string text, float size, CFont font)
+        {
+            var width = 0f;
+            foreach (var (run, typeface) in _GetRuns(text, font))
+            {
+                using (var runFont = new SKFont(typeface, size))
+                {
+                    width += runFont.MeasureText(run);
+                }
+            }
+
+            return width;
+        }
+
+        private static List<SKPath> _GetTextPaths(string text, CFont font, float size, SKPoint origin)
+        {
+            var paths = new List<SKPath>();
+            foreach (var (run, typeface) in _GetRuns(text, font))
+            {
+                using (var runFont = new SKFont(typeface, size) { Edging = SKFontEdging.Antialias, Subpixel = true })
+                {
+                    paths.Add(runFont.GetTextPath(run, origin));
+                    origin.X += runFont.MeasureText(run);
+                }
+            }
+
+            return paths;
         }
 
         private static SKColor _ToSKColor(SColorF color)
@@ -200,7 +253,7 @@ namespace Vocaluxe.Base
                         left = _MarginLeft;
                     }
 
-                    paths.Add(fo.GetTextPath(line, new SKPoint(left, top - fo.Metrics.Ascent)));
+                    paths.AddRange(_GetTextPaths(line, font, emSize, new SKPoint(left, top - fo.Metrics.Ascent)));
 
                     top += maxHeight + _LineSpace;
                 }
@@ -246,7 +299,7 @@ namespace Vocaluxe.Base
                             using (var fo = new SKFont(CFonts.GetTypeface(font), font.Height))
                             {
                                 var textParts = _SplitText(text);
-                                var elements = textParts.Select(line => new CTextElement(line, fo)).ToList();
+                                var elements = textParts.Select(line => new CTextElement(line, fo, font)).ToList();
                                 var factor = _DistributeText(elements, bmp.Width, bmp.Height);
                                 foreach (var element in elements)
                                 {
