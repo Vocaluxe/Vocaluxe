@@ -853,7 +853,7 @@ namespace VocaluxeLib.Menu.SongMenu
 
         private static CTextureRef _GetCoverTexture(int index, bool isInCategory)
         {
-            return isInCategory ? CBase.Songs.GetVisibleSong(index).CoverTextureSmall : CBase.Songs.GetCategory(index).CoverTextureSmall;
+            return isInCategory ? CBase.Songs.GetVisibleSong(index).CoverTextureSmallNoWait : CBase.Songs.GetCategory(index).CoverTextureSmall;
         }
 
         public override CStatic GetSelectedSongCover()

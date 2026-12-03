@@ -20,6 +20,8 @@ using System.Collections.Generic;
 using System.IO;
 using System.Linq;
 using System.Text;
+using System.Threading;
+using System.Threading.Tasks;
 using VocaluxeLib.Draw;
 using VocaluxeLib.Log;
 
@@ -81,7 +83,9 @@ namespace VocaluxeLib.Songs
 
     public partial class CSong
     {
-        private CTextureRef _CoverTextureSmall;
+        private volatile CTextureRef _CoverTextureSmall;
+        private readonly object _CoverLock = new object();
+        private int _CoverLoadingStarted;
         private CTextureRef _CoverTextureBig;
 
         public SMedley Medley;
@@ -119,6 +123,35 @@ namespace VocaluxeLib.Songs
                 }
 
                 return _CoverTextureSmall;
+            }
+        }
+
+        public CTextureRef CoverTextureSmallNoWait
+        {
+            get
+            {
+                var cover = _CoverTextureSmall;
+                if (cover != null)
+                {
+                    return cover;
+                }
+
+                if (Interlocked.Exchange(ref _CoverLoadingStarted, 1) == 0)
+                {
+                    Task.Run(() =>
+                    {
+                        try
+                        {
+                            LoadSmallCover();
+                        }
+                        catch (Exception e)
+                        {
+                            CLog.Error(e, "Error loading cover for {SongFileName}: {ExceptionMessage}", CLog.Params(FileName, e.Message));
+                        }
+                    });
+                }
+
+                return CBase.Cover.GetNoCover();
             }
         }
 
@@ -340,20 +373,22 @@ namespace VocaluxeLib.Songs
 
         public void LoadSmallCover()
         {
-            if (_CoverTextureSmall != null)
+            lock (_CoverLock)
             {
-                return;
-            }
-
-            if (Cover != "")
-            {
-                if (CBase.DataBase.GetCover(Path.Combine(Folder, Cover), ref _CoverTextureSmall, CBase.Config.GetCoverSize()))
+                if (_CoverTextureSmall != null)
                 {
                     return;
                 }
-            }
 
-            _CoverTextureSmall = CBase.Cover.GenerateCover(Title, ECoverGeneratorType.Song, null);
+                CTextureRef cover = null;
+                if (Cover != "" && CBase.DataBase.GetCover(Path.Combine(Folder, Cover), ref cover, CBase.Config.GetCoverSize()))
+                {
+                    _CoverTextureSmall = cover;
+                    return;
+                }
+
+                _CoverTextureSmall = CBase.Cover.GenerateCover(Title, ECoverGeneratorType.Song, null);
+            }
         }
 
         private void _CheckFiles()
