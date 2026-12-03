@@ -1,0 +1,11 @@
+https://github.com/serilog/serilog
+
+Version: Serilog 4.4.0, Serilog.Sinks.Console 6.1.1, Serilog.Sinks.File 7.0.0, Serilog.Sinks.TextWriter 3.0.0,
+Serilog.Enrichers.Thread 4.0.0 (NuGet)
+
+Files:
+Serilog.dll
+Serilog.Sinks.Console.dll
+Serilog.Sinks.File.dll
+Serilog.Sinks.TextWriter.dll
+Serilog.Enrichers.Thread.dll

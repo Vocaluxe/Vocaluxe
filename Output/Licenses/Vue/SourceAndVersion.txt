@@ -1,0 +1,12 @@
+https://github.com/vuejs/core
+https://github.com/vuejs/router
+https://github.com/intlify/vue-i18n
+https://github.com/openapi-ts/openapi-typescript
+
+The web app (folder "Website") contains these libraries (npm, MIT):
+
+Version: vue 3.5.44, vue-router 5.4.0, vue-i18n 11.4.16 (with @intlify/core-base, @intlify/message-compiler,
+@intlify/shared), openapi-fetch 0.17.0
+
+Files:
+Website/assets/*.js

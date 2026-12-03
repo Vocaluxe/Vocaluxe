@@ -1,6 +1,8 @@
-http://json.codeplex.com/
+https://github.com/JamesNK/Newtonsoft.Json
+https://github.com/JamesNK/Newtonsoft.Json.Bson
 
-Version: Json.NET 6.0 Release 1 (.Net 4.0)
+Version: Newtonsoft.Json 13.0.4, Newtonsoft.Json.Bson 1.0.2 (NuGet)
 
 Files:
 Newtonsoft.Json.dll
+Newtonsoft.Json.Bson.dll (LICENSE-Bson.txt)

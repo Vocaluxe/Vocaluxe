@@ -1,6 +1,6 @@
-https://code.google.com/p/portaudiosharp/
+https://code.google.com/archive/p/portaudiosharp/
 
-Version: rev44 (Feb 26, 2012)
+Version: rev44 (Feb 26, 2012), NuGet package vocaluxe.dependencies.portaudiosharp 1.0.3
 
 Files:
 PortAudioSharp.dll
