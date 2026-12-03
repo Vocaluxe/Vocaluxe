@@ -986,18 +986,11 @@ namespace Vocaluxe.Screens
             _Sso = CParty.GetSongSelectionOptions();
             CSongs.Sort(_Sso.Sorting.SongSorting, _Sso.Sorting.Tabs, _Sso.Sorting.IgnoreArticles, _Sso.Sorting.SearchString, _Sso.Sorting.DuetOptions,
                 _Sso.Sorting.FilterPlaylistId);
-            if (_Sso.Selection.CategoryIndex != CBase.Songs.GetCurrentCategoryIndex())
+            if (_Sso.Selection.CategoryIndex != -1 && _Sso.Selection.CategoryIndex != CBase.Songs.GetCurrentCategoryIndex())
             {
                 _SelectedCategoryIndex = _Sso.Selection.CategoryIndex;
-                if (_SelectedCategoryIndex != -1)
-                {
-                    _SongMenu.SetSelectedCategory(_SelectedCategoryIndex);
-                    _SongMenu.EnterSelectedCategory();
-                }
-                else if (CBase.Songs.IsInCategory())
-                {
-                    CBase.Songs.SetCategory(-1);
-                }
+                _SongMenu.SetSelectedCategory(_SelectedCategoryIndex);
+                _SongMenu.EnterSelectedCategory();
             }
 
             _SearchActive = _Sso.Sorting.SearchActive;
@@ -1006,17 +999,9 @@ namespace Vocaluxe.Screens
             CGame.Reset();
             _SongMenu.OnShow();
 
-            if (_Sso.Sorting.Tabs == EOffOn.TR_CONFIG_ON)
+            if (_Sso.Sorting.Tabs == EOffOn.TR_CONFIG_ON && !CBase.Songs.IsInCategory())
             {
                 var lastCategoryIndex = GetStaticSelectedCategoryIndex();
-
-                if (CBase.Songs.IsInCategory())
-                {
-                    CBase.Songs.SetCategory(-1);
-                }
-
-                _SongMenu.OnShow();
-
                 if (lastCategoryIndex >= 0 && lastCategoryIndex < CSongs.Categories.Count)
                 {
                     _SongMenu.SetSelectedCategory(lastCategoryIndex);
