@@ -52,7 +52,7 @@
   "gameModes.Duet": "Duett",
   "gameModes.Medley": "Medley",
   "gameModes.Normal": "Normal",
-  "gameModes.Short": "Kurz-Version",
+  "gameModes.Short": "Kurzversion",
   "help.connectText": "Den QR-Code zum Verbinden zeigt Vocaluxe unter Optionen → Server. Ist der Server dort ausgeschaltet, ist die App nicht erreichbar.",
   "help.connectTitle": "Verbinden",
   "help.gameText": "Im Spiel öffnest du die Warteschlange im Songmenü: Leertaste drücken (oder den Optionen-Knopf anklicken), bei „Playlist öffnen“ die Playlist „{name}“ wählen. Dort siehst du den nächsten Song und alle Einträge und kannst sie direkt starten. Sind Sänger gewählt und Mikrofone eingerichtet, geht es ohne Spielerauswahl sofort los; mit „Spieler ändern“ kommst du doch zur Spielerauswahl.",
