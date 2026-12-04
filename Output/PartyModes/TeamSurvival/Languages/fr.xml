@@ -5,8 +5,8 @@
   <string name="TR_PARTYMODE_DESCRIPTION">Deux équipes s’affrontent en chantant ; l’équipe perdante perd un cœur, et la dernière équipe en lice l’emporte.</string>
   <string name="TR_PARTYMODE_AUDIENCE">Pour deux équipes comptant jusqu’à 8 joueurs chacune, 2 microphones sont nécessaires.</string>
   <string name="TR_BUTTON_NEXT">Suivant</string>
-  <string name="TR_BUTTON_BACK">Précédent</string>
-  <string name="TR_BUTTON_EXIT">Sortie</string>
+  <string name="TR_BUTTON_BACK">Retour</string>
+  <string name="TR_BUTTON_EXIT">Quitter</string>
   <string name="TR_BUTTON_YES">Oui</string>
   <string name="TR_BUTTON_NO">Non</string>
   <string name="TR_BUTTON_NEXT_ROUND">Lancer le duel</string>
@@ -15,7 +15,7 @@
   <string name="TR_SCREENCONFIG_TITLE">Survie en équipe : Configuration</string>
   <string name="TR_SCREENCONFIG_HEARTSMODE">Cœurs</string>
   <string name="TR_SCREENCONFIG_HEARTS_EQUAL">Pareil pour tout le monde</string>
-  <string name="TR_SCREENCONFIG_HEARTS_PERPLAYER">Ensemble pour chaque joueur</string>
+  <string name="TR_SCREENCONFIG_HEARTS_PERPLAYER">Défini par joueur</string>
   <string name="TR_SCREENCONFIG_NUMHEARTS">Cœurs par joueur</string>
   <string name="TR_SCREENCONFIG_NUMJOKERS">Jokers par joueur</string>
   <string name="TR_SCREENNAMES_TITLE">Survie en équipe : Choisir les équipes</string>
