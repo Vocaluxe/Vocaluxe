@@ -78,9 +78,9 @@ namespace Vocaluxe.Base
             public ERenderer Renderer;
 #endif
 
-            [DefaultValue(ETextureQuality.TR_CONFIG_TEXTURE_HIGH)]
+            [DefaultValue(ETextureQuality.TR_CONFIG_TEXTURE_MEDIUM)]
             public ETextureQuality TextureQuality;
-            [XmlRanged(32, 1024), DefaultValue(512)]
+            [XmlRanged(256, 1024), DefaultValue(512)]
             public int CoverSize;
 
             [XmlRanged(1, 6), DefaultValue(1)]
@@ -497,6 +497,8 @@ namespace Vocaluxe.Base
                 Config.Game.NumPlayers = 2;
             }
 
+            Config.Graphics.CoverSize = Config.Graphics.CoverSize.Clamp(256, 1024);
+
             Array.Resize(ref Config.Game.Players, CSettings.MaxNumPlayer);
 
             if (!Config.Graphics.NumScreens.IsInRange(1, CSettings.MaxNumScreens))
@@ -555,7 +557,7 @@ namespace Vocaluxe.Base
                 case "TextureQuality":
                     return "TextureQuality: " + CHelper.ListStrings(Enum.GetNames(typeof(ETextureQuality)));
                 case "CoverSize":
-                    return "CoverSize (pixels): 128, 256, 512, 1024 (default: 512)";
+                    return "CoverSize (pixels): 256, 512, 768, 1024 (default: 512)";
                 case "NumScreens":
                     return "Number of screens to use. 1 - 6 (default: 1)";
                 case "ScreenW":

@@ -46,22 +46,22 @@ namespace Vocaluxe.Base.Fonts
             switch (CConfig.Config.Graphics.TextureQuality)
             {
                 case ETextureQuality.TR_CONFIG_TEXTURE_LOWEST:
-                    _MaxGlyphHeight = 20f;
-                    break;
-                case ETextureQuality.TR_CONFIG_TEXTURE_LOW:
                     _MaxGlyphHeight = 40f;
                     break;
-                case ETextureQuality.TR_CONFIG_TEXTURE_MEDIUM:
+                case ETextureQuality.TR_CONFIG_TEXTURE_LOW:
                     _MaxGlyphHeight = 60f;
                     break;
-                case ETextureQuality.TR_CONFIG_TEXTURE_HIGH:
+                case ETextureQuality.TR_CONFIG_TEXTURE_MEDIUM:
                     _MaxGlyphHeight = 80f;
                     break;
+                case ETextureQuality.TR_CONFIG_TEXTURE_HIGH:
+                    _MaxGlyphHeight = 120f;
+                    break;
                 case ETextureQuality.TR_CONFIG_TEXTURE_HIGHEST:
-                    _MaxGlyphHeight = 100f;
+                    _MaxGlyphHeight = 160f;
                     break;
                 default:
-                    _MaxGlyphHeight = 60f;
+                    _MaxGlyphHeight = 80f;
                     break;
             }
         }

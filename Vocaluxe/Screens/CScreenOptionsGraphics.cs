@@ -43,7 +43,7 @@ namespace Vocaluxe.Screens
         private const string _TextWarningRestart = "TextWarningRestart";
         private const string _StaticWarningRestart = "StaticWarningRestart";
         private const string _ButtonExit = "ButtonExit";
-        private static readonly string[] CoverSizes = { "128", "256", "512", "1024" };
+        private static readonly string[] CoverSizes = { "256", "512", "768", "1024" };
         private int _LoadedCoverSizeIndex;
 
         private int _WarningStream = -1;
