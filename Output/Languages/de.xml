@@ -22,7 +22,7 @@
   <string name="TR_GAMEMODE_NORMAL">Normal</string>
   <string name="TR_GAMEMODE_DUET">Duett</string>
   <string name="TR_GAMEMODE_MEDLEY">Medley</string>
-  <string name="TR_GAMEMODE_SHORTSONG">Kurz-Version</string>
+  <string name="TR_GAMEMODE_SHORTSONG">Kurzversion</string>
   <string name="TR_AUDIOMODE_NORMAL">Normal</string>
   <string name="TR_AUDIOMODE_INSTRUMENTAL">Instrumental</string>
   <string name="TR_AUDIOMODE_VOCALS">Instrumental/Gesang</string>
