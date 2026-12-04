@@ -389,16 +389,8 @@
   <string name="TR_SCREENPSERVERQR_ADDRESS">Serveradress</string>
   <string name="TR_SCREENPSERVERQR_NOTRUNNING">Servern kör inte. Aktivera den och starta om spelet!</string>
   <string name="TR_REPORTER_TITLE_TEXT">Vi ber om ursäkt</string>
-  <string name="TR_REPORTER_NO_UPLOAD_TEXT">Ladda inte upp något (du kan fortfarande kopiera felmeddelandet ovan)</string>
-  <string name="TR_REPORTER_GIST_AND_ISSUE_TEXT">Ladda upp och skapa ett ärende (ärendet blir offentligt synligt och det krävs ett GitHub-konto)</string>
-  <string name="TR_REPORTER_GIST_ONLY_TEXT">Ladda upp och få en länk till din rapport (synlig offentligt)</string>
-  <string name="TR_REPORTER_SUBMIT_STEP0_TEXT">Skicka in</string>
-  <string name="TR_REPORTER_SUBMIT_STEP1_TEXT">Laddar upp</string>
   <string name="TR_REPORTER_SUBMIT_STEP2_EXIT_TEXT">Lämna</string>
   <string name="TR_REPORTER_SUBMIT_STEP2_CONTINUE_TEXT">Fortsätt</string>
-  <string name="TR_REPORTER_SUBMITED_MESSAGE_TEXT">Länken till din rapport:</string>
-  <string name="TR_REPORTER_LOGUPLOAD_ERROR_TEXT">Det gick inte att ladda upp loggen.</string>
   <string name="TR_REPORTER_LAST_ERROR_TITLE_TEXT">Senaste felet</string>
   <string name="TR_REPORTER_LAST_ERROR_NA">Inte tillgängligt</string>
-  <string name="TR_REPORTER_ISSUE_TEMPLATE">Beskriv problemet här.\n\n### Steg för att återskapa felet\nBerätta hur vi kan återskapa felet.\n\n### Vocaluxe-version och loggfil\n{0}\n{1}</string>
-</resources>
+  </resources>
