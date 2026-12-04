@@ -187,15 +187,15 @@ namespace Vocaluxe.Lib.Draw
             switch (CConfig.Config.Graphics.TextureQuality)
             {
                 case ETextureQuality.TR_CONFIG_TEXTURE_LOWEST:
-                    return 128 * 128;
+                    return 960 * 540;
                 case ETextureQuality.TR_CONFIG_TEXTURE_LOW:
-                    return 256 * 128;
+                    return 1280 * 720;
                 case ETextureQuality.TR_CONFIG_TEXTURE_MEDIUM:
-                    return 512 * 256;
+                    return 1920 * 1080;
                 case ETextureQuality.TR_CONFIG_TEXTURE_HIGH:
-                    return 1024 * 512;
+                    return 2560 * 1440;
                 case ETextureQuality.TR_CONFIG_TEXTURE_HIGHEST:
-                    return CSettings.RenderW * CSettings.RenderH;
+                    return 3840 * 2160;
                 default:
                     throw new ArgumentException();
             }
