@@ -16,7 +16,7 @@
   <string name="TR_DEBUG_TONE_ABS">ToneAbs</string>
   <string name="TR_DEBUG_MAX_VOLUME">Volumen máximo</string>
   <string name="TR_DEBUG_SONGS">Canciones cargadas</string>
-  <string name="TR_DEBUG_MOUSE">Mouse</string>
+  <string name="TR_DEBUG_MOUSE">Ratón</string>
   <string name="TR_DEBUG_MEMORY">Uso de memoria</string>
   <string name="TR_GAMEMODE">Modo de juego</string>
   <string name="TR_GAMEMODE_NORMAL">Normal</string>
@@ -35,11 +35,11 @@
   <string name="TR_RATING_HOPEFUL">Prometedor</string>
   <string name="TR_RATING_WANNABE">Aspirante</string>
   <string name="TR_RATING_AMATEUR">Amateur</string>
-  <string name="TR_RATING_TONE_DEAF">Sordo</string>
+  <string name="TR_RATING_TONE_DEAF">Desafinado</string>
   <string name="TR_USERROLE_GUEST">Invitado</string>
   <string name="TR_USERROLE_NORMAL">Usuario normal</string>
   <string name="TR_USERROLE_ADMIN">Administrador</string>
-  <string name="TR_USERROLE_KEYBOARDUSER">Teclado de usuario</string>
+  <string name="TR_USERROLE_KEYBOARDUSER">Usuario de teclado</string>
   <string name="TR_SONGSOURCE">Fuente de las canciones</string>
   <string name="TR_SONGSOURCE_PLAYLIST">Lista de reproducción</string>
   <string name="TR_SONGSOURCE_CATEGORY">Categoría</string>
@@ -78,7 +78,7 @@
   <string name="TR_CONFIG_YEAR">Año</string>
   <string name="TR_CONFIG_DECADE">Década</string>
   <string name="TR_CONFIG_LANGUAGE">Idioma</string>
-  <string name="TR_CONFIG_DATEADDED">Fecha añadida</string>
+  <string name="TR_CONFIG_DATEADDED">Fecha de incorporación</string>
   <string name="TR_CONFIG_EASY">Fácil</string>
   <string name="TR_CONFIG_NORMAL">Normal</string>
   <string name="TR_CONFIG_HARD">Difícil</string>
@@ -203,7 +203,7 @@
   <string name="TR_SCREENPARTY_ERROR">No se puede cargar este modo de fiesta</string>
   <string name="TR_SCREENPARTY_ERROR_MICS">¡No hay micrófonos configurados!</string>
   <string name="TR_SCREENPARTY_ERROR_MIC_NUM">¡Se necesitan %d micrófonos para este modo fiesta!</string>
-  <string name="TR_SCREENPARTY_TARGETAUDIENCE">Audiencia objetiva</string>
+  <string name="TR_SCREENPARTY_TARGETAUDIENCE">Público objetivo</string>
   <string name="TR_SCREENPARTY_NOTEAMS">No hay equipos</string>
   <string name="TR_SCREENPARTY_NUMTEAMS">Número de equipos</string>
   <string name="TR_SCREENPARTY_NUMPLAYERS">Número de jugadores</string>
@@ -254,9 +254,9 @@
   <string name="TR_SCREENSONG_NUMSONGS">(%v Canciones)</string>
   <string name="TR_SCREENSONG_NUMSONG">(%v Canción)</string>
   <string name="TR_SCREENSONG_ARTIST_TITLE">%a - %t</string>
-  <string name="TR_SCREENSONG_HELPMESSAGE">A-Z = Ir a la letra • F3 = Búsqueda • CTRL+R = Selección al azar • CTRL+S = Iniciar medley • CTRL+# = Cambiar la clasificación de música • CTRL+T = Activar/Desactivar vista por categoría • Tecla de espacio = Abrir opciones de canción • ESC = Ir atrás al menú principal</string>
-  <string name="TR_SCREENSONG_HELPMESSAGESEARCH">A-Z = Buscar artista y título, prefijos para la búsqueda → a: = artista • t: = título • c: = creador • e: = edición • g: = género • y: = año (ej. 1999 o 1980-1989) • l: = Idioma • al: = album • fi: = nombre de archivo • fo = nombre de carpeta • #: = etiquetas</string>
-  <string name="TR_SCREENSONG_HELPMESSAGEPARTY">1-6 = Presiona el número de tu equipo para usar una canción al azar</string>
+  <string name="TR_SCREENSONG_HELPMESSAGE">A-Z = Ir a la letra • F3 = Búsqueda • CTRL+R = Selección al azar • CTRL+S = Iniciar medley • CTRL+# = Cambiar el orden de las canciones • CTRL+T = Activar/Desactivar vista por categoría • Espacio = Abrir opciones de canción • ESC = Volver al menú principal</string>
+  <string name="TR_SCREENSONG_HELPMESSAGESEARCH">A-Z = Buscar artista y título, prefijos para la búsqueda → a: = artista • t: = título • c: = creador • e: = edición • g: = género • y: = año (ej. 1999 o 1980-1989) • l: = idioma • al: = álbum • fi: = nombre de archivo • fo: = nombre de carpeta • #: = etiquetas</string>
+  <string name="TR_SCREENSONG_HELPMESSAGEPARTY">1-6 = Pulsa el número de tu equipo para usar un comodín de canción aleatoria</string>
   <string name="TR_SCREENSONG_SORTING">Clasificación: %s</string>
   <string name="TR_SCREENSONG_NOMEDLEY">¡No hay medley para esta canción!</string>
   <string name="TR_SCREENSING_PAUSE">Pausa</string>
@@ -291,12 +291,12 @@
   <string name="TR_SCREENPROFILES_GAMEDIFFICULTY">Dificultad del Juego</string>
   <string name="TR_SCREENPROFILES_AVATAR">Avatar</string>
   <string name="TR_SCREENPROFILES_USERROLE">Rol de usuario</string>
-  <string name="TR_SCREENPROFILES_ACTIVE">Activa</string>
+  <string name="TR_SCREENPROFILES_ACTIVE">Activo</string>
   <string name="TR_SCREENPROFILES_BUTTON_NEW">Nuevo</string>
   <string name="TR_SCREENPROFILES_BUTTON_DELETE">Eliminar</string>
-  <string name="TR_SCREENPROFILES_BUTTON_TAKESNAPSHOT">Capturar pantalla</string>
-  <string name="TR_SCREENPROFILES_BUTTON_SAVESNAPSHOT">Guardar captura de pantalla</string>
-  <string name="TR_SCREENPROFILES_BUTTON_DISCARDSNAPSHOT">Eliminar captura de pantalla</string>
+  <string name="TR_SCREENPROFILES_BUTTON_TAKESNAPSHOT">Tomar foto</string>
+  <string name="TR_SCREENPROFILES_BUTTON_SAVESNAPSHOT">Guardar foto</string>
+  <string name="TR_SCREENPROFILES_BUTTON_DISCARDSNAPSHOT">Eliminar foto</string>
   <string name="TR_SCREENPROFILES_BUTTON_WEBCAM">Cámara web</string>
   <string name="TR_SCREENPROFILES_POPUP_DELETE">¿Seguro que quieres eliminar el perfil %s?</string>
   <string name="TR_SCREENPROFILES_POPUP_UNSAVED">¿Quieres guardar los cambios?</string>
@@ -309,8 +309,8 @@
   <string name="TR_SCREENO_BUTTON_GRAPHICS">Gráficos</string>
   <string name="TR_SCREENO_BUTTON_THEME">Estilos</string>
   <string name="TR_SCREENO_BUTTON_CREDITS">Créditos</string>
-  <string name="TR_SCREENO_BUTTON_SERVER"> Servidor</string>
-  <string name="TR_SCREENO_BUTTON_SONGFOLDER"> Carpeta de canciones</string>
+  <string name="TR_SCREENO_BUTTON_SERVER">Servidor</string>
+  <string name="TR_SCREENO_BUTTON_SONGFOLDER">Carpeta de canciones</string>
   <string name="TR_SCREENO_SONGFOLDER">Seleccione la carpeta de canciones que desea agregar</string>
   <string name="TR_SCREENO_WARNINGRESTART">Reinicie el juego para que los cambios surtan efecto.</string>
   <string name="TR_SCREENOGAME_BUTTON_SERVER">Dirección del servidor</string>
@@ -321,9 +321,9 @@
   <string name="TR_SCREENOGAME_SONGSORTING">Organización de Canciones</string>
   <string name="TR_SCREENOGAME_TABS">Pestañas</string>
   <string name="TR_SCREENOGAME_TILECAPTION">Título de Carátulas</string>
-  <string name="TR_SCREENOGAME_AUTOPLAYPREVIEWS">Auto-reproducir previews de canciones</string>
+  <string name="TR_SCREENOGAME_AUTOPLAYPREVIEWS">Reproducir vistas previas automáticamente</string>
   <string name="TR_SCREENOGAME_DIFFICULTY">Dificultad del Juego</string>
-  <string name="TR_SCREENOGAME_TIMERMODE">Modo del Timer</string>
+  <string name="TR_SCREENOGAME_TIMERMODE">Modo del temporizador</string>
   <string name="TR_SCREENOGAME_HIGHSCORESTYLE">Estilo de puntuación máxima</string>
   <string name="TR_SCREENORECORD_OPTIONS">Opciones de Grabación</string>
   <string name="TR_SCREENORECORD_DEVICE">Dispositivo</string>
@@ -361,7 +361,7 @@
   <string name="TR_SCREENOLYRICS_POSITION">Posición de la letra</string>
   <string name="TR_SCREENOGRAPHICS_OPTIONS">Opciones de gráficos</string>
   <string name="TR_SCREENOGRAPHICS_TEXTUREQUALITY">Calidad de textura</string>
-  <string name="TR_SCREENOGRAPHICS_COVERSIZE">Tamaño de la portada (píxeles)</string>
+  <string name="TR_SCREENOGRAPHICS_COVERSIZE">Tamaño de las carátulas (píxeles)</string>
   <string name="TR_SCREENOGRAPHICS_FULLSCREEN">Pantalla completa</string>
   <string name="TR_SCREENOGRAPHICS_STRETCH">Pantalla estirada</string>
   <string name="TR_SCREENOSERVER_OPTIONS">Opciones de servidor</string>
@@ -387,12 +387,20 @@
   <string name="TR_SCREENOVIDEOADJUSTMENTS_BOTTOMRIGHT">Abajo derecha</string>
   <string name="TR_SCREENPVOLUMECONTROL_VOLUME">Volumen</string>
   <string name="TR_SCREENPSERVERQR_ADDRESS">Dirección del servidor</string>
-  <string name="TR_SCREENPSERVERQR_NOTRUNNING"> El servidor no está funcionando. ¡Actívalo y reinicia el juego!</string>
+  <string name="TR_SCREENPSERVERQR_NOTRUNNING">El servidor no está funcionando. ¡Actívalo y reinicia el juego!</string>
   <string name="TR_REPORTER_TITLE_TEXT">Lo sentimos</string>
+  <string name="TR_REPORTER_MESSAGE_CRASH_TEXT">que Vocaluxe encontrara un error y se cerrara inesperadamente.\r\nPara ayudarnos a solucionar el problema, infórmanos en GitHub (requiere una cuenta de GitHub).\r\nAbre el registro para revisarlo y elimina cualquier información potencialmente sensible antes de enviarlo.</string>
+  <string name="TR_REPORTER_MESSAGE_NO_CRASH_TEXT">que hayas encontrado un error.\r\nPara ayudarnos a solucionar el problema, infórmanos en GitHub (requiere una cuenta de GitHub).\r\nAbre el registro para revisarlo y elimina cualquier información potencialmente sensible antes de enviarlo.</string>
+  <string name="TR_REPORTER_REPORT_TEXT">Abrir un nuevo issue en GitHub que ya contiene el final del registro</string>
   <string name="TR_REPORTER_OPEN_LOG_TEXT">Abrir el registro para consultarlo o editarlo</string>
+  <string name="TR_REPORTER_CLOSE_TEXT">Cerrar sin informar (aunque puedes copiar el mensaje de error)</string>
+  <string name="TR_REPORTER_REPORT_BUTTON">Informar</string>
   <string name="TR_REPORTER_OPEN_LOG_BUTTON">Abrir registro</string>
+  <string name="TR_REPORTER_CLOSE_BUTTON">Cerrar</string>
+  <string name="TR_REPORTER_ATTACH_LOG_TEXT">Tu navegador abrirá ahora un nuevo issue en GitHub.\nSi es posible, adjunta el archivo Report.log al issue (arrástralo al campo de texto). También se abrirá la carpeta que contiene el archivo:</string>
   <string name="TR_REPORTER_SUBMIT_STEP2_EXIT_TEXT">Salir</string>
   <string name="TR_REPORTER_SUBMIT_STEP2_CONTINUE_TEXT">Continuar</string>
   <string name="TR_REPORTER_LAST_ERROR_TITLE_TEXT">Último error</string>
   <string name="TR_REPORTER_LAST_ERROR_NA">No disponible</string>
-  </resources>
+  <string name="TR_REPORTER_ISSUE_BODY">Describe tu problema aquí.\n\n### Pasos para reproducir\nDinos cómo reproducir este problema.\n\n### Versión de Vocaluxe\n{0}\n\n### Último error\n```\n{1}\n```\n\n### Final del registro\n```\n{2}\n```\n\n### Archivo de registro\nSi es posible, adjunta aquí el archivo Report.log de la carpeta de registros de Vocaluxe.</string>
+</resources>

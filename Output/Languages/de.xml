@@ -14,7 +14,7 @@
   <string name="TR_DEBUG_VIDEO_STREAMS">Video-Streams</string>
   <string name="TR_DEBUG_TEXTURES">Texturen</string>
   <string name="TR_DEBUG_TONE_ABS">ToneAbs</string>
-  <string name="TR_DEBUG_MAX_VOLUME">Max Lautstärke</string>
+  <string name="TR_DEBUG_MAX_VOLUME">Max. Lautstärke</string>
   <string name="TR_DEBUG_SONGS">Geladene Lieder</string>
   <string name="TR_DEBUG_MOUSE">Maus</string>
   <string name="TR_DEBUG_MEMORY">Speicherverbrauch</string>
@@ -22,7 +22,7 @@
   <string name="TR_GAMEMODE_NORMAL">Normal</string>
   <string name="TR_GAMEMODE_DUET">Duett</string>
   <string name="TR_GAMEMODE_MEDLEY">Medley</string>
-  <string name="TR_GAMEMODE_SHORTSONG">Kurz-Version</string>
+  <string name="TR_GAMEMODE_SHORTSONG">Kurzversion</string>
   <string name="TR_AUDIOMODE_NORMAL">Normal</string>
   <string name="TR_AUDIOMODE_INSTRUMENTAL">Instrumental</string>
   <string name="TR_AUDIOMODE_VOCALS">Instrumental/Gesang</string>
@@ -39,7 +39,7 @@
   <string name="TR_USERROLE_GUEST">Gast</string>
   <string name="TR_USERROLE_NORMAL">Normaler Benutzer</string>
   <string name="TR_USERROLE_ADMIN">Administrator</string>
-  <string name="TR_USERROLE_KEYBOARDUSER">Tastatur Benutzer</string>
+  <string name="TR_USERROLE_KEYBOARDUSER">Tastatur-Benutzer</string>
   <string name="TR_SONGSOURCE">Lied-Quelle</string>
   <string name="TR_SONGSOURCE_PLAYLIST">Wiedergabeliste</string>
   <string name="TR_SONGSOURCE_CATEGORY">Kategorie</string>
@@ -359,11 +359,11 @@
   <string name="TR_SCREENOLYRICS_OPTIONS">Liedtexteinstellungen</string>
   <string name="TR_SCREENOLYRICS_STYLE">Lyrics-Animation</string>
   <string name="TR_SCREENOLYRICS_POSITION">Liedtext Position</string>
-  <string name="TR_SCREENOGRAPHICS_OPTIONS">Grafikoptionen</string>
+  <string name="TR_SCREENOGRAPHICS_OPTIONS">Grafikeinstellungen</string>
   <string name="TR_SCREENOGRAPHICS_TEXTUREQUALITY">Textur-Qualität</string>
   <string name="TR_SCREENOGRAPHICS_COVERSIZE">Covergröße (Pixel)</string>
   <string name="TR_SCREENOGRAPHICS_FULLSCREEN">Vollbild</string>
-  <string name="TR_SCREENOGRAPHICS_STRETCH">gestrecktes Bild</string>
+  <string name="TR_SCREENOGRAPHICS_STRETCH">Gestrecktes Bild</string>
   <string name="TR_SCREENOSERVER_OPTIONS">Server Optionen</string>
   <string name="TR_SCREENOSONGFOLDERS_TITLE">Song Ordner</string>
   <string name="TR_SCREENOSONGFOLDERS_BUTTON_ADD">Ordner hinzufügen</string>
@@ -389,10 +389,18 @@
   <string name="TR_SCREENPSERVERQR_ADDRESS">Serveradresse</string>
   <string name="TR_SCREENPSERVERQR_NOTRUNNING">Server läuft derzeit nicht. Bitte aktiviere ihn und starte das Spiel neu!</string>
   <string name="TR_REPORTER_TITLE_TEXT">Es tut uns leid</string>
+  <string name="TR_REPORTER_MESSAGE_CRASH_TEXT">dass Vocaluxe auf einen Fehler gestoßen und abgestürzt ist.\r\nHilf uns, das Problem zu beheben, indem du es auf GitHub meldest (benötigt ein GitHub-Konto).\r\nÖffne das Protokoll, um es zu prüfen und möglicherweise sensible Informationen vor dem Senden zu entfernen.</string>
+  <string name="TR_REPORTER_MESSAGE_NO_CRASH_TEXT">dass du auf einen Fehler gestoßen bist.\r\nHilf uns, das Problem zu beheben, indem du es auf GitHub meldest (benötigt ein GitHub-Konto).\r\nÖffne das Protokoll, um es zu prüfen und möglicherweise sensible Informationen vor dem Senden zu entfernen.</string>
+  <string name="TR_REPORTER_REPORT_TEXT">Ein neues Ticket auf GitHub öffnen, das bereits das Ende des Protokolls enthält</string>
   <string name="TR_REPORTER_OPEN_LOG_TEXT">Protokoll öffnen, um es anzuzeigen oder zu bearbeiten</string>
+  <string name="TR_REPORTER_CLOSE_TEXT">Schließen, ohne zu melden (Du kannst immer noch die Fehlermeldung oben kopieren)</string>
+  <string name="TR_REPORTER_REPORT_BUTTON">Melden</string>
   <string name="TR_REPORTER_OPEN_LOG_BUTTON">Protokoll öffnen</string>
+  <string name="TR_REPORTER_CLOSE_BUTTON">Schließen</string>
+  <string name="TR_REPORTER_ATTACH_LOG_TEXT">Dein Browser öffnet jetzt ein neues Ticket auf GitHub.\nFalls möglich, hänge bitte die Datei Report.log an das Ticket an (per Drag & Drop in das Textfeld). Der Ordner mit der Datei wird ebenfalls geöffnet:</string>
   <string name="TR_REPORTER_SUBMIT_STEP2_EXIT_TEXT">Beenden</string>
   <string name="TR_REPORTER_SUBMIT_STEP2_CONTINUE_TEXT">Fortfahren</string>
   <string name="TR_REPORTER_LAST_ERROR_TITLE_TEXT">Letzter Fehler</string>
   <string name="TR_REPORTER_LAST_ERROR_NA">Nicht verfügbar</string>
-  </resources>
+  <string name="TR_REPORTER_ISSUE_BODY">Beschreibe Dein Problem hier.\n\n### Schritte zum Reproduzieren des Problems\nTeil uns mit, wie man das Problem reproduzieren kann.\n\n### Vocaluxe-Version\n{0}\n\n### Letzter Fehler\n```\n{1}\n```\n\n### Ende des Protokolls\n```\n{2}\n```\n\n### Protokolldatei\nFalls möglich, hänge hier bitte die Datei Report.log aus dem Vocaluxe-Logs-Ordner an.</string>
+</resources>
