@@ -13,14 +13,14 @@
   <string name="TR_BUTTON_NEXT_ROUND">Iniciar duelo</string>
   <string name="TR_SONGS">Canciones</string>
   <string name="TR_SCREENCONFIG_TITLE">Torneo de eliminación directa: Configuración</string>
-  <string name="TR_SCREENCONFIG_NUMPLAYERS">Numero de jugadores</string>
+  <string name="TR_SCREENCONFIG_NUMPLAYERS">Número de jugadores</string>
   <string name="TR_SCREENCONFIG_NUMJOKERS">Comodines por jugador</string>
-  <string name="TR_SCREENNAMES_TITLE">Modo desafío: Elegir jugadores</string>
+  <string name="TR_SCREENNAMES_TITLE">Torneo de eliminación directa: Elegir jugadores</string>
   <string name="TR_SCREENNAMES_BUTTON_RANDOM">Seleccionar al azar</string>
   <string name="TR_SCREENMAIN_TITLE">Torneo de eliminación directa</string>
   <string name="TR_SCREENMAIN_POPUP_REALLYEXIT">¿De verdad quieres salir del torneo\?</string>
   <string name="TR_SCREENMAIN_ROUND_EIGHTHFINAL">Octavos de final</string>
-  <string name="TR_SCREENMAIN_ROUND_QUARTERFINAL">Cuarto de final</string>
+  <string name="TR_SCREENMAIN_ROUND_QUARTERFINAL">Cuartos de final</string>
   <string name="TR_SCREENMAIN_ROUND_SEMIFINAL">Semifinal</string>
   <string name="TR_SCREENMAIN_ROUND_FINAL">Final</string>
   <string name="TR_SCREENMAIN_BYE">Exento</string>

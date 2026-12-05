@@ -5,7 +5,7 @@
   <string name="TR_PARTYMODE_DESCRIPTION">Enchaînez les duels dans un tableau à élimination directe jusqu’à ce qu’il ne reste plus qu’un seul champion.</string>
   <string name="TR_PARTYMODE_AUDIENCE">Pour 3 à 16 joueurs qui aiment la vraie compétition.</string>
   <string name="TR_BUTTON_NEXT">Suivant</string>
-  <string name="TR_BUTTON_BACK">Précédent</string>
+  <string name="TR_BUTTON_BACK">Retour</string>
   <string name="TR_BUTTON_START">Démarrer</string>
   <string name="TR_BUTTON_EXIT">Quitter</string>
   <string name="TR_BUTTON_YES">Oui</string>
@@ -20,7 +20,7 @@
   <string name="TR_SCREENMAIN_TITLE">Tournoi à élimination</string>
   <string name="TR_SCREENMAIN_POPUP_REALLYEXIT">Voulez-vous vraiment quitter le tournoi \?</string>
   <string name="TR_SCREENMAIN_ROUND_EIGHTHFINAL">Huitièmes de finale</string>
-  <string name="TR_SCREENMAIN_ROUND_QUARTERFINAL">Quart de finale</string>
+  <string name="TR_SCREENMAIN_ROUND_QUARTERFINAL">Quarts de finale</string>
   <string name="TR_SCREENMAIN_ROUND_SEMIFINAL">Demi-finale</string>
   <string name="TR_SCREENMAIN_ROUND_FINAL">Finale</string>
   <string name="TR_SCREENMAIN_BYE">Exempt</string>
