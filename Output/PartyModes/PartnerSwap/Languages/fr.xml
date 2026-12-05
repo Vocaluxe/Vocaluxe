@@ -5,7 +5,7 @@
   <string name="TR_PARTYMODE_DESCRIPTION">Chantez en duo avec des partenaires qui changent régulièrement. Les deux membres d’un duo obtiennent le même score ; la meilleure moyenne l’emporte.</string>
   <string name="TR_PARTYMODE_AUDIENCE">Pour 3 à 12 joueurs qui aiment chanter ensemble ; 2 microphones sont nécessaires.</string>
   <string name="TR_BUTTON_NEXT">Suivant</string>
-  <string name="TR_BUTTON_BACK">Précédent</string>
+  <string name="TR_BUTTON_BACK">Retour</string>
   <string name="TR_BUTTON_START">Démarrer</string>
   <string name="TR_BUTTON_EXIT">Quitter</string>
   <string name="TR_BUTTON_YES">Oui</string>
@@ -31,12 +31,12 @@
   <string name="TR_SCREENMAIN_HEADER_AVERAGE">Ø</string>
   <string name="TR_SCREENMAIN_PASS">Ronde</string>
   <string name="TR_SCREENMAIN_SONG">Chanson</string>
-  <string name="TR_SCREENMAIN_PAUSE">Faire une pause :</string>
-  <string name="TR_SCREENMAIN_FIRST_TIME">chanter ensemble pour la première fois</string>
+  <string name="TR_SCREENMAIN_PAUSE">Pause :</string>
+  <string name="TR_SCREENMAIN_FIRST_TIME">chantent ensemble pour la première fois</string>
   <string name="TR_SCREENMAIN_TIMES_TOGETHER">chanter ensemble pour la %n fois</string>
   <string name="TR_SCREENMAIN_LAST_SONG">Dernière chanson :</string>
   <string name="TR_SCREENMAIN_HARMONY_BONUS">Bonus d’harmonie</string>
-  <string name="TR_SCREENMAIN_BEST_PAIR">La meilleure paire jusqu’à présent</string>
+  <string name="TR_SCREENMAIN_BEST_PAIR">Le meilleur duo jusqu’ici</string>
   <string name="TR_SCREENMAIN_BEST_PAIR_FINAL">Le meilleur duo de la soirée</string>
   <string name="TR_SCREENMAIN_CHAMPION">Gagnant</string>
 </resources>
