@@ -4,8 +4,8 @@
   <string name="TR_PARTYMODE_NAME">Roulette des règles</string>
   <string name="TR_PARTYMODE_DESCRIPTION">Chantez des duels lorsqu\'une roue décide de la règle de chaque tour.</string>
   <string name="TR_PARTYMODE_AUDIENCE">Pour 2 à 12 joueurs qui aiment les surprises, 2 micros sont nécessaires.</string>
-  <string name="TR_BUTTON_NEXT">Suivante</string>
-  <string name="TR_BUTTON_BACK">Précédente</string>
+  <string name="TR_BUTTON_NEXT">Suivant</string>
+  <string name="TR_BUTTON_BACK">Retour</string>
   <string name="TR_BUTTON_START">Commencer</string>
   <string name="TR_BUTTON_EXIT">Quitter</string>
   <string name="TR_BUTTON_YES">Oui</string>
@@ -15,7 +15,7 @@
   <string name="TR_BUTTON_START_DUEL">Démarrer duel</string>
   <string name="TR_SONGS">Chansons</string>
   <string name="TR_SCREENCONFIG_TITLE">Roulette des règles : Configuration</string>
-  <string name="TR_SCREENCONFIG_NUMPLAYERS">Nombre de joeurs</string>
+  <string name="TR_SCREENCONFIG_NUMPLAYERS">Nombre de joueurs</string>
   <string name="TR_SCREENCONFIG_SONGSPERPLAYER">Chansons par joueur</string>
   <string name="TR_SCREENCONFIG_NUMJOKERS">Jokers par joueur</string>
   <string name="TR_SCREENCONFIG_RULES">Règles</string>
@@ -37,7 +37,7 @@
   <string name="TR_SCREENMAIN_DUEL">Duel</string>
   <string name="TR_SCREENMAIN_VERSUS">contre</string>
   <string name="TR_SCREENMAIN_TARGET">Score cible :</string>
-  <string name="TR_SCREENMAIN_CHOOSER">%s  choisit la chanson</string>
+  <string name="TR_SCREENMAIN_CHOOSER">%s choisit la chanson</string>
   <string name="TR_SCREENMAIN_JOKERS">Jokers :</string>
   <string name="TR_SCREENMAIN_LAST_DUEL">Dernier duel :</string>
   <string name="TR_SCREENMAIN_CHAMPION">Gagnant(e)</string>
@@ -52,7 +52,7 @@
   <string name="TR_RULE_FREECHOICE">Choix libre</string>
   <string name="TR_RULE_FREECHOICE_DESC">Vous choisissez la chanson vous-mêmes.</string>
   <string name="TR_RULE_UNDERDOGCHOICE">Choix des outsiders</string>
-  <string name="TR_RULE_UNDERDOGCHOICE_DESC">Le joueur le dernier choisit la chanson.</string>
+  <string name="TR_RULE_UNDERDOGCHOICE_DESC">Le joueur le moins bien classé choisit la chanson.</string>
   <string name="TR_RULE_GOLDRUSH">Ruée vers l\'or</string>
   <string name="TR_RULE_GOLDRUSH_DESC">Seuls les points des notes dorées comptent. Pas de jokers.</string>
   <string name="TR_RULE_PERFECTLINES">Lignes parfaites</string>
