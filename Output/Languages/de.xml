@@ -397,7 +397,7 @@
   <string name="TR_REPORTER_REPORT_BUTTON">Melden</string>
   <string name="TR_REPORTER_OPEN_LOG_BUTTON">Protokoll öffnen</string>
   <string name="TR_REPORTER_CLOSE_BUTTON">Schließen</string>
-  <string name="TR_REPORTER_ATTACH_LOG_TEXT">Dein Browser öffnet jetzt ein neues Ticket auf GitHub.\nFalls möglich, hänge bitte die Datei Report.log an das Ticket an (per Drag & Drop in das Textfeld). Der Ordner mit der Datei wird ebenfalls geöffnet:</string>
+  <string name="TR_REPORTER_ATTACH_LOG_TEXT">Dein Browser öffnet jetzt ein neues Ticket auf GitHub.\nFalls möglich, hänge bitte die Datei Report.log an das Ticket an (durch Hineinziehen in das Textfeld). Der Ordner mit der Datei wird ebenfalls geöffnet:</string>
   <string name="TR_REPORTER_SUBMIT_STEP2_EXIT_TEXT">Beenden</string>
   <string name="TR_REPORTER_SUBMIT_STEP2_CONTINUE_TEXT">Fortfahren</string>
   <string name="TR_REPORTER_LAST_ERROR_TITLE_TEXT">Letzter Fehler</string>
