@@ -521,7 +521,7 @@ namespace VocaluxeLib.Songs
                     if (_Song.Preview.Source == EDataSource.None)
                     {
                         //PreviewStart is not set or <=0
-                        _Song.Preview.StartTime = (headerFlags & EHeaderFlags.MedleyStartBeat) != 0 ? CBase.Game.GetTimeFromBeats(_Song.Medley.StartBeat, _Song.Bpm) : 0f;
+                        _Song.Preview.StartTime = (headerFlags & EHeaderFlags.MedleyStartBeat) != 0 ? CBase.Game.GetTimeFromBeats(_Song.Medley.StartBeat, _Song.Bpm) + _Song.Gap : 0f;
                         // ReSharper disable CompareOfFloatsByEqualityOperator
                         _Song.Preview.Source = _Song.Preview.StartTime == 0 ? EDataSource.None : EDataSource.Calculated;
                         // ReSharper restore CompareOfFloatsByEqualityOperator

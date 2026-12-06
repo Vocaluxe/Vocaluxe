@@ -530,7 +530,7 @@ namespace VocaluxeLib.Songs
                 Medley.StartBeat = voice.Lines[series[longest].Start].FirstNoteBeat;
                 Medley.EndBeat = voice.Lines[series[longest].End].LastNoteBeat;
 
-                var foundEnd = CBase.Game.GetTimeFromBeats(Medley.EndBeat, Bpm) - CBase.Game.GetTimeFromBeats(Medley.StartBeat, Bpm) < CBase.Settings.GetMedleyMinDuration();
+                var foundEnd = CBase.Game.GetTimeFromBeats(Medley.EndBeat, Bpm) - CBase.Game.GetTimeFromBeats(Medley.StartBeat, Bpm) >= CBase.Settings.GetMedleyMinDuration();
 
                 // set end if duration < MedleyMinDuration
 
@@ -538,7 +538,7 @@ namespace VocaluxeLib.Songs
                 {
                     for (var i = series[longest].End + 1; i < voice.NumLines - 1; i++)
                     {
-                        if (CBase.Game.GetTimeFromBeats(voice.Lines[i].LastNoteBeat, Bpm) - CBase.Game.GetTimeFromBeats(Medley.StartBeat, Bpm) <
+                        if (CBase.Game.GetTimeFromBeats(voice.Lines[i].LastNoteBeat, Bpm) - CBase.Game.GetTimeFromBeats(Medley.StartBeat, Bpm) >=
                             CBase.Settings.GetMedleyMinDuration())
                         {
                             foundEnd = true;
@@ -566,7 +566,7 @@ namespace VocaluxeLib.Songs
 
             if (Medley.Source != EDataSource.None)
             {
-                Preview.StartTime = CBase.Game.GetTimeFromBeats(Medley.StartBeat, Bpm);
+                Preview.StartTime = CBase.Game.GetTimeFromBeats(Medley.StartBeat, Bpm) + Gap;
                 Preview.Source = EDataSource.Calculated;
             }
         }
