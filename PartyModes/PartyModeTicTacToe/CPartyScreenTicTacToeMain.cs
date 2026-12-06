@@ -125,6 +125,7 @@ namespace VocaluxeLib.PartyModes.TicTacToe
         {
             base.LoadTheme(xmlPath);
 
+            _Fields = new List<CButton>();
             _CreateFields();
             _Buttons[_ButtonField].Visible = false;
 
