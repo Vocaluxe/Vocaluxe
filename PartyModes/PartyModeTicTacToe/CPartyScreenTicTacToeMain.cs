@@ -767,14 +767,14 @@ namespace VocaluxeLib.PartyModes.TicTacToe
             if (next)
             {
                 idPlayer++;
-                if (idPlayer >= _PartyMode.GameData.ProfileIdsTeam1.Count)
+                if (idPlayer >= teamCount)
                 {
                     idPlayer = 0;
                 }
             }
             else
             {
-                idPlayer = _GetRamdom(_PartyMode.GameData.ProfileIdsTeam1.Count - 1);
+                idPlayer = _GetRamdom(teamCount - 1);
             }
 
             return idPlayer;
