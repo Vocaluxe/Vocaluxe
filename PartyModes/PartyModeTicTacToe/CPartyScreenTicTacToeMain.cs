@@ -125,6 +125,7 @@ namespace VocaluxeLib.PartyModes.TicTacToe
         {
             base.LoadTheme(xmlPath);
 
+            _Fields = new List<CButton>();
             _CreateFields();
             _Buttons[_ButtonField].Visible = false;
 
@@ -766,14 +767,14 @@ namespace VocaluxeLib.PartyModes.TicTacToe
             if (next)
             {
                 idPlayer++;
-                if (idPlayer >= _PartyMode.GameData.ProfileIdsTeam1.Count)
+                if (idPlayer >= teamCount)
                 {
                     idPlayer = 0;
                 }
             }
             else
             {
-                idPlayer = _GetRamdom(_PartyMode.GameData.ProfileIdsTeam1.Count - 1);
+                idPlayer = _GetRamdom(teamCount - 1);
             }
 
             return idPlayer;

@@ -183,7 +183,7 @@
       <Skin>Button</Skin>
       <SkinSelected>Button</SkinSelected>
       <Rect>
-        <X>1477.5</X>
+        <X>1575</X>
         <Y>900</Y>
         <W>225</W>
         <H>75</H>
@@ -218,7 +218,7 @@
       <Skin>Button</Skin>
       <SkinSelected>Button</SkinSelected>
       <Rect>
-        <X>217.5</X>
+        <X>140</X>
         <Y>900</Y>
         <W>225</W>
         <H>75</H>

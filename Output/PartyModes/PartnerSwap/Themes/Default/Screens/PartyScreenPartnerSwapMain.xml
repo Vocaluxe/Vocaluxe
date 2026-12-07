@@ -534,7 +534,7 @@
       <Skin>Button</Skin>
       <SkinSelected>Button</SkinSelected>
       <Rect>
-        <X>1545</X>
+        <X>1605</X>
         <Y>945</Y>
         <W>225</W>
         <H>75</H>
@@ -544,7 +544,7 @@
       <SelColor Name="ButtonSelColor" />
       <Text Name="Text">
         <X>112.5</X>
-        <Y>15</Y>
+        <Y>18</Y>
         <Z>0</Z>
         <H>40.5</H>
         <MaxW>213</MaxW>
@@ -569,7 +569,7 @@
       <Skin>Button</Skin>
       <SkinSelected>Button</SkinSelected>
       <Rect>
-        <X>150</X>
+        <X>90</X>
         <Y>945</Y>
         <W>225</W>
         <H>75</H>
@@ -604,7 +604,7 @@
       <Skin>Button</Skin>
       <SkinSelected>Button</SkinSelected>
       <Rect>
-        <X>150</X>
+        <X>90</X>
         <Y>945</Y>
         <W>225</W>
         <H>75</H>
