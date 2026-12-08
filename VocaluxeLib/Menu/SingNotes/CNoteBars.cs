@@ -197,10 +197,9 @@ namespace VocaluxeLib.Menu.SingNotes
         {
             var line = _Lines[_CurrentLine];
             float beats = line.LastNoteBeat - line.FirstNoteBeat + 1;
-            var isRapNote = note.IsRapNote;
-
             var width = note.Duration * Rect.W / beats;
-            var y = Rect.Y + (CBase.Settings.GetNumNoteLines() - 1 - (note.Tone - line.BaseLine) / 2f) * _NoteLineHeight - _AddNoteHeight / 2;
+            var linePosition = note.IsRapNote ? (CBase.Settings.GetNumNoteLines() - 1) / 2f : CBase.Settings.GetNumNoteLines() - 1 - (note.Tone - line.BaseLine) / 2f;
+            var y = Rect.Y + linePosition * _NoteLineHeight - _AddNoteHeight / 2;
             var height = _NoteLineHeight + _AddNoteHeight;
 
             var noteRect = new SRectF(
@@ -228,6 +227,11 @@ namespace VocaluxeLib.Menu.SingNotes
         {
             var tonePlayer = CBase.Record.GetToneAbs(_Player);
             var noteIndex = line.FindPreviousNote(CBase.Game.GetCurrentBeat()).Clamp(0, line.Notes.Count() - 1);
+            if (line.Notes[noteIndex].IsRapNote)
+            {
+                return;
+            }
+
             var note = line.Notes[noteIndex].Tone;
 
             while (tonePlayer - note < -6)

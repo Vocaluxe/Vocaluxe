@@ -63,13 +63,14 @@ namespace VocaluxeLib.Songs
         {
             get
             {
-                if (_Notes.Count == 0)
+                var tones = _Notes.Where(note => !note.IsRapNote).Select(note => note.Tone).ToList();
+                if (tones.Count == 0)
                 {
                     return 0;
                 }
 
-                var min = _Notes.Min(note => note.Tone);
-                var max = _Notes.Max(note => note.Tone);
+                var min = tones.Min();
+                var max = tones.Max();
 
                 return min - (max - min) / 4;
             }
