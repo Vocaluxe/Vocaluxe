@@ -8,6 +8,7 @@
 # - macOS (Apple Silicon):  app as disk image (DMG), published with the Windows builds; pull requests build it only with
 #                           "[build mac]" in the latest commit message (macOS runners are often busy)
 # - Linux (x64):            build + test only, no artifacts (see HowToBuildLinux.md)
+# - Flatpak (x64):          Flatpak bundle, published with the Windows builds (see HowToBuildLinux.md)
 name: CI
 
 on:
@@ -309,6 +310,95 @@ jobs:
           path: TestResults/*.trx
           if-no-files-found: ignore
 
+  # Flatpak (x64): the same build and the same image as Flatpak/build.sh. The release job publishes the bundle.
+  # Tags get the Flatpak branch "stable", pre-release tags (alpha, beta, rc) get "beta", and all other builds get
+  # "nightly". Users can install the branches side by side.
+  flatpak:
+    name: Flatpak x64
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    permissions:
+      contents: read
+    container:
+      image: ghcr.io/flathub-infra/flatpak-github-actions:freedesktop-26.08
+      options: --privileged # flatpak-builder needs namespaces for its sandbox
+      # The image has the runtimes in /var/lib/flatpak, on overlayfs. There, flatpak cannot update or remove them
+      # ("Invalid cross-device link"). Then the build fails when Flathub has a newer runtime than the image. Docker
+      # copies the folder into this volume, and in the volume the updates work. Flatpak/build.sh also uses a volume.
+      volumes:
+        - /var/lib/flatpak
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v7
+        with:
+          fetch-depth: 0 # full history and tags for "git describe" in linuxPreBuildEvent.sh
+
+      - name: Set variables
+        id: vars
+        env:
+          EVENT_NAME: ${{ github.event_name }}
+          REF_TYPE: ${{ github.ref_type }}
+          REF_NAME: ${{ github.ref_name }}
+          REPOSITORY: ${{ github.repository }}
+          OWNER: ${{ github.repository_owner }}
+          PR_NUMBER: ${{ github.event.pull_request.number }}
+        run: |
+          # same naming as the Windows and macOS builds. "x64" must be the 4th part: www.vocaluxe.org finds the
+          # Linux download by it.
+          if [ "$EVENT_NAME" = pull_request ]; then
+            name="PR$PR_NUMBER"
+          else
+            name=$(printf '%s' "$REF_NAME" | tr -c 'A-Za-z0-9._-' '-')
+            if [ "$REPOSITORY" = Vocaluxe/Vocaluxe ] && [ "$EVENT_NAME" = push ] && [ "$REF_NAME" = develop ]; then
+              name=Nightly
+            fi
+          fi
+          suffix=""
+          if [ "$REPOSITORY" != Vocaluxe/Vocaluxe ]; then suffix="_non-official-by-$OWNER"; fi
+          branch=nightly
+          if [ "$REF_TYPE" = tag ]; then
+            branch=stable
+            # the same check as for the GitHub pre-release in the release job
+            if echo "$REF_NAME" | grep -qiE 'alpha|beta|rc'; then branch=beta; fi
+          fi
+          echo "Name:   $name$suffix"
+          echo "Branch: $branch"
+          echo "bundle=Vocaluxe_${name}_Linux_x64_Flatpak$suffix.flatpak" >> "$GITHUB_OUTPUT"
+          echo "branch=$branch" >> "$GITHUB_OUTPUT"
+
+      # The build has no network. It gets the packages from Flatpak/nuget-sources.json and Flatpak/npm-sources.json.
+      # Write both lists again, so that a changed package (e.g. from Dependabot) does not stop the build. If this step
+      # fails, the build uses the committed lists.
+      - name: Update package lists
+        continue-on-error: true
+        run: |
+          # The job runs as root, but the checkout belongs to the user of the runner. Without this, git stops with
+          # "detected dubious ownership" (exit code 128).
+          git config --global --add safe.directory "$GITHUB_WORKSPACE"
+          flatpak install -y --noninteractive --or-update flathub org.freedesktop.Sdk//26.08 \
+            org.freedesktop.Sdk.Extension.dotnet10//26.08
+          Flatpak/update-sources.sh
+          if ! git diff --quiet -- Flatpak/nuget-sources.json Flatpak/npm-sources.json; then
+            git diff --stat -- Flatpak/nuget-sources.json Flatpak/npm-sources.json
+            echo "::warning::Flatpak/*-sources.json are out of date. Run \"Flatpak/build.sh sources\" and commit them."
+          fi
+
+      - name: Build
+        uses: flatpak/flatpak-github-actions/flatpak-builder@v6
+        with:
+          manifest-path: Flatpak/org.vocaluxe.Vocaluxe.yml
+          bundle: ${{ steps.vars.outputs.bundle }}
+          branch: ${{ steps.vars.outputs.branch }}
+          upload-artifact: false
+
+      - name: Upload build
+        uses: actions/upload-artifact@v7
+        with:
+          name: flatpak-x64
+          path: ${{ steps.vars.outputs.bundle }}
+          if-no-files-found: error
+          compression-level: 0 # already compressed
+
   # Pull requests build macOS only with "[build mac]" in the latest commit message, everything else always does
   macos-check:
     name: Check macOS build
@@ -442,8 +532,8 @@ jobs:
 
   release:
     name: Release
-    needs: [build, macos]
-    # the Windows builds are required, a failed macOS build doesn't stop the release
+    needs: [build, macos, flatpak]
+    # the Windows builds are required, a failed macOS or Flatpak build doesn't stop the release
     if: >-
       !cancelled() && needs.build.result == 'success' &&
       github.repository == 'Vocaluxe/Vocaluxe' && github.event_name == 'push' &&
@@ -473,6 +563,13 @@ jobs:
         uses: actions/download-artifact@v8
         with:
           name: macos-arm64
+          path: dist
+
+      - name: Download Flatpak build
+        if: needs.flatpak.result == 'success'
+        uses: actions/download-artifact@v8
+        with:
+          name: flatpak-x64
           path: dist
 
       - name: List files

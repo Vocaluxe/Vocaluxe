@@ -1,7 +1,8 @@
 # Build Vocaluxe - HowTo (Linux)
 
 Linux is not officially supported yet, but Vocaluxe builds and runs on Linux (x64).
-The CI builds the Linux version and runs the tests. It does not create a Linux package.
+The CI builds the Linux version and runs the tests, but does not publish it. The CI also builds the Flatpak (see
+[Flatpak](#flatpak)) and publishes it with the Windows builds.
 
 ## Requirements
 
@@ -45,6 +46,63 @@ results of the party modes. You can start `Output/Vocaluxe` from any folder.
 `make install` copies the `Output` folder to `/usr/share/vocaluxe`.
 `make install_icon` adds the menu entry `Vocaluxe.desktop` to `/usr/share/applications`.
 Set `INSTALLPATH`, `ICONPATH` or `DESTDIR` to use other folders.
+
+## Flatpak
+
+The folder `Flatpak` contains a Flatpak manifest for the app ID `org.vocaluxe.Vocaluxe`.
+The runtime `org.freedesktop.Platform` 26.08 supplies FFmpeg, GStreamer, hidapi and OpenAL.
+The Flatpak bundles the .NET runtime and PortAudio (with the PulseAudio host API).
+The build does not use the network. `Flatpak/nuget-sources.json` lists the NuGet packages, and
+`Flatpak/npm-sources.json` lists the npm packages of the WebApp.
+
+### Build with podman
+
+You need only podman. `Flatpak/build.sh` builds in the Flathub CI image, the same image as the CI uses:
+
+```bash
+Flatpak/build.sh
+flatpak install --user Flatpak/build/org.vocaluxe.Vocaluxe.flatpak
+flatpak run org.vocaluxe.Vocaluxe
+```
+
+The first build downloads the image. The podman volume `vocaluxe-flatpak` keeps the SDK and its extensions for the next
+builds. The image and the volume need approximately 10 GB of disk space. `podman volume rm vocaluxe-flatpak` removes the
+volume.
+
+### Build with flatpak-builder
+
+```bash
+flatpak-builder --user --install --install-deps-from=flathub --force-clean Flatpak/build/app Flatpak/org.vocaluxe.Vocaluxe.yml
+flatpak run org.vocaluxe.Vocaluxe
+```
+
+### Maintenance
+
+* After a change of a `PackageReference` or of `WebApp/package-lock.json`, run `Flatpak/build.sh sources` and commit
+  `Flatpak/nuget-sources.json` and `Flatpak/npm-sources.json`. Without podman, run `Flatpak/update-sources.sh` (it
+  needs flatpak and the SDK extension `dotnet10`).
+* `Flatpak/build.sh lint` checks the manifest and the last build with the rules of Flathub.
+
+### Nightly, beta and stable
+
+* The release "Nightly" has the Flatpak of `develop`, with the Flatpak branch `nightly`. The release of a tag has the
+  Flatpak of that tag, with the Flatpak branch `stable`. If the tag contains alpha, beta or rc, the Flatpak branch is
+  `beta`.
+* You can install the branches side by side. `flatpak run org.vocaluxe.Vocaluxe//nightly` starts the nightly version.
+  `flatpak make-current --user org.vocaluxe.Vocaluxe stable` selects the version that the application menu starts.
+  All versions use the same data folder.
+* A bundle does not update itself. To update, download the new file and install it with
+  `flatpak install --user --reinstall <file>`.
+
+### Notes for the Flatpak
+
+* The data folder is `~/.var/app/org.vocaluxe.Vocaluxe/config/Vocaluxe`.
+* The Flatpak can read songs in `~/Music`. To give access to a different song folder, use for example
+  `flatpak override --user --filesystem=/path/to/songs:ro org.vocaluxe.Vocaluxe`.
+* Vocaluxe uses hidapi for Wii remotes. hidapi needs access to the USB devices:
+  `flatpak override --user --device=all org.vocaluxe.Vocaluxe`.
+* The Flatpak has network access only for the web server. If you do not use the WebApp, you can remove the network
+  access: `flatpak override --user --unshare=network org.vocaluxe.Vocaluxe`.
 
 ## Notes
 

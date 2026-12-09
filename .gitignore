@@ -94,3 +94,7 @@ GstreamerSharpGlue/*.so
 /MacOS/Build
 /MacOS/Dependencies
 __pycache__/
+
+# Flatpak build (Flatpak/build.sh)
+/Flatpak/build/
+.flatpak-builder/
