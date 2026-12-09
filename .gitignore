@@ -88,6 +88,7 @@ tx.exe
 # macOS build
 *.o
 PitchTracker/libPitchTracker.dylib
+PitchTracker/libPitchTracker.dll.so
 GstreamerSharpGlue/*.dylib
 GstreamerSharpGlue/*.so
 /MacOS/Build

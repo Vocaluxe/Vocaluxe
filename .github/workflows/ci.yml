@@ -7,6 +7,7 @@
 # - forks:                  build + test only, artifacts get the "_non-official-by-<owner>" suffix
 # - macOS (Apple Silicon):  app as disk image (DMG), published with the Windows builds; pull requests build it only with
 #                           "[build mac]" in the latest commit message (macOS runners are often busy)
+# - Linux (x64):            build + test only, no artifacts (see HowToBuildLinux.md)
 name: CI
 
 on:
@@ -251,6 +252,61 @@ jobs:
         with:
           name: msbuild-log-${{ matrix.platform }}
           path: msbuild.binlog
+          if-no-files-found: ignore
+
+  # Linux (x64): build with the makefile and run the tests in the configuration ReleaseLinux, see HowToBuildLinux.md
+  linux:
+    name: Linux x64
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    permissions:
+      contents: read
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v7
+        with:
+          fetch-depth: 0 # full history and tags for "git describe" in linuxPreBuildEvent.sh
+
+      - name: Setup .NET
+        uses: actions/setup-dotnet@v6
+        with:
+          dotnet-version: 10.0.x
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v7
+        with:
+          node-version: 24
+          cache: npm
+          cache-dependency-path: WebApp/package-lock.json
+
+      - name: Cache NuGet packages
+        uses: actions/cache@v6
+        with:
+          path: ~/.nuget/packages
+          key: nuget-${{ runner.os }}-${{ hashFiles('**/*.csproj', 'Directory.Build.props', 'NuGet.Config') }}
+          restore-keys: nuget-${{ runner.os }}-
+
+      - name: Install GStreamer development files
+        # make builds the glue library for gstreamer-sharp (GstreamerSharpGlue) with them
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends libgstreamer1.0-dev
+
+      - name: Build
+        run: make
+
+      - name: Test
+        run: |
+          dotnet test Tests/Tests.csproj -c ReleaseLinux -p:Platform=x64 \
+            --logger 'trx;LogFileName=TestResult.trx' --logger 'console;verbosity=normal' \
+            --results-directory TestResults
+
+      - name: Upload test results
+        if: ${{ !cancelled() }}
+        uses: actions/upload-artifact@v7
+        with:
+          name: test-results-linux
+          path: TestResults/*.trx
           if-no-files-found: ignore
 
   # Pull requests build macOS only with "[build mac]" in the latest commit message, everything else always does

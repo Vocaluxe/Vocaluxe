@@ -35,6 +35,8 @@ namespace Vocaluxe.Lib
         private static bool _Initialized;
         private static string _FolderDialogResult;
         private static int _FolderDialogDone;
+        private static PosixSignalRegistration[] _CloseSignals;
+        private static int _CloseSignalCount;
 
         public static SDL_Window* MainWindow { get; set; }
 
@@ -58,7 +60,21 @@ namespace Vocaluxe.Lib
             }
 
             _Initialized = true;
+            // SDL changes SIGINT (Ctrl+C) and SIGTERM (e.g. "kill", logout) to SDL_EVENT_QUIT only if the signal has no other handler.
+            // .NET has its own handlers, so these signals stopped Vocaluxe at once, and the next start showed the crash reporter.
+            _CloseSignals = new[]
+            {
+                PosixSignalRegistration.Create(PosixSignal.SIGINT, _OnCloseSignal),
+                PosixSignalRegistration.Create(PosixSignal.SIGTERM, _OnCloseSignal)
+            };
             return true;
+        }
+
+        private static void _OnCloseSignal(PosixSignalContext context)
+        {
+            // Close Vocaluxe as with the close button of the window. A second signal stops the process at once, e.g. if the shutdown hangs.
+            var quit = new SDL_Event { type = (uint)SDL_EventType.SDL_EVENT_QUIT };
+            context.Cancel = Interlocked.Increment(ref _CloseSignalCount) == 1 && SDL3.SDL_PushEvent(&quit);
         }
 
         public static void Close()

@@ -95,7 +95,18 @@ namespace Vocaluxe
         {
             if (_Window != null)
             {
+                // SDL draws the window surface of the splash screen with an SDL renderer. On Linux, this renderer has its
+                // own OpenGL context, and SDL_DestroyWindow leaves no OpenGL context current. Then the OpenGL calls of
+                // the main window do nothing, and the window stays black (X11) or transparent (Wayland).
+                // Make the OpenGL context of the main window current again.
+                var glWindow = SDL3.SDL_GL_GetCurrentWindow();
+                var glContext = SDL3.SDL_GL_GetCurrentContext();
                 SDL3.SDL_DestroyWindow(_Window);
+                if (glWindow != null && glWindow != _Window && glContext != null)
+                {
+                    SDL3.SDL_GL_MakeCurrent(glWindow, glContext);
+                }
+
                 _Window = null;
             }
 
