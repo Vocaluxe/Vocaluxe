@@ -1,0 +1,110 @@
+# Flatpak of Vocaluxe, see HowToBuildLinux.md.
+# The runtime supplies FFmpeg 8 (all decoders with org.freedesktop.Platform.codecs-extra), GStreamer, hidapi and OpenAL.
+# The Flatpak bundles the .NET runtime (with ASP.NET Core), PortAudio and the WebApp.
+id: org.vocaluxe.Vocaluxe
+runtime: org.freedesktop.Platform
+runtime-version: '26.08'
+sdk: org.freedesktop.Sdk
+sdk-extensions:
+  - org.freedesktop.Sdk.Extension.dotnet10
+  # Node.js for the build of the WebApp (the same version as in ci.yml)
+  - org.freedesktop.Sdk.Extension.node24
+command: vocaluxe
+finish-args:
+  - --share=ipc
+  - --socket=wayland
+  - --socket=fallback-x11
+  - --device=dri
+  # Gamepads (SDL3). Flatpak 1.18 gives only the input devices. Older versions ignore the condition and give all
+  # devices. So Flatpak 1.14 (e.g. Ubuntu 24.04), which does not know --device=input, can also install and use the app.
+  - --device=input
+  - --device-if=all:!has-input-device
+  - --socket=pulseaudio
+  # The web server for the WebApp. Phones in the local network connect to it. The server is off by default (options of
+  # Vocaluxe), and Vocaluxe uses the network for nothing else.
+  - --share=network
+  # Vocaluxe can read songs in ~/Music. The data folder is ~/.var/app/org.vocaluxe.Vocaluxe/config/Vocaluxe.
+  - --filesystem=xdg-music:ro
+
+modules:
+  # PortAudio for the microphones. The newest release (19.7.0) has no PulseAudio host API. Only the PulseAudio host API
+  # gives one device for each microphone in the sandbox. With ALSA, Vocaluxe would select ALSA, and the sandbox has
+  # only the ALSA device "pulse".
+  - name: portaudio
+    buildsystem: cmake-ninja
+    config-opts:
+      - -DCMAKE_BUILD_TYPE=Release
+      - -DPA_BUILD_SHARED_LIBS=ON
+      - -DPA_USE_PULSEAUDIO=ON
+      - -DPA_USE_ALSA=OFF
+      - -DPA_USE_JACK=OFF
+      - -DPA_USE_OSS=OFF
+      - -DPA_USE_SNDIO=OFF
+    cleanup:
+      - /include
+      - /lib/cmake
+      - /lib/pkgconfig
+    sources:
+      - type: git
+        url: https://github.com/PortAudio/portaudio.git
+        commit: 4587471ea9f6b45e69f96c213f9d9512c2fff3b7
+
+  - name: vocaluxe
+    buildsystem: simple
+    build-options:
+      append-path: /usr/lib/sdk/dotnet10/bin:/usr/lib/sdk/node24/bin
+      append-ld-library-path: /usr/lib/sdk/dotnet10/lib
+      env:
+        DOTNET_CLI_TELEMETRY_OPTOUT: 'true'
+        DOTNET_NOLOGO: 'true'
+        DOTNET_SKIP_FIRST_TIME_EXPERIENCE: 'true'
+        DOTNET_CLI_HOME: /run/build/vocaluxe/.dotnet
+        NUGET_PACKAGES: /run/build/vocaluxe/.nuget/packages
+        # The restore uses only the packages of nuget-sources.json. MSBuild reads environment variables as properties.
+        RestoreSources: /run/build/vocaluxe/nuget-sources
+        # npm installs the packages of the WebApp only from its cache. npm-sources.json fills the cache.
+        npm_config_cache: /run/build/vocaluxe/npm-cache
+        npm_config_offline: 'true'
+    build-commands:
+      # Remove the results of a local build. The dir source copies them.
+      - make -C PitchTracker clean
+      - make -C GstreamerSharpGlue clean
+      - find . -path ./.git -prune -o -type d -name obj -prune -exec rm -rf {} +
+      - make
+      - make install INSTALLPATH=/app/lib/vocaluxe
+      # Copy the .NET runtime and the ASP.NET Core runtime to /app/lib/dotnet. Do this after the build: the script also
+      # adds /app/bin/dotnet without the SDK, and /app/bin comes before the SDK in PATH.
+      - /usr/lib/sdk/dotnet10/bin/install.sh
+      # Keep the debug symbols only for Vocaluxe (for line numbers in stack traces). Remove the others.
+      - find /app/lib/vocaluxe -name '*.pdb' ! -name 'Vocaluxe*' -delete
+      - install -Dm755 vocaluxe.sh /app/bin/vocaluxe
+      - install -Dm644 Flatpak/org.vocaluxe.Vocaluxe.desktop -t /app/share/applications
+      - install -Dm644 Flatpak/org.vocaluxe.Vocaluxe.metainfo.xml -t /app/share/metainfo
+      - install -Dm644 Flatpak/org.vocaluxe.Vocaluxe.png -t /app/share/icons/hicolor/256x256/apps
+    sources:
+      - type: dir
+        path: ..
+        skip:
+          - .claude
+          - .idea
+          - .vs
+          - .vscode
+          - .flatpak-builder
+          - Flatpak/build
+          - WebApp/node_modules
+          - WebApp/dist
+      - nuget-sources.json
+      - npm-sources.json
+      # The videos of the theme "Vocaluxe 2024". The Windows and macOS builds add the same videos (see ci.yml).
+      - type: archive
+        url: https://github.com/Vocaluxe/VocaluxeDependencies/raw/4c2f7a634156ca356998c6dd42ffe653586615ed/zips/themes/vocaluxe.themes.vocaluxe-2024.video-part1.zip
+        sha256: 82db5ea81f1171eba70e31466339c7ef2a64637ca3d25f5faac5af8a312f4085
+        strip-components: 0
+        dest: Output
+      - type: script
+        dest-filename: vocaluxe.sh
+        commands:
+          - export DOTNET_ROOT=/app/lib/dotnet
+          # SDL uses this ID as the Wayland app ID and the X11 window class. Then the desktop shows the correct icon.
+          - export SDL_APP_ID=org.vocaluxe.Vocaluxe
+          - exec /app/lib/vocaluxe/Vocaluxe "$@"

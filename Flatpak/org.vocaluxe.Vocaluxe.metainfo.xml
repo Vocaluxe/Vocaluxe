@@ -1,0 +1,120 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Copyright Vocaluxe Team -->
+<component type="desktop-application">
+  <id>org.vocaluxe.Vocaluxe</id>
+
+  <name>Vocaluxe</name>
+  <summary>Sing karaoke and score points</summary>
+
+  <developer id="org.vocaluxe">
+    <name>Vocaluxe Team</name>
+  </developer>
+
+  <metadata_license>CC0-1.0</metadata_license>
+  <project_license>GPL-3.0-or-later</project_license>
+
+  <description>
+    <p>
+      Vocaluxe is a karaoke game. Up to six players sing along with the music into microphones.
+      The game gives points for the pitch of each voice and for the rhythm of the singing.
+    </p>
+    <p>
+      Vocaluxe plays songs in the UltraStar format. The game does not include songs.
+      Add your own songs, or get songs in this format from the internet.
+    </p>
+    <p>Features:</p>
+    <ul>
+      <li>Six party modes: Challenge, Tic-Tac-Toe, Knockout Tournament, Team Survival, Partner Swap and Rule Roulette</li>
+      <li>Duets with different notes for each singer</li>
+      <li>Medley mode with short parts of many songs in a row</li>
+      <li>Player profiles with avatars, and highscore lists</li>
+      <li>Playlists, and many ways to search and sort the songs</li>
+      <li>Control with keyboard, mouse or gamepad</li>
+      <li>Optional WebApp for phones in the local network: search songs, add songs to the queue, use the phone as a remote control, and take a profile photo</li>
+      <li>User interface in many languages</li>
+    </ul>
+  </description>
+
+  <launchable type="desktop-id">org.vocaluxe.Vocaluxe.desktop</launchable>
+
+  <url type="homepage">https://www.vocaluxe.org</url>
+  <url type="bugtracker">https://github.com/Vocaluxe/Vocaluxe/issues</url>
+  <url type="help">https://github.com/Vocaluxe/Vocaluxe/wiki</url>
+  <url type="translate">https://www.transifex.com/projects/p/vocaluxe/</url>
+  <url type="vcs-browser">https://github.com/Vocaluxe/Vocaluxe</url>
+
+  <content_rating type="oars-1.1" />
+
+  <supports>
+    <control>keyboard</control>
+    <control>pointing</control>
+    <control>gamepad</control>
+  </supports>
+
+  <recommends>
+    <display_length compare="ge">768</display_length>
+  </recommends>
+
+  <branding>
+    <color type="primary" scheme_preference="light">#e5d9f9</color>
+    <color type="primary" scheme_preference="dark">#3a1f6e</color>
+  </branding>
+
+  <keywords>
+    <keyword>karaoke</keyword>
+    <keyword>singing</keyword>
+    <keyword>party</keyword>
+    <keyword>UltraStar</keyword>
+  </keywords>
+
+  <screenshots>
+    <screenshot type="default">
+      <caption>Song categories with generated covers</caption>
+      <image>https://raw.githubusercontent.com/Vocaluxe/Vocaluxe/23b8841b0aa8e1a2f43feb02d318cdb5dec5f78f/img/posts/release-04_generated_cover.png</image>
+    </screenshot>
+    <screenshot>
+      <caption>Overview of the Challenge party mode</caption>
+      <image>https://raw.githubusercontent.com/Vocaluxe/Vocaluxe/23b8841b0aa8e1a2f43feb02d318cdb5dec5f78f/img/posts/release-04_challenge_mode.png</image>
+    </screenshot>
+    <screenshot>
+      <caption>Tic-Tac-Toe party mode for two teams</caption>
+      <image>https://raw.githubusercontent.com/Vocaluxe/Vocaluxe/23b8841b0aa8e1a2f43feb02d318cdb5dec5f78f/img/posts/release-04_tic_tac_toe.png</image>
+    </screenshot>
+  </screenshots>
+
+  <releases>
+    <release version="0.5.0.rc" date="2024-12-01" type="development">
+      <url type="details">https://github.com/Vocaluxe/Vocaluxe/releases/tag/0.5.0.rc</url>
+      <description>
+        <p>Release candidate for version 0.5.0. Some of the changes:</p>
+        <ul>
+          <li>New default theme "Vocaluxe 2024"</li>
+          <li>Rating bar on the sing screen</li>
+          <li>Basic support for rap notes</li>
+          <li>More functions to search and sort the song list</li>
+          <li>More keyboard shortcuts</li>
+          <li>Better gamepad controls</li>
+        </ul>
+      </description>
+    </release>
+    <release version="0.4.1" date="2020-03-10" type="stable">
+      <url type="details">https://github.com/Vocaluxe/Vocaluxe/releases/tag/0.4.1</url>
+      <description>
+        <p>
+          This release fixes bugs in version 0.4.0. Vocaluxe did not start on some Windows systems.
+          Changes to the PortAudio backend fix this problem. The release also fixes some smaller bugs.
+        </p>
+      </description>
+    </release>
+    <release version="0.4.0" date="2017-09-28" type="stable">
+      <url type="details">https://github.com/Vocaluxe/Vocaluxe/releases/tag/0.4.0</url>
+      <description>
+        <p>
+          Vocaluxe 0.4 "Blue Sunrise" is the first stable release since December 2012.
+          It adds party modes, and it makes covers for songs that have no cover.
+          It also updates the audio and video libraries.
+        </p>
+      </description>
+    </release>
+  </releases>
+</component>

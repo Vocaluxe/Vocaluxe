@@ -21,17 +21,12 @@ using System.IO;
 using System.Linq;
 using VocaluxeLib;
 using VocaluxeLib.Log;
-#if WIN || MAC
 using Newtonsoft.Json.Linq;
-#endif
-#if WIN || MAC
 using VocaluxeWeb.Hosting;
-#endif
 
 namespace Vocaluxe.Base.Web
 {
     /// Starts and stops the embedded webserver (project VocaluxeWeb) and runs its requests on the main thread.
-    /// The webserver is not available in Linux builds yet.
     static class CWebServer
     {
         private const string _CertificateFileName = "WebServer.pfx";
@@ -41,9 +36,7 @@ namespace Vocaluxe.Base.Web
 
         public static readonly CRemoteKeyboard Controller = new CRemoteKeyboard();
 
-#if WIN || MAC
         private static CWebHost _Host;
-#endif
         private static readonly List<string> _PhotosOfThisRound = new List<string>();
 
         public static void Init()
@@ -53,7 +46,6 @@ namespace Vocaluxe.Base.Web
                 return;
             }
 
-#if WIN || MAC
             var options = new CWebServerOptions
             {
                 Port = CConfig.Config.Server.ServerPort,
@@ -77,47 +69,33 @@ namespace Vocaluxe.Base.Web
                 host.Dispose();
                 CLog.Error(e, "Could not start the webserver on port {Port}. You may try a different port (change it in config.xml).", new object[] { options.Port }, true);
             }
-#endif
         }
 
         public static void Close()
         {
-#if WIN || MAC
             _Host?.Dispose();
             _Host = null;
-#endif
         }
 
         /// Runs pending webserver requests. Called once per frame from the main thread.
         public static void ProcessTasks()
         {
-#if WIN || MAC
             _Host?.Tick();
-#endif
         }
 
         public static bool IsServerRunning()
         {
-#if WIN || MAC
             return _Host != null && _Host.IsRunning;
-#else
-            return false;
-#endif
         }
 
         public static string GetServerAddress()
         {
-#if WIN || MAC
             return _Host?.Address?.AbsoluteUri ?? "";
-#else
-            return "";
-#endif
         }
 
         /// Name of the playlist used as WebApp queue; read from the webserver settings also while the server is off.
         public static string GetQueuePlaylistName()
         {
-#if WIN || MAC
             if (_Host != null)
             {
                 return _Host.QueuePlaylistName;
@@ -139,14 +117,12 @@ namespace Vocaluxe.Base.Web
             {
                 CLog.Warning(e, "Could not read the webserver settings");
             }
-#endif
             return _DefaultQueuePlaylistName;
         }
 
         /// The queue with requesters and singers, or null if the webserver is not running.
         public static IList<CWebQueue.CItem> GetQueueItems()
         {
-#if WIN || MAC
             return _Host?.GetQueueForGame().Select(i => new CWebQueue.CItem
             {
                 SongId = i.SongId,
@@ -156,21 +132,16 @@ namespace Vocaluxe.Base.Web
                 PlayerIds = i.PlayerIds,
                 PlayerNames = i.PlayerNames
             }).ToList();
-#else
-            return null;
-#endif
         }
 
         /// The queue entry at this position was started from the queue screen: it leaves the queue.
         public static void MarkQueueEntryStarted(int index)
         {
-#if WIN || MAC
             if (_Host != null)
             {
                 _Host.MarkQueueEntryStarted(index);
                 return;
             }
-#endif
             CWebQueue.Remove(index);
         }
 

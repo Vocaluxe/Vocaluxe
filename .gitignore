@@ -88,8 +88,13 @@ tx.exe
 # macOS build
 *.o
 PitchTracker/libPitchTracker.dylib
+PitchTracker/libPitchTracker.dll.so
 GstreamerSharpGlue/*.dylib
 GstreamerSharpGlue/*.so
 /MacOS/Build
 /MacOS/Dependencies
 __pycache__/
+
+# Flatpak build (Flatpak/build.sh)
+/Flatpak/build/
+.flatpak-builder/

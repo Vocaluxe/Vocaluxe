@@ -352,9 +352,8 @@ void main()
             return shader;
         }
 
-        public override void Close()
+        protected override void _CloseRenderer()
         {
-            base.Close();
             if (_Context == null)
             {
                 return;
