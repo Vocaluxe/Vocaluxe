@@ -64,6 +64,12 @@ namespace VocaluxeLib.Menu
         private SColorF _Color;
         private SColorF _ColorProcessed;
 
+        public SColorF ProcessedColor
+        {
+            get { return _ColorProcessed; }
+            set { _ColorProcessed = value; }
+        }
+
         public float Alpha
         {
             get { return _Alpha; }
