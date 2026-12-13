@@ -141,7 +141,6 @@ namespace Vocaluxe.Base
         public const string FolderNameThemes = "Themes";
         public const string FolderNameThemeFonts = "Fonts";
         public const string FolderNameScreens = "Screens";
-        public const string FolderNamePhotos = "Photos";
         public const string FolderNameWebsite = "Website";
         public const string FolderNameSounds = "Sounds";
         public const string FolderNameLanguages = "Languages";

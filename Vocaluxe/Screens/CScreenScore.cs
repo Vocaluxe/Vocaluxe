@@ -52,7 +52,6 @@ namespace Vocaluxe.Screens
         private const string _ScreenSettingShortRating = "ScreenSettingShortRating";
         private const string _ScreenSettingShortDifficulty = "ScreenSettingShortDifficulty";
 
-        private CBackground _SlideShowBG;
 
         private string[,] _TextNames;
         private string[,] _TextScores;
@@ -105,10 +104,6 @@ namespace Vocaluxe.Screens
             _ThemeProgressBars = progressBars.ToArray();
 
             _ThemeScreenSettings = new string[] { _ScreenSettingShortScore, _ScreenSettingShortRating, _ScreenSettingShortDifficulty };
-
-            _SlideShowBG = GetNewBackground();
-            _AddBackground(_SlideShowBG);
-            _SlideShowBG.Z--;
         }
 
         public override void LoadTheme(string xmlPath)
@@ -203,7 +198,6 @@ namespace Vocaluxe.Screens
 
             _SetVisibility();
             _UpdateRatings();
-            _SlideShowBG.Visible = _UpdateBackground();
 
             var lastSong = CGame.GetSong(CGame.NumRounds - 1);
             if (lastSong != null)
@@ -750,18 +744,6 @@ namespace Vocaluxe.Screens
                     }
                 }
             }
-        }
-
-        private bool _UpdateBackground()
-        {
-            var photos = CWebServer.GetPhotosOfThisRound();
-            _SlideShowBG.RemoveSlideShowTextures();
-            foreach (var photo in photos)
-            {
-                _SlideShowBG.AddSlideShowTexture(photo);
-            }
-
-            return photos.Length > 0;
         }
 
         private void _LeaveScreen()
