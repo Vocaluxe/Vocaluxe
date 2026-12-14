@@ -10,10 +10,13 @@
     <SelfContained>false</SelfContained>
     <GenerateDependencyFile>false</GenerateDependencyFile>
     <AllowUnsafeBlocks>true</AllowUnsafeBlocks>
-    <RuntimeIdentifiers>win-x86;win-x64;linux-x64;osx-arm64</RuntimeIdentifiers>
     <IsWindowsConfig>$(Configuration.EndsWith('Win'))</IsWindowsConfig>
     <IsLinuxConfig>$(Configuration.EndsWith('Linux'))</IsLinuxConfig>
     <IsMacConfig>$(Configuration.EndsWith('Mac'))</IsMacConfig>
+    <!-- The restore downloads the runtime packs of each of these runtimes, in the version of the SDK.
+         The Linux build uses only RuntimeIdentifier linux-x64 and needs no runtime pack. Without the list, the offline
+         build of the Flatpak (Flatpak/nuget-sources.json) does not depend on the SDK version. -->
+    <RuntimeIdentifiers Condition="'$(IsLinuxConfig)' != 'true'">win-x86;win-x64;linux-x64;osx-arm64</RuntimeIdentifiers>
   </PropertyGroup>
 
   <PropertyGroup Condition="'$(IsWindowsConfig)' == 'true'">

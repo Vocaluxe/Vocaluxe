@@ -58,6 +58,7 @@ namespace Vocaluxe.Lib.Draw
         public override void Close()
         {
             base.Close();
+            _CloseRenderer();
             if (_Window != null)
             {
                 if (CSdl.MainWindow == _Window)
@@ -69,6 +70,12 @@ namespace Vocaluxe.Lib.Draw
                 _Window = null;
             }
         }
+
+        /// <summary>
+        ///     Releases the renderer resources, e.g. the GL context. Runs after the textures are disposed and before the window is destroyed:
+        ///     GL calls after SDL_DestroyWindow crash with Mesa on Linux.
+        /// </summary>
+        protected virtual void _CloseRenderer() { }
 
         protected override void _EnterFullScreen()
         {

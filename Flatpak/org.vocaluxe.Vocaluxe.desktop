@@ -1,0 +1,12 @@
+[Desktop Entry]
+Type=Application
+Version=1.0
+Name=Vocaluxe
+GenericName=Karaoke
+Comment=Sing karaoke and score points
+Keywords=game;party;singing;karaoke;
+Icon=org.vocaluxe.Vocaluxe
+Exec=vocaluxe
+Terminal=false
+StartupNotify=false
+Categories=Game;ArcadeGame;

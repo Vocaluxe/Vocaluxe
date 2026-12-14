@@ -99,7 +99,10 @@ namespace Vocaluxe.Base
 #if INSTALLER
         public static readonly string DataFolder = Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.MyDocuments), "Vocaluxe");
 #elif LINUX
-        public static readonly string DataFolder = Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.ApplicationData), "Vocaluxe");
+        // ~/.config/Vocaluxe. Without SpecialFolderOption.DoNotVerify, GetFolderPath returns "" if ~/.config does not exist,
+        // and the data folder becomes relative to the working directory. Program._Run creates the folder.
+        public static readonly string DataFolder =
+            Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.ApplicationData, Environment.SpecialFolderOption.DoNotVerify), "Vocaluxe");
 #elif MAC
         // the app bundle is not writable: ~/Library/Application Support/Vocaluxe
         public static readonly string DataFolder = Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.UserProfile), "Library", "Application Support", "Vocaluxe");

@@ -66,9 +66,9 @@ namespace Vocaluxe
 #endif
             AppDomain.CurrentDomain.AssemblyResolve += _AssemblyResolver;
             AssemblyLoadContext.Default.ResolvingUnmanagedDll += _NativeLibraryResolver;
-#if MAC
-            // Started from the app bundle or Finder the working directory is "/" or the home folder,
-            // but some files (e.g. the languages) are loaded relative to the program folder.
+#if MAC || LINUX
+            // Started from a launcher (app bundle, Finder, desktop file) or a shell in another folder, the working directory
+            // is not the program folder, but some files (e.g. the languages) are loaded relative to the program folder.
             Environment.CurrentDirectory = AppDomain.CurrentDomain.BaseDirectory;
 #endif
             _Main(args);

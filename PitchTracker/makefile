@@ -16,7 +16,7 @@ ifeq ($(shell uname),Darwin)
 	$(CXX) -shared -o libPitchTracker.dylib -fPIC $(objects)
 	cp libPitchTracker.dylib ../Output/
 else
-	gcc -shared -o libPitchTracker.dll.so -fPIC $(objects)
+	$(CXX) -shared -o libPitchTracker.dll.so -fPIC $(objects)
 	strip libPitchTracker.dll.so
 	cp libPitchTracker.dll.so ../Output/
 endif
