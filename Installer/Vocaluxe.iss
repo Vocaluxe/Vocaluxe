@@ -63,7 +63,7 @@
 #endif
 
 ; Files that are created at runtime or belong to other platforms - never pack them
-#define UserDataExcludes "\Linux,\Songs,\Logs,\Screenshots,\Photos,\Playlists,\WebCache,\CoverCache,\Config.xml,\HighscoreDB.sqlite,\CoverDB.sqlite,\Ultrastar.db,\WebServer.pfx,\WebServer.json,*.pdb,*.log"
+#define UserDataExcludes "\Linux,\Songs,\Logs,\Screenshots,\Playlists,\WebCache,\CoverCache,\Config.xml,\HighscoreDB.sqlite,\CoverDB.sqlite,\Ultrastar.db,\WebServer.pfx,\WebServer.json,*.pdb,*.log"
 
 [Setup]
 AppId={{9873707B-271F-41D1-BCF9-5FA71A5AEBC9}
