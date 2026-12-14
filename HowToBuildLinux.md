@@ -50,10 +50,12 @@ Set `INSTALLPATH`, `ICONPATH` or `DESTDIR` to use other folders.
 ## Flatpak
 
 The folder `Flatpak` contains a Flatpak manifest for the app ID `org.vocaluxe.Vocaluxe`.
-The runtime `org.freedesktop.Platform` 26.08 supplies FFmpeg, GStreamer, hidapi and OpenAL.
+The runtime `org.freedesktop.Platform` supplies FFmpeg, GStreamer, hidapi and OpenAL.
 The Flatpak bundles the .NET runtime and PortAudio (with the PulseAudio host API).
 The build does not use the network. `Flatpak/nuget-sources.json` lists the NuGet packages, and
-`Flatpak/npm-sources.json` lists the npm packages of the WebApp.
+`Flatpak/npm-sources.json` lists the npm packages of the WebApp. `Flatpak/update-sources.sh` writes both lists from the
+project files. `Flatpak/build.sh` and the CI run it before each build, so git ignores the lists.
+The build also writes the release of the metainfo (version and date) from git. The release notes are only on GitHub.
 
 ### Build with podman
 
@@ -71,16 +73,17 @@ volume.
 
 ### Build with flatpak-builder
 
+`Flatpak/update-sources.sh` needs a git checkout, network access, git and python3. It installs the SDK and the .NET
+extension of the manifest if they are missing:
+
 ```bash
+Flatpak/update-sources.sh
 flatpak-builder --user --install --install-deps-from=flathub --force-clean Flatpak/build/app Flatpak/org.vocaluxe.Vocaluxe.yml
 flatpak run org.vocaluxe.Vocaluxe
 ```
 
 ### Maintenance
 
-* After a change of a `PackageReference` or of `WebApp/package-lock.json`, run `Flatpak/build.sh sources` and commit
-  `Flatpak/nuget-sources.json` and `Flatpak/npm-sources.json`. Without podman, run `Flatpak/update-sources.sh` (it
-  needs flatpak and the SDK extension `dotnet10`).
 * `Flatpak/build.sh lint` checks the manifest and the last build with the rules of Flathub.
 
 ### Nightly, beta and stable

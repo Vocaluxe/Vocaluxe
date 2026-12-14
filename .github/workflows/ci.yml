@@ -320,6 +320,7 @@ jobs:
     permissions:
       contents: read
     container:
+      # Use the image for the runtime branch of the manifest (runtime-version in Flatpak/org.vocaluxe.Vocaluxe.yml)
       image: ghcr.io/flathub-infra/flatpak-github-actions:freedesktop-26.08
       options: --privileged # flatpak-builder needs namespaces for its sandbox
       # The image has the runtimes in /var/lib/flatpak, on overlayfs. There, flatpak cannot update or remove them
@@ -367,21 +368,13 @@ jobs:
           echo "branch=$branch" >> "$GITHUB_OUTPUT"
 
       # The build has no network. It gets the packages from Flatpak/nuget-sources.json and Flatpak/npm-sources.json.
-      # Write both lists again, so that a changed package (e.g. from Dependabot) does not stop the build. If this step
-      # fails, the build uses the committed lists.
-      - name: Update package lists
-        continue-on-error: true
+      # This step writes both lists from the project files, so that they always agree (e.g. after a Dependabot update).
+      - name: Write package lists
         run: |
           # The job runs as root, but the checkout belongs to the user of the runner. Without this, git stops with
           # "detected dubious ownership" (exit code 128).
           git config --global --add safe.directory "$GITHUB_WORKSPACE"
-          flatpak install -y --noninteractive --or-update flathub org.freedesktop.Sdk//26.08 \
-            org.freedesktop.Sdk.Extension.dotnet10//26.08
           Flatpak/update-sources.sh
-          if ! git diff --quiet -- Flatpak/nuget-sources.json Flatpak/npm-sources.json; then
-            git diff --stat -- Flatpak/nuget-sources.json Flatpak/npm-sources.json
-            echo "::warning::Flatpak/*-sources.json are out of date. Run \"Flatpak/build.sh sources\" and commit them."
-          fi
 
       - name: Build
         uses: flatpak/flatpak-github-actions/flatpak-builder@v6

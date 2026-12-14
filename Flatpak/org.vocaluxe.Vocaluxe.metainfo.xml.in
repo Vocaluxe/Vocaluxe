@@ -82,39 +82,10 @@
     </screenshot>
   </screenshots>
 
+  <!-- The build writes the release from git (see org.vocaluxe.Vocaluxe.yml). The release notes are on GitHub. -->
   <releases>
-    <release version="0.5.0.rc" date="2024-12-01" type="development">
-      <url type="details">https://github.com/Vocaluxe/Vocaluxe/releases/tag/0.5.0.rc</url>
-      <description>
-        <p>Release candidate for version 0.5.0. Some of the changes:</p>
-        <ul>
-          <li>New default theme "Vocaluxe 2024"</li>
-          <li>Rating bar on the sing screen</li>
-          <li>Basic support for rap notes</li>
-          <li>More functions to search and sort the song list</li>
-          <li>More keyboard shortcuts</li>
-          <li>Better gamepad controls</li>
-        </ul>
-      </description>
-    </release>
-    <release version="0.4.1" date="2020-03-10" type="stable">
-      <url type="details">https://github.com/Vocaluxe/Vocaluxe/releases/tag/0.4.1</url>
-      <description>
-        <p>
-          This release fixes bugs in version 0.4.0. Vocaluxe did not start on some Windows systems.
-          Changes to the PortAudio backend fix this problem. The release also fixes some smaller bugs.
-        </p>
-      </description>
-    </release>
-    <release version="0.4.0" date="2017-09-28" type="stable">
-      <url type="details">https://github.com/Vocaluxe/Vocaluxe/releases/tag/0.4.0</url>
-      <description>
-        <p>
-          Vocaluxe 0.4 "Blue Sunrise" is the first stable release since December 2012.
-          It adds party modes, and it makes covers for songs that have no cover.
-          It also updates the audio and video libraries.
-        </p>
-      </description>
+    <release version="@VERSION@" date="@DATE@" type="@TYPE@">
+      <url type="details">@URL@</url>
     </release>
   </releases>
 </component>

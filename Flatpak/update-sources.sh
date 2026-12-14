@@ -1,21 +1,37 @@
 #!/bin/sh
 # Writes the package lists for the offline build of the Flatpak:
-# - Flatpak/nuget-sources.json, the NuGet packages. Run this script after each change of a PackageReference.
-# - Flatpak/npm-sources.json, the npm packages of the WebApp. Run this script after each change of
-#   WebApp/package-lock.json.
+# - Flatpak/nuget-sources.json, the NuGet packages of the projects.
+# - Flatpak/npm-sources.json, the npm packages of the WebApp, from WebApp/package-lock.json.
+# Flatpak/build.sh and the CI run this script before each build. So the lists always agree with the project files, and
+# git ignores them.
 #
-# Requirements: flatpak, python3 and git, with org.freedesktop.Sdk//26.08 and org.freedesktop.Sdk.Extension.dotnet10//26.08
-# installed. The Flathub CI image has all of them (see Flatpak/build.sh).
+# Requirements: a git checkout, network access, flatpak, python3 and git. The script installs the SDK and the .NET
+# extension of the manifest if they are missing.
 #
 # The script restores the projects of the Linux build with the .NET SDK of the Flatpak build, in a temporary copy of the
 # project files. Then it lists each package with its URL on nuget.org and its SHA-512 checksum.
 # The format is the same as the format of flatpak-dotnet-generator (github.com/flatpak/flatpak-builder-tools).
 set -eu
 
-SDK_BRANCH=26.08
-DOTNET=dotnet10
-
 ROOT=$(cd "$(dirname "$0")/.." && pwd)
+MANIFEST=$ROOT/Flatpak/org.vocaluxe.Vocaluxe.yml
+
+# Only the manifest has the versions: the runtime branch (e.g. 26.08) and the .NET extension (e.g. dotnet10).
+SDK_BRANCH=$(sed -n "s/^runtime-version: *'\([^']*\)'.*/\1/p" "$MANIFEST")
+DOTNET=$(sed -n 's/^ *- org\.freedesktop\.Sdk\.Extension\.\(dotnet[0-9]*\)$/\1/p' "$MANIFEST")
+if [ -z "$SDK_BRANCH" ] || [ -z "$DOTNET" ]; then
+    echo "$MANIFEST: runtime-version or the dotnet SDK extension not found." >&2
+    exit 1
+fi
+
+# Install the SDK and the .NET extension if they are missing. As root (the CI and Flatpak/build.sh), use the system
+# installation, like the Flathub CI image. Otherwise use the user installation, like "flatpak-builder --user".
+installation=--user
+[ "$(id -u)" -ne 0 ] || installation=--system
+for ref in org.freedesktop.Sdk//$SDK_BRANCH org.freedesktop.Sdk.Extension.$DOTNET//$SDK_BRANCH; do
+    flatpak info "$ref" > /dev/null 2>&1 || flatpak install $installation -y --noninteractive flathub "$ref"
+done
+
 WORK=$(mktemp -d)
 trap 'rm -rf "$WORK"' EXIT
 

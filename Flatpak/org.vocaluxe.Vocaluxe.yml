@@ -79,8 +79,23 @@ modules:
       - find /app/lib/vocaluxe -name '*.pdb' ! -name 'Vocaluxe*' -delete
       - install -Dm755 vocaluxe.sh /app/bin/vocaluxe
       - install -Dm644 Flatpak/org.vocaluxe.Vocaluxe.desktop -t /app/share/applications
-      - install -Dm644 Flatpak/org.vocaluxe.Vocaluxe.metainfo.xml -t /app/share/metainfo
       - install -Dm644 Flatpak/org.vocaluxe.Vocaluxe.png -t /app/share/icons/hicolor/256x256/apps
+      # The metainfo gets one release with the version and the date from git. The release notes stay on GitHub only.
+      # A tag links to its GitHub release. A build between two tags links to the list of commits.
+      - |
+        if version=$(git describe --exact-match --tags --exclude Nightly 2>/dev/null); then
+          url=https://github.com/Vocaluxe/Vocaluxe/releases/tag/$version
+          type=stable
+          if echo "$version" | grep -qiE 'alpha|beta|rc'; then type=development; fi
+        else
+          version=$(git describe --tags --exclude Nightly 2>/dev/null || echo 0.0.0-na-notversioned)
+          url=https://github.com/Vocaluxe/Vocaluxe/commits/$(git rev-parse HEAD 2>/dev/null || echo develop)
+          type=snapshot
+        fi
+        date=$(git log -1 --format=%cs 2>/dev/null || date +%F)
+        mkdir -p /app/share/metainfo
+        sed -e "s|@VERSION@|$version|" -e "s|@DATE@|$date|" -e "s|@TYPE@|$type|" -e "s|@URL@|$url|" \
+          Flatpak/org.vocaluxe.Vocaluxe.metainfo.xml.in > /app/share/metainfo/org.vocaluxe.Vocaluxe.metainfo.xml
     sources:
       - type: dir
         path: ..
@@ -93,6 +108,8 @@ modules:
           - Flatpak/build
           - WebApp/node_modules
           - WebApp/dist
+      # The package lists for the build without network. Flatpak/update-sources.sh writes them from the project files
+      # before each build. Git ignores them.
       - nuget-sources.json
       - npm-sources.json
       # The videos of the theme "Vocaluxe 2024". The Windows and macOS builds add the same videos (see ci.yml).
