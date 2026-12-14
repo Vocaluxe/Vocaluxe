@@ -31,10 +31,12 @@ Supported Operating Systems / Requirements:
   - Graphics card with OpenGL 3.3 or Direct3D 11 (feature level 10.0) support
   - macOS 14 (Sonoma) or later on a Mac with Apple Silicon (M1 or newer). The app is not signed by Apple and must be allowed
     by the user before the first start.
+  - Linux (x64) as Flatpak. Flatpak must be installed, the Flatpak contains everything else. Webcams are not supported
+    on Linux yet.
 
 
 ## 2. Download
-You can download precompiled binaries for Windows and macOS here:
+You can download precompiled binaries for Windows, macOS and Linux (Flatpak) here:
 https://vocaluxe.org/#download
 
 ## 3. Contributing
@@ -44,9 +46,11 @@ Check out [milestones](https://github.com/Vocaluxe/Vocaluxe/milestones) or our [
 ### Build Vocaluxe
 Building Vocaluxe is easy:
 Just follow the guide on our wiki to clone the repository and create your own Vocaluxe build:
-[Build Vocaluxe (Windows)](https://github.com/Vocaluxe/Vocaluxe/wiki/HowTo:-Build-Vocaluxe-(Windows))
+[HowToBuildWin.md](HowToBuildWin.md)
 
 For macOS (Apple Silicon) see [HowToBuildMac.md](HowToBuildMac.md).
+
+For Linux (x64) and the Flatpak see [HowToBuildLinux.md](HowToBuildLinux.md).
 
 The WebApp and the webserver (build with Node.js, development, REST API, translations) are described in [VocaluxeWeb/README.md](VocaluxeWeb/README.md).
 
