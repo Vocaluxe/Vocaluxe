@@ -37,7 +37,6 @@ namespace Vocaluxe.Base.Web
         public static readonly CRemoteKeyboard Controller = new CRemoteKeyboard();
 
         private static CWebHost _Host;
-        private static readonly List<string> _PhotosOfThisRound = new List<string>();
 
         public static void Init()
         {
@@ -151,17 +150,6 @@ namespace Vocaluxe.Base.Web
         public static void NotifyPlaylistChanged()
         {
             PlaylistVersion++;
-        }
-
-        /// Photos taken with the WebApp since the last call (shown as slideshow on the score screen).
-        public static string[] GetPhotosOfThisRound()
-        {
-            lock (_PhotosOfThisRound)
-            {
-                var result = _PhotosOfThisRound.ToArray();
-                _PhotosOfThisRound.Clear();
-                return result;
-            }
         }
     }
 }

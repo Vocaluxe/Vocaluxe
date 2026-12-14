@@ -1980,7 +1980,7 @@ namespace Vocaluxe.Screens
                 {
                     for (var i = 0; i < CGame.NumPlayers; i++)
                     {
-                        CGame.Players[i].VoiceNr = (i + 1) % 2;
+                        CGame.Players[i].VoiceNr = i % 2;
                     }
                 }
                 else
@@ -1991,6 +1991,8 @@ namespace Vocaluxe.Screens
                     }
                 }
             }
+
+            _UpdateVoiceColors(song);
 
             //Attention: This needs to be done after player-assignment!
             _SingNotes[_SingBars].Init(CGame.NumPlayers, CConfig.Config.Graphics.NumScreens);
@@ -2256,6 +2258,8 @@ namespace Vocaluxe.Screens
         {
             const float dt = 4f;
             const float rt = dt * 0.8f;
+            const float breakDt = 2f;
+            const float breakRt = breakDt * 0.8f;
 
             var song = CGame.GetSong();
             if (song == null || !song.NotesLoaded)
@@ -2309,7 +2313,7 @@ namespace Vocaluxe.Screens
                                CGame.GetTimeFromBeats(lines[currentLine].LastNoteBeat, song.Bpm);
 
                     // fade only if there is enough time for fading
-                    if (diff > 3.3f * dt)
+                    if (diff > 3.3f * breakDt)
                     {
                         // time elapsed since last line
                         var last = currentTime - CGame.GetTimeFromBeats(lines[currentLine].LastNoteBeat, song.Bpm);
@@ -2320,14 +2324,14 @@ namespace Vocaluxe.Screens
                         if (last < next)
                         {
                             // fade out
-                            alpha[i * 2] = 1f - last / rt;
+                            alpha[i * 2] = 1f - last / breakRt;
                         }
                         else
                         {
                             // fade in if it is time for
-                            if (next > dt)
+                            if (next > breakDt)
                             {
-                                alpha[i * 2] = 1f - (next - dt) / rt;
+                                alpha[i * 2] = 1f - (next - breakDt) / breakRt;
                             }
                         }
                     }
@@ -2679,6 +2683,40 @@ namespace Vocaluxe.Screens
             }
         }
         #endregion
+
+        private void _UpdateVoiceColors(CSong song)
+        {
+            _SetVoiceColor(song, 0, new[] { _LyricMain, _LyricMainTop }, new[] { _StaticLyricHelper, _StaticLyricHelperTop });
+            _SetVoiceColor(song, 1, new[] { _LyricMainDuet }, new[] { _StaticLyricHelperDuet });
+        }
+
+        private void _SetVoiceColor(CSong song, int voiceNr, string[] lyrics, string[] lyricHelpers)
+        {
+            var player = -1;
+            if (song.IsDuet)
+            {
+                for (var p = 0; p < CGame.NumPlayers; p++)
+                {
+                    if (CGame.Players[p].VoiceNr == voiceNr)
+                    {
+                        player = p;
+                        break;
+                    }
+                }
+            }
+
+            foreach (var name in lyrics)
+            {
+                ((SThemeLyrics)_Lyrics[name].GetTheme()).ProcessedColor.Get(PartyModeId, out var color);
+                _Lyrics[name].ProcessedColor = player < 0 ? color : new SColorF(CBase.Themes.GetPlayerColor(player + 1), color.A);
+            }
+
+            foreach (var name in lyricHelpers)
+            {
+                ((SThemeStatic)_Statics[name].GetTheme()).Color.Get(PartyModeId, out var color);
+                _Statics[name].Color = player < 0 ? color : new SColorF(CBase.Themes.GetPlayerColor(player + 1), color.A);
+            }
+        }
 
         private int _FindCurrentLine(CVoice voice, CSongLine[] lines, CSong song)
         {

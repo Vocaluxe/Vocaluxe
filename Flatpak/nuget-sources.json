@@ -15,10 +15,10 @@
     },
     {
         "type": "file",
-        "url": "https://api.nuget.org/v3-flatcontainer/microsoft.aspnetcore.jsonpatch/10.0.14/microsoft.aspnetcore.jsonpatch.10.0.14.nupkg",
-        "sha512": "bd87d813048bf11b7ad4acc6641f3f816bc6c3ec0f63c578e90fb4046def1c7423a9e021bafac55e58c84b5c714b1ef32f663360819452bb83e2d6226496ad4e",
+        "url": "https://api.nuget.org/v3-flatcontainer/microsoft.aspnetcore.jsonpatch/10.0.16/microsoft.aspnetcore.jsonpatch.10.0.16.nupkg",
+        "sha512": "ea401ba1024f5059d4d5a7f20c34207e6b4004569ac97e737d606e13b2e588aea0c02f6cdb5f352a384a431091fc682d1944adac6827a4589a6766f73bf83ca5",
         "dest": "nuget-sources",
-        "dest-filename": "microsoft.aspnetcore.jsonpatch.10.0.14.nupkg"
+        "dest-filename": "microsoft.aspnetcore.jsonpatch.10.0.16.nupkg"
     },
     {
         "type": "file",
@@ -29,10 +29,10 @@
     },
     {
         "type": "file",
-        "url": "https://api.nuget.org/v3-flatcontainer/microsoft.aspnetcore.mvc.newtonsoftjson/10.0.14/microsoft.aspnetcore.mvc.newtonsoftjson.10.0.14.nupkg",
-        "sha512": "6a2abeaab798517ed211f4f037a5471955e0bb6ccb239c6dbeaae24b21c5fe82d448745c7a1d7f736905e748d6c858b0aab440732c20e9d4b980adfe3d1e4702",
+        "url": "https://api.nuget.org/v3-flatcontainer/microsoft.aspnetcore.mvc.newtonsoftjson/10.0.16/microsoft.aspnetcore.mvc.newtonsoftjson.10.0.16.nupkg",
+        "sha512": "a4ff975b1f707b3a502190c90d50866654876d20ad84aa8571efc950915ebcbdc09271d88749f252537243b4fed6b9700cfcd42e9addb2f058ce074e4889113e",
         "dest": "nuget-sources",
-        "dest-filename": "microsoft.aspnetcore.mvc.newtonsoftjson.10.0.14.nupkg"
+        "dest-filename": "microsoft.aspnetcore.mvc.newtonsoftjson.10.0.16.nupkg"
     },
     {
         "type": "file",
