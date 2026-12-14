@@ -33,6 +33,10 @@ Supported Operating Systems / Requirements:
     The installer installs both runtimes automatically, the portable version (ZIP) already contains them
     (folder "dotnet"), so nothing has to be installed for it.
   - Graphics card with OpenGL 3.3 or Direct3D 11 (feature level 10.0) support
+  - macOS 14 (Sonoma) or later on a Mac with Apple Silicon (M1 or newer). The app is not signed by Apple and must be allowed
+    by the user before the first start.
+  - Linux (x64) as Flatpak. Flatpak must be installed, the Flatpak contains everything else. Webcams are not supported
+    on Linux yet.
 
 
 =================================

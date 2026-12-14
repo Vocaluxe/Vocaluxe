@@ -1,64 +1,42 @@
 # Build Vocaluxe - HowTo (Windows)
 
-* Navigate to the right repository: usually [Vocaluxe Main](https://github.com/Vocaluxe/Vocaluxe)
-* Navigate to the right branch: usually [develop](https://github.com/Vocaluxe/Vocaluxe/tree/develop) (The main branch of Vocaluxe)
-  
-  ![branch](https://cloud.githubusercontent.com/assets/5115160/4995706/bc5aa536-69c2-11e4-8534-b64573624a33.PNG)
+## Requirements
 
-* Copy the `URL` of the corresponding git file
-  
-  ![url](https://cloud.githubusercontent.com/assets/5115160/4995708/bc5af234-69c2-11e4-91d1-112972f35f01.PNG)
+* [Visual Studio 2026](https://visualstudio.microsoft.com/downloads/) with the workloads `.NET desktop development` and `Desktop development with C++`
+* [.NET 10 SDK](https://dotnet.microsoft.com/download/dotnet/10.0)
+* [Node.js (LTS)](https://nodejs.org). It is needed to build the WebApp (folder `WebApp`), which is built automatically together with the project `VocaluxeWeb`. Restart Visual Studio after installing it.
 
-* Make sure [Visual Studio 2026](https://visualstudio.microsoft.com/downloads/) with the workloads `.NET desktop development` and `Desktop development with C++` and the [.NET 10 SDK](https://dotnet.microsoft.com/download/dotnet/10.0) are installed
+## Clone the repository
 
-* Make sure [Node.js (LTS)](https://nodejs.org) is installed. It is needed to build the WebApp (folder `WebApp`), which is built automatically together with the project `VocaluxeWeb`. Restart Visual Studio after installing it.
+The main branch of Vocaluxe is `develop`. Use the URL of the [Vocaluxe repository](https://github.com/Vocaluxe/Vocaluxe) or of your fork:
+`https://github.com/Vocaluxe/Vocaluxe.git`
 
-* Clone the repository and open it
+**Method A: Visual Studio**
+* Start Visual Studio and click `Clone a repository` (or `Git` -> `Clone Repository...`)
+* Enter the URL and a target folder, then click `Clone`
 
-    **Method A: Use Visual Studio (2013+)'s git client:**
-    * Start Visual Studio
-    * `VIEW`->`Team Explorer`
-    * Click on the `Connect to a Team Project` button inside the `Team Explorer` 
-    * Click on `Clone` under `Local Git Repositories`
-    * Enter `[theCopiedGitUrl]` in the first field
-    * Enter a target folder in the second field
-    * Click clone
-    ![vsclone](https://cloud.githubusercontent.com/assets/5115160/4998350/de81ca76-69d7-11e4-983d-d2886aa9faa0.png)
-
- **Method B: Use commandline git client:**
-    * Make sure git is installed [git-scm](http://git-scm.com/)
-    * Open a `git bash` (there should be a link in the start menu) 
-    or a normal commandline if you have added git to the `PATH` variable
-    * Navigate to the folder where git should create the Vocaluxe project folder
-    
-      ```
-      cd [PathToYourFolder]
-      ```
-    * Clone the repository (could take some time...) 
-      ```
-      git clone [theCopiedGitUrl]
-      ```
-      ![clone](https://cloud.githubusercontent.com/assets/5115160/4995707/bc5aa6da-69c2-11e4-95cb-71ac7b0c3fc8.png)
-    
-    * Now you should find a Folder `Vocaluxe` in the given directory -> navigate into it
-    
-    * Open the file `Vocaluxe.sln` with Visual Studio
-
-* Configure the build target to `ReleaseWin` and `x86` or `x64` (if unsure -> select `x86`)
-* Build the projects by clicking `"Build"->"Build solution"` or just press `Control`+`Shift`+`B`
-  
-  ![build](https://cloud.githubusercontent.com/assets/5115160/4995709/bc5b3474-69c2-11e4-9d9b-b49f8a3b315d.png)
-
-* Check if your build was successful
-  ![buildsuccess](https://cloud.githubusercontent.com/assets/5115160/4995710/bc5b4fe0-69c2-11e4-8b0f-4acaeffbc568.png)
-
-* YOUR build should have appeared here:
+**Method B: Command line**
+* Make sure [git](https://git-scm.com/) is installed
+* Open a command line in the folder where git should create the Vocaluxe folder and run:
   ```
-  [PathToYourFolder]\Vocaluxe\Output
+  git clone https://github.com/Vocaluxe/Vocaluxe.git
   ```
+
+## Build
+
+* Open the file `Vocaluxe.sln` with Visual Studio
+* Select the configuration `ReleaseWin` and the platform `x64` (`x86` is only needed for 32-bit Windows)
+* Build the projects with `Build` -> `Build Solution` or `Ctrl`+`Shift`+`B`.
+  The first build downloads FFmpeg, GStreamer and PortAudio.
+* Your build is in the folder `[PathToYourFolder]\Vocaluxe\Output`
 * Run `Vocaluxe.exe` or copy the whole folder to a location of your choice
-* Have fun! 
+
+## Theme videos
+
+The background and intro videos of the theme "Vocaluxe 2024" are not in the repository. Download
+[vocaluxe.themes.vocaluxe-2024.video-part1.zip](https://github.com/Vocaluxe/VocaluxeDependencies/raw/master/zips/themes/vocaluxe.themes.vocaluxe-2024.video-part1.zip)
+and extract it into the folder `Output`. Without them Vocaluxe runs, but without these videos.
 
 ## Build the installer
-To create the Windows setup (Inno Setup) run `Installer\build-installer.ps1`.
+To create the Windows setup (Inno Setup) run `Installer\build-installer.ps1`. It also downloads the theme videos.
 See [Installer/README.md](Installer/README.md) for the requirements and details.
