@@ -31,7 +31,7 @@
     <key>NSMicrophoneUsageDescription</key>
     <string>Vocaluxe needs the microphone to rate your singing.</string>
     <key>NSCameraUsageDescription</key>
-    <string>Vocaluxe can show the webcam image while singing and take photos for the score screen.</string>
+    <string>Vocaluxe can show the webcam image while singing and take pictures for player profiles.</string>
     <key>NSLocalNetworkUsageDescription</key>
     <string>The Vocaluxe web app on phones and tablets connects to Vocaluxe in the local network.</string>
 </dict>

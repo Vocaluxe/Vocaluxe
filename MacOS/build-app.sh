@@ -97,7 +97,7 @@ mkdir -p "$APP/Contents/MacOS" "$PROGRAM"
 
 # program files; user data (config, profiles, songs, ...) is stored in ~/Library/Application Support/Vocaluxe
 rsync -a \
-    --exclude 'Config.xml' --exclude '*.sqlite' --exclude 'Logs/' --exclude 'Screenshots/' --exclude 'Photos/' \
+    --exclude 'Config.xml' --exclude '*.sqlite' --exclude 'Logs/' --exclude 'Screenshots/' \
     --exclude 'Playlists/' --exclude 'WebCache/' --exclude 'WebServer.*' --exclude 'Linux/' --exclude '.DS_Store' \
     --exclude '/libs/unmanaged/' --exclude 'libgstreamersharpglue*' \
     Output/ "$PROGRAM/"

@@ -51,7 +51,6 @@ tx.exe
 /Output/*.dylib
 /Output/runtimes
 /Output/PartyModes/*/*.dll
-/Output/Photos
 /Output/Screenshots
 /Output/Website
 /Output/WebServer.pfx
