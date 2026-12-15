@@ -1551,7 +1551,7 @@ namespace Vocaluxe.Screens
         {
             _CloseSong();
 
-            CGame.ResetPlayer();
+            _ResetPlayerKeepVoices();
             _LoadCurrentSong();
 
             _StartSong();
@@ -1565,7 +1565,7 @@ namespace Vocaluxe.Screens
             _CloseSong();
 
             CGame.Reset();
-            CGame.ResetPlayer();
+            _ResetPlayerKeepVoices();
             CGame.NextRound();
             _SetVisibility();
 
@@ -1583,20 +1583,9 @@ namespace Vocaluxe.Screens
 
             CGame.NextRound();
             _SetVisibility();
-            var voiceAssignments = new int[CGame.NumPlayers];
             if (CGame.GetSong() != null && CGame.GetSong().IsDuet)
             {
-                //Save duet-assignment before resetting
-                for (var i = 0; i < voiceAssignments.Length; i++)
-                {
-                    voiceAssignments[i] = CGame.Players[i].VoiceNr;
-                }
-
-                CGame.ResetPlayer();
-                for (var i = 0; i < voiceAssignments.Length; i++)
-                {
-                    CGame.Players[i].VoiceNr = voiceAssignments[i];
-                }
+                _ResetPlayerKeepVoices();
             }
             else
             {
@@ -1607,6 +1596,21 @@ namespace Vocaluxe.Screens
             _LoadCurrentSong();
 
             _StartSong();
+        }
+
+        private static void _ResetPlayerKeepVoices()
+        {
+            var voiceAssignments = new int[CGame.NumPlayers];
+            for (var i = 0; i < voiceAssignments.Length; i++)
+            {
+                voiceAssignments[i] = CGame.Players[i].VoiceNr;
+            }
+
+            CGame.ResetPlayer();
+            for (var i = 0; i < voiceAssignments.Length; i++)
+            {
+                CGame.Players[i].VoiceNr = voiceAssignments[i];
+            }
         }
 
         private void _TogglePause()
