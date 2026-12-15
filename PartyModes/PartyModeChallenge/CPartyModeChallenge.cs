@@ -648,8 +648,8 @@ namespace VocaluxeLib.PartyModes.Challenge
                     GameData.ResultTable.Add(row);
                 }
 
-                GameData.Results = new int[GameData.NumRounds, GameData.NumPlayerAtOnce];
-                for (var i = 0; i < GameData.NumRounds; i++)
+                GameData.Results = new int[GameData.Rounds.Count, GameData.NumPlayerAtOnce];
+                for (var i = 0; i < GameData.Rounds.Count; i++)
                 {
                     for (var j = 0; j < GameData.NumPlayerAtOnce; j++)
                     {
