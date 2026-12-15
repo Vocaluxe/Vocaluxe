@@ -30,10 +30,10 @@
   <string name="TR_RATING_KARAOKE">Karaoke</string>
   <string name="TR_RATING_VOCAL_HERO">Sånghjälte</string>
   <string name="TR_RATING_SUPERSTAR">Superstjärna</string>
-  <string name="TR_RATING_LEAD_SINGER">Frontsångare</string>
+  <string name="TR_RATING_LEAD_SINGER">Huvudsångare</string>
   <string name="TR_RATING_RISING_STAR">Stigande stjärna</string>
   <string name="TR_RATING_HOPEFUL">Hoppfull</string>
-  <string name="TR_RATING_WANNABE">Novis</string>
+  <string name="TR_RATING_WANNABE">Blivande stjärna</string>
   <string name="TR_RATING_AMATEUR">Amatör</string>
   <string name="TR_RATING_TONE_DEAF">Tondöv</string>
   <string name="TR_USERROLE_GUEST">Gäst</string>
@@ -78,7 +78,7 @@
   <string name="TR_CONFIG_YEAR">År</string>
   <string name="TR_CONFIG_DECADE">Årtionde</string>
   <string name="TR_CONFIG_LANGUAGE">Språk</string>
-  <string name="TR_CONFIG_DATEADDED">Datum tillagt</string>
+  <string name="TR_CONFIG_DATEADDED">Datum då låten lades till</string>
   <string name="TR_CONFIG_EASY">Lätt</string>
   <string name="TR_CONFIG_NORMAL">Medel</string>
   <string name="TR_CONFIG_HARD">Svår</string>
@@ -88,7 +88,7 @@
   <string name="TR_CONFIG_TIMERLOOK_NORMAL">Normal</string>
   <string name="TR_CONFIG_TIMERLOOK_EXPANDED">Utvidgad</string>
   <string name="TR_CONFIG_HIGHSCORE_LIST_ALL">Lista alla</string>
-  <string name="TR_CONFIG_HIGHSCORE_LIST_BEST">Lista bästa</string>
+  <string name="TR_CONFIG_HIGHSCORE_LIST_BEST">Lista de bästa</string>
   <string name="TR_CONFIG_OWN_MUSIC">Egen musik och bakgrundsmusik</string>
   <string name="TR_CONFIG_NO_OWN_MUSIC">Ingen egen musik</string>
   <string name="TR_CONFIG_ONLY_OWN_MUSIC">Endast egen musik</string>
@@ -113,7 +113,7 @@
   <string name="TR_SCREENMAIN_BUTTON_PARTY">Party</string>
   <string name="TR_SCREENMAIN_BUTTON_OPTIONS">Alternativ</string>
   <string name="TR_SCREENMAIN_BUTTON_PROFILES">Profiler</string>
-  <string name="TR_SCREENMAIN_TEXT_NOPROFILES">Inga profiler funna!</string>
+  <string name="TR_SCREENMAIN_TEXT_NOPROFILES">Inga profiler hittades!</string>
   <string name="TR_SCREENMAIN_BUTTON_STATISTICS">Statistik</string>
   <string name="TR_SCREENMAIN_BUTTON_JUKEBOX">Jukebox</string>
   <string name="TR_SCREENSTATISTICS_TITLE">Statistik</string>
@@ -126,7 +126,7 @@
   <string name="TR_SCREENSTATISTICS_SONGS">Låtar</string>
   <string name="TR_SCREENSTATISTICS_SUNG">sjungna</string>
   <string name="TR_SCREENSTATISTICS_PLAYERCOUNT">Spelare</string>
-  <string name="TR_SCREENSTATISTICS_COVERAGE">Sjunget ur samlingen: {0} %</string>
+  <string name="TR_SCREENSTATISTICS_COVERAGE">Andel sjungen i samlingen: {0} %</string>
   <string name="TR_SCREENSTATISTICS_MOSTSUNG">Mest sjungna</string>
   <string name="TR_SCREENSTATISTICS_GENRES">Genrer</string>
   <string name="TR_SCREENSTATISTICS_LANGUAGES">Språk</string>
@@ -139,7 +139,7 @@
   <string name="TR_SCREENSTATISTICS_BESTAVERAGE">Bästa genomsnitt</string>
   <string name="TR_SCREENSTATISTICS_PLAYERAVERAGEDETAIL">Ø {0} · bäst {1}</string>
   <string name="TR_SCREENSTATISTICS_SONGCOUNT">{0} låtar</string>
-  <string name="TR_SCREENSTATISTICS_SUMMARY">{0} låtar · {1} sjungna ({2} %) · sjungna {3} gånger totalt</string>
+  <string name="TR_SCREENSTATISTICS_SUMMARY">{0} låtar · {1} sjungna ({2} %) · totalt {3} framföranden</string>
   <string name="TR_SCREENSTATISTICS_TODAY">I dag</string>
   <string name="TR_SCREENSTATISTICS_YESTERDAY">I går</string>
   <string name="TR_SCREENSTATISTICS_NODATA">Inga data ännu</string>
@@ -200,9 +200,9 @@
   <string name="TR_SCREENPARTY_DESCRIPTION">Beskrivning</string>
   <string name="TR_SCREENPARTY_AUTHOR">Skapare</string>
   <string name="TR_SCREENPARTY_VERSION">Version</string>
-  <string name="TR_SCREENPARTY_ERROR">Kan ej ladda detta partyläge</string>
+  <string name="TR_SCREENPARTY_ERROR">Det går inte att läsa in det här partyläget.</string>
   <string name="TR_SCREENPARTY_ERROR_MICS">Det finns inga mikrofoner konfigurerade!</string>
-  <string name="TR_SCREENPARTY_ERROR_MIC_NUM">%d mikrofoner krävs för denna partyläge!</string>
+  <string name="TR_SCREENPARTY_ERROR_MIC_NUM">Det här partyläget kräver %d mikrofoner!</string>
   <string name="TR_SCREENPARTY_TARGETAUDIENCE">Målgrupp</string>
   <string name="TR_SCREENPARTY_NOTEAMS">Inga lag</string>
   <string name="TR_SCREENPARTY_NUMTEAMS">Antal lag</string>
@@ -230,8 +230,8 @@
   <string name="TR_SCREENSONG_BUTTON_SINGALLVISIBLE">Sjung alla synliga låtar</string>
   <string name="TR_SCREENSONG_BUTTON_OPENPLAYLIST">Öppna spellista</string>
   <string name="TR_SCREENSONG_BUTTON_OPEN_SELECTED_ITEM">Välj</string>
-  <string name="TR_SCREENSONG_BUTTON_RANDOMMEDLEY">Sjung slumpmässig medley</string>
-  <string name="TR_SCREENSONG_BUTTON_STARTMEDLEY">Sjung medleylåt</string>
+  <string name="TR_SCREENSONG_BUTTON_RANDOMMEDLEY">Sjung ett slumpmässigt medley</string>
+  <string name="TR_SCREENSONG_BUTTON_STARTMEDLEY">Sjung medleylåtar</string>
   <string name="TR_SCREENSONG_NEWPLAYLIST">Ny spellista</string>
   <string name="TR_SCREENSONG_SONGOPTIONS">Låtalternativ</string>
   <string name="TR_SCREENSONG_LENGTH">Låtens längd</string>
@@ -265,7 +265,7 @@
   <string name="TR_SCREENSING_BUTTON_SKIP">Hoppa över låt</string>
   <string name="TR_SCREENSING_BUTTON_RESTART_ROUND">Starta om runda</string>
   <string name="TR_SCREENSING_BUTTON_RESTART_GAME">Starta om spel</string>
-  <string name="TR_SCREENSING_VOCALSVOLUME">Sång spår volym</string>
+  <string name="TR_SCREENSING_VOCALSVOLUME">Volym för sångspåret</string>
   <string name="TR_SCREENSING_NOMORESONGS">Inga fler sånger i spellistan!</string>
   <string name="TR_SCREENSING_NOWEBCAM">Ingen webkamera tillgänglig!</string>
   <string name="TR_SCREENSING_ASPECTRATIO">Bildformat: %a</string>
@@ -320,14 +320,14 @@
   <string name="TR_SCREENOGAME_SONGMENU">Låtmeny</string>
   <string name="TR_SCREENOGAME_SONGSORTING">Låtsortering</string>
   <string name="TR_SCREENOGAME_TABS">Flikar</string>
-  <string name="TR_SCREENOGAME_TILECAPTION">Ruttext</string>
-  <string name="TR_SCREENOGAME_AUTOPLAYPREVIEWS">Förhandsgranska låt automatiskt</string>
+  <string name="TR_SCREENOGAME_TILECAPTION">Rutans bildtext</string>
+  <string name="TR_SCREENOGAME_AUTOPLAYPREVIEWS">Spela upp låtförhandsvisningar automatiskt</string>
   <string name="TR_SCREENOGAME_DIFFICULTY">Spelets svårighetsgrad</string>
   <string name="TR_SCREENOGAME_TIMERMODE">Timerläge</string>
   <string name="TR_SCREENOGAME_HIGHSCORESTYLE">Topplistsvy</string>
   <string name="TR_SCREENORECORD_OPTIONS">Inspelningsalternativ</string>
   <string name="TR_SCREENORECORD_DEVICE">Enhet</string>
-  <string name="TR_SCREENORECORD_INPUT">Ingång</string>
+  <string name="TR_SCREENORECORD_INPUT">Ljudingång</string>
   <string name="TR_SCREENORECORD_PLAYER_1">Spelare 1</string>
   <string name="TR_SCREENORECORD_PLAYER_2">Spelare 2</string>
   <string name="TR_SCREENORECORD_PLAYER_3">Spelare 3</string>
@@ -360,7 +360,7 @@
   <string name="TR_SCREENOLYRICS_STYLE">Animeringsstil</string>
   <string name="TR_SCREENOLYRICS_POSITION">Textposition</string>
   <string name="TR_SCREENOGRAPHICS_OPTIONS">Grafikalternativ</string>
-  <string name="TR_SCREENOGRAPHICS_TEXTUREQUALITY">Textur kvalitet</string>
+  <string name="TR_SCREENOGRAPHICS_TEXTUREQUALITY">Texturkvalitet</string>
   <string name="TR_SCREENOGRAPHICS_COVERSIZE">Omslagsstorlek (pixlar)</string>
   <string name="TR_SCREENOGRAPHICS_FULLSCREEN">Helskärm</string>
   <string name="TR_SCREENOGRAPHICS_STRETCH">Sträckt</string>
@@ -374,7 +374,7 @@
   <string name="TR_SCREENOVIDEO_OPTIONS">Videoalternativ</string>
   <string name="TR_SCREENOVIDEO_VIDEOBACKGROUNDS">Videobakgrund</string>
   <string name="TR_SCREENOVIDEO_VIDEOPREVIEW">Videoförhandsvisning</string>
-  <string name="TR_SCREENOVIDEO_VIDEOINSONGS">Video under spel</string>
+  <string name="TR_SCREENOVIDEO_VIDEOINSONGS">Video medan du sjunger</string>
   <string name="TR_SCREENOVIDEO_VIDEOSTOBACKGROUND">Visa video för aktuell bakgrundsmusik</string>
   <string name="TR_SCREENOVIDEO_WEBCAMDEVICES">Webbkameror</string>
   <string name="TR_SCREENOVIDEO_WEBCAMRESOLUTION">Webbkameraupplösning</string>
@@ -387,7 +387,7 @@
   <string name="TR_SCREENOVIDEOADJUSTMENTS_BOTTOMRIGHT">Nedre höger</string>
   <string name="TR_SCREENPVOLUMECONTROL_VOLUME">Volym</string>
   <string name="TR_SCREENPSERVERQR_ADDRESS">Serveradress</string>
-  <string name="TR_SCREENPSERVERQR_NOTRUNNING">Servern kör inte. Aktivera den och starta om spelet!</string>
+  <string name="TR_SCREENPSERVERQR_NOTRUNNING">Servern är inte igång. Aktivera den och starta om spelet!</string>
   <string name="TR_REPORTER_TITLE_TEXT">Vi ber om ursäkt</string>
   <string name="TR_REPORTER_MESSAGE_CRASH_TEXT">Vocaluxe råkade ut för ett fel och kraschade.\r\nHjälp oss att åtgärda problemet genom att rapportera det på GitHub (ett GitHub-konto krävs).\r\nÖppna loggen, kontrollera den och ta bort eventuella känsliga uppgifter innan du skickar den.</string>
   <string name="TR_REPORTER_MESSAGE_NO_CRASH_TEXT">Du upplevde ett fel.\r\nHjälp oss att åtgärda problemet genom att rapportera det på GitHub (ett GitHub-konto krävs).\r\nÖppna loggen, kontrollera den och ta bort eventuella känsliga uppgifter innan du skickar den.</string>
