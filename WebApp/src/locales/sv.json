@@ -77,7 +77,7 @@
   "login.newProfile": "Ny profil",
   "login.noProfiles": "Det finns inga profiler ännu.",
   "login.pin": "PIN-kod",
-  "login.pinOptional": "PIN-kod (valfritt, minst 4 tecken)",
+  "login.pinOptional": "PIN-kod (valfri, minst 4 tecken)",
   "login.pinTitle": "PIN-kod för {name}",
   "login.subtitle": "Välj din profil",
   "login.title": "Vem är du?",
