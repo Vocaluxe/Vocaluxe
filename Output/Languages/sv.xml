@@ -126,7 +126,7 @@
   <string name="TR_SCREENSTATISTICS_SONGS">Låtar</string>
   <string name="TR_SCREENSTATISTICS_SUNG">sjungna</string>
   <string name="TR_SCREENSTATISTICS_PLAYERCOUNT">Spelare</string>
-  <string name="TR_SCREENSTATISTICS_COVERAGE">Andel sjungen i samlingen: {0} %</string>
+  <string name="TR_SCREENSTATISTICS_COVERAGE">Andel av samlingen som sjungits: {0} %</string>
   <string name="TR_SCREENSTATISTICS_MOSTSUNG">Mest sjungna</string>
   <string name="TR_SCREENSTATISTICS_GENRES">Genrer</string>
   <string name="TR_SCREENSTATISTICS_LANGUAGES">Språk</string>
@@ -198,7 +198,7 @@
   <string name="TR_SCREENPARTY_TITLE">Val av partyläge</string>
   <string name="TR_SCREENPARTY_MODES">Partyläge</string>
   <string name="TR_SCREENPARTY_DESCRIPTION">Beskrivning</string>
-  <string name="TR_SCREENPARTY_AUTHOR">Skapare</string>
+  <string name="TR_SCREENPARTY_AUTHOR">Upphovsperson</string>
   <string name="TR_SCREENPARTY_VERSION">Version</string>
   <string name="TR_SCREENPARTY_ERROR">Det går inte att läsa in det här partyläget.</string>
   <string name="TR_SCREENPARTY_ERROR_MICS">Det finns inga mikrofoner konfigurerade!</string>
@@ -216,8 +216,8 @@
   <string name="TR_SCREENNAMES_4PLAYER">4 spelare</string>
   <string name="TR_SCREENNAMES_5PLAYER">5 spelare</string>
   <string name="TR_SCREENNAMES_6PLAYER">6 spelare</string>
-  <string name="TR_SCREENNAMES_WARNING_MICS_SG">Varning: Det finns ingen mikrofon tilldelad spelare %v!</string>
-  <string name="TR_SCREENNAMES_WARNING_MICS_PL">Varning: Det finns inga mikrofoner tilldelade spelare %v!</string>
+  <string name="TR_SCREENNAMES_WARNING_MICS_SG">Varning: Ingen mikrofon har tilldelats spelare %v!</string>
+  <string name="TR_SCREENNAMES_WARNING_MICS_PL">Varning: Inga mikrofoner har tilldelats spelare %v!</string>
   <string name="TR_SCREENNAMES_WARNING_PROFILES_SG">Varning: Det finns ingen profil för spelare %v!</string>
   <string name="TR_SCREENNAMES_WARNING_PROFILES_PL">Varning: Det finns inga profiler för spelare %v!</string>
   <string name="TR_SCREENSONG_MENU">Låtval</string>
@@ -244,7 +244,7 @@
   <string name="TR_SCREENSONG_PLAYERSELECT">Spelarval</string>
   <string name="TR_SCREENSONG_PLAYERSELECT_ON">Visa spelarval</string>
   <string name="TR_SCREENSONG_PLAYERSELECT_OFF">Hoppa över spelarval</string>  
-  <string name="TR_SCREENSONG_SEARCH">Sök låt</string>
+  <string name="TR_SCREENSONG_SEARCH">Sök efter låt</string>
   <string name="TR_SCREENSONG_NOLANGUAGE">Inget språk</string>
   <string name="TR_SCREENSONG_NOYEAR">Inget år</string>
   <string name="TR_SCREENSONG_NOGENRE">Ingen genre</string>
@@ -256,15 +256,15 @@
   <string name="TR_SCREENSONG_ARTIST_TITLE">%a - %t</string>
   <string name="TR_SCREENSONG_HELPMESSAGE">A-Z = Hoppa till bokstaven • F3 = Sök • CTRL+R = Slumpa • CTRL+S = Starta medley • CTRL+# = Ändra sångsortering • CTRL+T = Aktivera/Inaktivera kategorivy • Mellanslag = Öppna sångalternativ • ESC = Tillbaka till huvudmenyn</string>
   <string name="TR_SCREENSONG_HELPMESSAGESEARCH">A-Z = Sök artist och titel, prefix för sökningen → a: = artist • t: = titel • c: = skapare • e: = utgåva • g: = genre • y: = år (t.ex. 1999 eller 1980-1989) • l: = språk • al: = album • fi: = filnamn • fo: = mappnamn • #: = etiketter</string>
-  <string name="TR_SCREENSONG_HELPMESSAGEPARTY">1-6 = Tryck ditt lagnummer för att använda en slumpad sångjoker</string>
+  <string name="TR_SCREENSONG_HELPMESSAGEPARTY">1–6 = Tryck på ditt lags nummer för att använda en slumpad sångjoker</string>
   <string name="TR_SCREENSONG_SORTING">Sortering: %s</string>
   <string name="TR_SCREENSONG_NOMEDLEY">Inget medley för denna sång!</string>
   <string name="TR_SCREENSING_PAUSE">Paus</string>
   <string name="TR_SCREENSING_BUTTON_CANCEL">Avsluta låt</string>
   <string name="TR_SCREENSING_BUTTON_CONTINUE">Fortsätt</string>
   <string name="TR_SCREENSING_BUTTON_SKIP">Hoppa över låt</string>
-  <string name="TR_SCREENSING_BUTTON_RESTART_ROUND">Starta om runda</string>
-  <string name="TR_SCREENSING_BUTTON_RESTART_GAME">Starta om spel</string>
+  <string name="TR_SCREENSING_BUTTON_RESTART_ROUND">Starta om omgången</string>
+  <string name="TR_SCREENSING_BUTTON_RESTART_GAME">Starta om spelet</string>
   <string name="TR_SCREENSING_VOCALSVOLUME">Volym för sångspåret</string>
   <string name="TR_SCREENSING_NOMORESONGS">Inga fler sånger i spellistan!</string>
   <string name="TR_SCREENSING_NOWEBCAM">Ingen webkamera tillgänglig!</string>
@@ -279,7 +279,7 @@
   <string name="TR_SCREENSING_RATING_8">fruktansvärt!</string>
   <string name="TR_SCREENSING_SKIPPEDSECONDS">Hoppade över %s sekunder</string>
   <string name="TR_SCREENSCORE_SCORES">Resultat</string>
-  <string name="TR_SCREENSCORE_RATING">Rankning</string>
+  <string name="TR_SCREENSCORE_RATING">Betyg</string>
   <string name="TR_SCREENSCORE_POINTS">Poäng</string>
   <string name="TR_SCREENSCORE_GAMEDIFFICULTY">Svårighetsgrad</string>
   <string name="TR_SCREENSCORE_OVERALLSCORE">Totalpoäng</string>
@@ -335,7 +335,7 @@
   <string name="TR_SCREENORECORD_PLAYER_5">Spelare 5</string>
   <string name="TR_SCREENORECORD_PLAYER_6">Spelare 6</string>
   <string name="TR_SCREENORECORD_MIC_DELAY">Mikrofonfördröjning</string>
-  <string name="TR_SCREENORECORD_MIC_WARNING">Varning: Minst en spelare är tilldelad flera mikrofoner.</string>
+  <string name="TR_SCREENORECORD_MIC_WARNING">Varning: Minst en spelare har tilldelats två mikrofoner.</string>
   <string name="TR_SCREENORECORD_CHANNEL_WARNING">Varning: Flera spelare är tilldelade samma kanal. Endast en av dem används.</string>
   <string name="TR_SCREENORECORD_NO_MIC_WARNING">Varning: Ingen mikrofon hittades.</string>
   <string name="TR_SCREENORECORD_BUTTON_DELAYTEST">Fördröjningstest</string>
@@ -343,7 +343,7 @@
   <string name="TR_SCREENOSOUND_BACKGROUNDMUSIC">Bakgrundsmusik</string>
   <string name="TR_SCREENOSOUND_BACKGROUNDMUSICVOLUME">Volym på bakgrundsmusik</string>
   <string name="TR_SCREENOSOUND_BACKGROUNDMUSICSOURCE">Källa för bakgrundsmusik</string>
-  <string name="TR_SCREENOSOUND_PREVIEWMUSICVOLUME">Volym på förhandsvisning</string>
+  <string name="TR_SCREENOSOUND_PREVIEWMUSICVOLUME">Volym för förhandslyssning</string>
   <string name="TR_SCREENOSOUND_GAMEMUSICVOLUME">Volym på musik under spel</string>
   <string name="TR_SCREENOSOUND_SOUNDEFFECTVOLUME">Ljudeffektvolym</string>
   <string name="TR_SCREENOSOUND_KARAOKEEFFECT">Karaokeeffekt</string>
@@ -355,7 +355,7 @@
   <string name="TR_SCREENOTHEME_TONEHELPER">Visa tonindikator</string>
   <string name="TR_SCREENOTHEME_TIMERLOOK">Tidslinjeläge</string>
   <string name="TR_SCREENOTHEME_FADEINFO">Tona spelarinfo</string>
-  <string name="TR_SCREENOTHEME_COVERLOADING">Omslagsladdning</string>
+  <string name="TR_SCREENOTHEME_COVERLOADING">Beteende vid omslagsladdning</string>
   <string name="TR_SCREENOLYRICS_OPTIONS">Låttextsalternativ</string>
   <string name="TR_SCREENOLYRICS_STYLE">Animeringsstil</string>
   <string name="TR_SCREENOLYRICS_POSITION">Textposition</string>
@@ -369,7 +369,7 @@
   <string name="TR_SCREENOSONGFOLDERS_BUTTON_ADD">Lägg till mapp</string>
   <string name="TR_SCREENOSONGFOLDERS_NOFOLDERS">Inga låtmappar har angetts. Programmets låtmapp används.</string>
   <string name="TR_SCREENOSERVER_ACTIVE">Server aktiv</string>
-  <string name="TR_SCREENOSERVER_ENCRYPTION">Serverkryptering</string>
+  <string name="TR_SCREENOSERVER_ENCRYPTION">Kryptering på servern</string>
   <string name="TR_SCREENOSERVER_BUTTON_SERVER">Serveradress</string>
   <string name="TR_SCREENOVIDEO_OPTIONS">Videoalternativ</string>
   <string name="TR_SCREENOVIDEO_VIDEOBACKGROUNDS">Videobakgrund</string>
@@ -398,7 +398,7 @@
   <string name="TR_REPORTER_OPEN_LOG_BUTTON">Öppna logg</string>
   <string name="TR_REPORTER_CLOSE_BUTTON">Stäng</string>
   <string name="TR_REPORTER_ATTACH_LOG_TEXT">Webbläsaren öppnar nu ett nytt ärende på GitHub.\nBifoga om möjligt filen Report.log till ärendet (dra och släpp den i textfältet). Mappen som innehåller filen öppnas också:</string>
-  <string name="TR_REPORTER_SUBMIT_STEP2_EXIT_TEXT">Lämna</string>
+  <string name="TR_REPORTER_SUBMIT_STEP2_EXIT_TEXT">Avsluta</string>
   <string name="TR_REPORTER_SUBMIT_STEP2_CONTINUE_TEXT">Fortsätt</string>
   <string name="TR_REPORTER_LAST_ERROR_TITLE_TEXT">Senaste felet</string>
   <string name="TR_REPORTER_LAST_ERROR_NA">Inte tillgängligt</string>
