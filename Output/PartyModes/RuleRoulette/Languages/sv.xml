@@ -51,7 +51,7 @@
   <string name="TR_RULE_DUETONLY_DESC">En duettlåt där varje sångare tar en stämma.</string>
   <string name="TR_RULE_FREECHOICE">Fritt val</string>
   <string name="TR_RULE_FREECHOICE_DESC">Ni väljer låten själva.</string>
-  <string name="TR_RULE_UNDERDOGCHOICE">Utmanaren väljer</string>
+  <string name="TR_RULE_UNDERDOGCHOICE">Den som ligger efter väljer</string>
   <string name="TR_RULE_UNDERDOGCHOICE_DESC">Spelaren som ligger efter väljer låten.</string>
   <string name="TR_RULE_GOLDRUSH">Guldrush</string>
   <string name="TR_RULE_GOLDRUSH_DESC">Bara poäng från guldnoter räknas. Inga jokrar.</string>
