@@ -54,7 +54,7 @@ namespace Vocaluxe.Base
         private static Dictionary<Guid, CProfile> _Profiles;
 
         private static Dictionary<int, CAvatar> _Avatars;
-        private static Queue<int> _AvatarIds;
+        private static int _NextAvatarId;
 
         private static readonly Queue<SChange> _Queue = new Queue<SChange>();
         private static readonly Object _QueueMutex = new Object();
@@ -80,11 +80,7 @@ namespace Vocaluxe.Base
         public static void Init()
         {
             _Avatars = new Dictionary<int, CAvatar>();
-            _AvatarIds = new Queue<int>(1000);
-            for (var i = 0; i < 1000; i++)
-            {
-                _AvatarIds.Enqueue(i);
-            }
+            _NextAvatarId = 0;
 
             _Profiles = new Dictionary<Guid, CProfile>();
 
@@ -125,7 +121,7 @@ namespace Vocaluxe.Base
                             }
                             else if (newProf.Avatar.Id < 0)
                             {
-                                newProf.Avatar.Id = _AvatarIds.Dequeue();
+                                newProf.Avatar.Id = _NextAvatarId++;
                                 _Avatars.Add(newProf.Avatar.Id, newProf.Avatar);
                                 _AvatarsChanged = true;
                             }
@@ -167,7 +163,7 @@ namespace Vocaluxe.Base
                                 break;
                             }
 
-                            change.Avatar.Id = _AvatarIds.Dequeue();
+                            change.Avatar.Id = _NextAvatarId++;
                             _Avatars.Add(change.Avatar.Id, change.Avatar);
                             _AvatarsChanged = true;
                             break;
@@ -390,10 +386,35 @@ namespace Vocaluxe.Base
                 return -1;
             }
 
-            avatar.Id = _AvatarIds.Dequeue();
+            avatar.Id = _NextAvatarId++;
             _Avatars.Add(avatar.Id, avatar);
             _AvatarsChanged = true;
             return avatar.Id;
+        }
+
+        public static void DeleteUnusedAvatars(string fileNamePrefix)
+        {
+            var usedAvatars = new HashSet<CAvatar>(_Profiles.Values.Where(p => p.Avatar != null).Select(p => p.Avatar));
+            foreach (var id in _Avatars.Keys.ToList())
+            {
+                var avatar = _Avatars[id];
+                if (usedAvatars.Contains(avatar) || !Path.GetFileName(avatar.FileName).StartsWith(fileNamePrefix, StringComparison.Ordinal))
+                {
+                    continue;
+                }
+
+                _Avatars.Remove(id);
+                avatar.Unload();
+                _AvatarsChanged = true;
+                try
+                {
+                    File.Delete(avatar.FileName);
+                }
+                catch (Exception e)
+                {
+                    CLog.Error(e, "Can't delete avatar file {AvatarFile}", CLog.Params(avatar.FileName));
+                }
+            }
         }
 
         public static void SaveProfiles()
@@ -690,7 +711,7 @@ namespace Vocaluxe.Base
                 var avatar = CAvatar.GetAvatar(file);
                 if (avatar != null)
                 {
-                    avatar.Id = _AvatarIds.Dequeue();
+                    avatar.Id = _NextAvatarId++;
                     _Avatars.Add(avatar.Id, avatar);
                 }
             }
