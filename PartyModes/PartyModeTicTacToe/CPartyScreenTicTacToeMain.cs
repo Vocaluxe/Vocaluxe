@@ -684,22 +684,33 @@ namespace VocaluxeLib.PartyModes.TicTacToe
 
         private void _FieldSelected(bool jokerUsed = false)
         {
+            var numSongs = _PartyMode.GameData.GameMode == EGameMode.TR_GAMEMODE_MEDLEY ? _PartyMode.GameData.NumMedleySongs : 1;
+            var songIds = new List<int>();
+            for (var i = 0; i < numSongs; i++)
+            {
+                _PartyMode.UpdateSongList();
+                if (_PartyMode.GameData.Songs.Count == 0)
+                {
+                    break;
+                }
+
+                songIds.Add(_PartyMode.GameData.Songs[0]);
+                _PartyMode.GameData.Songs.RemoveAt(0);
+            }
+
+            if (songIds.Count == 0)
+            {
+                return;
+            }
+
             if (!jokerUsed)
             {
                 _ChangePlayer();
             }
 
-            _PartyMode.UpdateSongList();
-            var songIds = new int[_PartyMode.GameData.GameMode == EGameMode.TR_GAMEMODE_MEDLEY ? _PartyMode.GameData.NumMedleySongs : 1];
-            for (var i = 0; i < songIds.Length; i++)
-            {
-                songIds[i] = _PartyMode.GameData.Songs[0];
-                _PartyMode.GameData.Songs.RemoveAt(0);
-            }
-
             _StartPreview(songIds[0]);
             _Status = EStatus.FieldSelected;
-            _PartyMode.GameData.Rounds[_PartyMode.GameData.FieldNr].SongIds = songIds;
+            _PartyMode.GameData.Rounds[_PartyMode.GameData.FieldNr].SongIds = songIds.ToArray();
             _UpdateFieldContents();
             _UpdateJokerButtons();
             _UpdateSwitchPlayerButtons();

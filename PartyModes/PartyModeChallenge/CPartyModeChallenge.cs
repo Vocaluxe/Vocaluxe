@@ -430,7 +430,7 @@ namespace VocaluxeLib.PartyModes.Challenge
         private void _PrepareMedleyRound()
         {
             //Select songs for medley
-            var songIds = new int[GameData.NumMedleySongs];
+            var songIds = new List<int>();
             for (var i = 0; i < GameData.NumMedleySongs; i++)
             {
                 if (GameData.Songs.Count == 0)
@@ -438,11 +438,16 @@ namespace VocaluxeLib.PartyModes.Challenge
                     _UpdateSongList();
                 }
 
-                songIds[i] = GameData.Songs[0];
+                if (GameData.Songs.Count == 0)
+                {
+                    break;
+                }
+
+                songIds.Add(GameData.Songs[0]);
                 GameData.Songs.RemoveAt(0);
             }
 
-            _PrepareRound(songIds);
+            _PrepareRound(songIds.ToArray());
         }
 
         /// <summary>
@@ -648,8 +653,8 @@ namespace VocaluxeLib.PartyModes.Challenge
                     GameData.ResultTable.Add(row);
                 }
 
-                GameData.Results = new int[GameData.NumRounds, GameData.NumPlayerAtOnce];
-                for (var i = 0; i < GameData.NumRounds; i++)
+                GameData.Results = new int[GameData.Rounds.Count, GameData.NumPlayerAtOnce];
+                for (var i = 0; i < GameData.Rounds.Count; i++)
                 {
                     for (var j = 0; j < GameData.NumPlayerAtOnce; j++)
                     {
@@ -753,7 +758,7 @@ namespace VocaluxeLib.PartyModes.Challenge
             result.Sort((s1, s2) => s1.SingPoints.CompareTo(s2.SingPoints));
 
             var current = result[result.Count - 1].SingPoints;
-            var points = result.Count;
+            var points = (result.Count - 1) * 2;
             var wonset = false;
 
             for (var i = result.Count - 1; i >= 0; i--)

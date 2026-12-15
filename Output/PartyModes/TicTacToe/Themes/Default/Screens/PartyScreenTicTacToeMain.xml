@@ -64,7 +64,7 @@
       <Rect>
         <X>7.5</X>
         <Y>292.5</Y>
-        <W>487.5</W>
+        <W>480</W>
         <H>165</H>
         <Z>-2</Z>
       </Rect>
@@ -73,9 +73,9 @@
       <Skin>PlayerSelBG</Skin>
       <Color Name="Player2" />
       <Rect>
-        <X>1425</X>
+        <X>1432.5</X>
         <Y>292.5</Y>
-        <W>487.5</W>
+        <W>480</W>
         <H>165</H>
         <Z>-2</Z>
       </Rect>
