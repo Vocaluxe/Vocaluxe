@@ -758,7 +758,7 @@ namespace VocaluxeLib.PartyModes.Challenge
             result.Sort((s1, s2) => s1.SingPoints.CompareTo(s2.SingPoints));
 
             var current = result[result.Count - 1].SingPoints;
-            var points = result.Count;
+            var points = (result.Count - 1) * 2;
             var wonset = false;
 
             for (var i = result.Count - 1; i >= 0; i--)
