@@ -208,7 +208,7 @@ namespace VocaluxeLib
         {
             for (var n = list.Count - 1; n >= 1; n--)
             {
-                var k = CBase.Game.GetRandom(n);
+                var k = CBase.Game.GetRandom(n + 1);
                 var value = list[k];
                 list[k] = list[n];
                 list[n] = value;
