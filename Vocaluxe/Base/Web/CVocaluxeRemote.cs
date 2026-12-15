@@ -108,12 +108,14 @@ namespace Vocaluxe.Base.Web
             CProfiles.EditProfile(profile);
             CProfiles.Update();
             profile.SaveProfile();
+            CProfiles.DeleteUnusedAvatars(_UploadPrefix);
         }
 
         public void DeleteProfile(Guid profileId)
         {
             CProfiles.DeleteProfile(profileId);
             CProfiles.Update();
+            CProfiles.DeleteUnusedAvatars(_UploadPrefix);
         }
 
         public IList<RemoteAvatar> GetAvatars()
