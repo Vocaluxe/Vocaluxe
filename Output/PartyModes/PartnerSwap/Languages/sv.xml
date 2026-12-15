@@ -2,7 +2,7 @@
 <resources>
   <string name="language">Svenska</string>
   <string name="TR_PARTYMODE_NAME">Partnerbyte</string>
-  <string name="TR_PARTYMODE_DESCRIPTION">Sjung i par med nya partner hela tiden. Båda sångarna får parets poäng och högst genomsnitt vinner.</string>
+  <string name="TR_PARTYMODE_DESCRIPTION">Sjung i par med ständigt nya partner. Båda sångarna får parets poäng. Bäst genomsnitt vinner.</string>
   <string name="TR_PARTYMODE_AUDIENCE">För 3 till 12 spelare som vill sjunga tillsammans. Två mikrofoner behövs.</string>
   <string name="TR_BUTTON_NEXT">Nästa</string>
   <string name="TR_BUTTON_BACK">Tillbaka</string>
@@ -33,7 +33,7 @@
   <string name="TR_SCREENMAIN_SONG">Låt</string>
   <string name="TR_SCREENMAIN_PAUSE">Tar en paus:</string>
   <string name="TR_SCREENMAIN_FIRST_TIME">sjunger tillsammans för första gången</string>
-  <string name="TR_SCREENMAIN_TIMES_TOGETHER">sjunger tillsammans igen (gång %n)</string>
+  <string name="TR_SCREENMAIN_TIMES_TOGETHER">sjunger tillsammans för %n:e gången</string>
   <string name="TR_SCREENMAIN_LAST_SONG">Senaste låten:</string>
   <string name="TR_SCREENMAIN_HARMONY_BONUS">Harmonibonus</string>
   <string name="TR_SCREENMAIN_BEST_PAIR">Bästa paret hittills</string>
