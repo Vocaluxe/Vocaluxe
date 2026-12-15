@@ -192,7 +192,7 @@
   <string name="TR_SCREENJUKEBOXPLAYER_SING">Jetzt singen</string>
   <string name="TR_SCREENJUKEBOXPLAYER_QUEUE">Warteschlange</string>
   <string name="TR_SCREENJUKEBOXPLAYER_SEARCH">Zum Suchen tippen</string>
-  <string name="TR_SCREENJUKEBOXPLAYER_QUEUEHELP">Eingabe: Nächsten spielen, erneut Eingabe: Jetzt spielen</string>
+  <string name="TR_SCREENJUKEBOXPLAYER_QUEUEHELP">Enter: Nächsten spielen, erneut Enter: Jetzt spielen</string>
   <string name="TR_SCREENJUKEBOXPLAYER_QUEUEHELP2">Entf: Entfernen | Umschalt+Hoch/Runter: Verschieben</string>
   <string name="TR_SCREENJUKEBOXPLAYER_NUMSONGS">%d Songs</string>
   <string name="TR_SCREENPARTY_TITLE">Party-Modus Auswahl</string>
@@ -268,7 +268,7 @@
   <string name="TR_SCREENSING_VOCALSVOLUME">Lautstärke der Gesangsspur</string>
   <string name="TR_SCREENSING_NOMORESONGS">Keine weiteren Lieder in der Playlist!</string>
   <string name="TR_SCREENSING_NOWEBCAM">Keine Webcam verfügbar!</string>
-  <string name="TR_SCREENSING_ASPECTRATIO">Bildverhältnis: %a</string>
+  <string name="TR_SCREENSING_ASPECTRATIO">Seitenverhältnis: %a</string>
   <string name="TR_SCREENSING_RATING_1">Perfekt!</string>
   <string name="TR_SCREENSING_RATING_2">Fantastisch!</string>
   <string name="TR_SCREENSING_RATING_3">Großartig!</string>
@@ -335,7 +335,7 @@
   <string name="TR_SCREENORECORD_PLAYER_5">Spieler 5</string>
   <string name="TR_SCREENORECORD_PLAYER_6">Spieler 6</string>
   <string name="TR_SCREENORECORD_MIC_DELAY">Mikrofonverzögerung</string>
-  <string name="TR_SCREENORECORD_MIC_WARNING">Warnung: Momentan sind einem Spieler zwei Mikrofone zugeordnet!</string>
+  <string name="TR_SCREENORECORD_MIC_WARNING">Warnung: Mindestens einem Spieler sind zwei Mikrofone zugeordnet!</string>
   <string name="TR_SCREENORECORD_CHANNEL_WARNING">Warnung: Mehrere Spieler sind demselben Kanal zugewiesen, es wird nur einer verwendet.</string>
   <string name="TR_SCREENORECORD_NO_MIC_WARNING">Warnung: Kein Mikrofon gefunden.</string>
   <string name="TR_SCREENORECORD_BUTTON_DELAYTEST">Verzögerungstest</string>
