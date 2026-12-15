@@ -1,8 +1,8 @@
 <?xml version='1.0' encoding='UTF-8'?>
 <resources>
   <string name="language">Svenska</string>
-  <string name="TR_PARTYMODE_NAME">Tripp-Trapp-Trull</string>
-  <string name="TR_PARTYMODE_DESCRIPTION">Spela Tripp-Trapp-Trull på speciellt sätt</string>
+  <string name="TR_PARTYMODE_NAME">Tre i rad</string>
+  <string name="TR_PARTYMODE_DESCRIPTION">Spela tre i rad på ett speciellt sätt</string>
   <string name="TR_PARTYMODE_AUDIENCE">Roliga omgångar med strategi, tur och skicklighet</string>
   <string name="TR_BUTTON_NEXT">Nästa</string>
   <string name="TR_BUTTON_BACK">Tillbaka</string>
@@ -21,7 +21,7 @@
   <string name="TR_SCREENCONFIG_NUMJOKERS">Antal jokrar</string>
   <string name="TR_SCREENCONFIG_SWITCH_PLAYER">Byt spelare</string>
   <string name="TR_SCREENNAMES_TITLE">Tripp-Trapp-Trull: Välj spelare</string>
-  <string name="TR_SCREENNAMES_SELPLAYERSTITLE">Välj spelare för detta lag:</string>
+  <string name="TR_SCREENNAMES_SELPLAYERSTITLE">Valda spelare för det här laget:</string>
   <string name="TR_SCREENNAMES_TEAM1">Lag 1</string>
   <string name="TR_SCREENNAMES_TEAM2">Lag 2</string>
   <string name="TR_SCREENNAMES_BUTTON_RANDOM">Välj slumpmässiga</string>
@@ -32,6 +32,6 @@
   <string name="TR_SCREENMAIN_JOKER_RETRY">Spela om en ruta</string>
   <string name="TR_SCREENMAIN_NEXT_PLAYER">Nästa spelare</string>
   <string name="TR_SCREENMAIN_POPUP_REALLYEXIT">Avsluta Tripp-Trapp-Trull?</string>
-  <string name="TR_SCREENMAIN_WINNER">Och vinnare är...</string>
+  <string name="TR_SCREENMAIN_WINNER">Och vinnaren är…</string>
   <string name="TR_SCREENMAIN_NOWINNER">Det blev ingen vinnare denna omgång...</string>
 </resources>
