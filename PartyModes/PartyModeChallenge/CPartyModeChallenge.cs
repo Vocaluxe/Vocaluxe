@@ -430,7 +430,7 @@ namespace VocaluxeLib.PartyModes.Challenge
         private void _PrepareMedleyRound()
         {
             //Select songs for medley
-            var songIds = new int[GameData.NumMedleySongs];
+            var songIds = new List<int>();
             for (var i = 0; i < GameData.NumMedleySongs; i++)
             {
                 if (GameData.Songs.Count == 0)
@@ -438,11 +438,16 @@ namespace VocaluxeLib.PartyModes.Challenge
                     _UpdateSongList();
                 }
 
-                songIds[i] = GameData.Songs[0];
+                if (GameData.Songs.Count == 0)
+                {
+                    break;
+                }
+
+                songIds.Add(GameData.Songs[0]);
                 GameData.Songs.RemoveAt(0);
             }
 
-            _PrepareRound(songIds);
+            _PrepareRound(songIds.ToArray());
         }
 
         /// <summary>
