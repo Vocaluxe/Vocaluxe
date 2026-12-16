@@ -2,7 +2,7 @@
 <resources>
   <string name="language">Svenska</string>
   <string name="TR_PARTYMODE_NAME">Lagöverlevnad</string>
-  <string name="TR_PARTYMODE_DESCRIPTION">Två lag sjunger dueller. Förloraren förlorar ett hjärta och det sista laget kvar vinner.</string>
+  <string name="TR_PARTYMODE_DESCRIPTION">Två lag sjunger dueller. Förloraren förlorar ett hjärta och det sista laget som är kvar vinner.</string>
   <string name="TR_PARTYMODE_AUDIENCE">För två lag med upp till 8 spelare vardera. Två mikrofoner behövs.</string>
   <string name="TR_BUTTON_NEXT">Nästa</string>
   <string name="TR_BUTTON_BACK">Tillbaka</string>
