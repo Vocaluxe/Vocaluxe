@@ -173,6 +173,8 @@ namespace Vocaluxe.Screens
         private bool _StartDelayed;
         private const float _StartCountdownSeconds = 3f;
         private const int _CountdownRingDots = 60;
+        private const float _BreakFadeTime = 2f;
+        private const float _BreakFadeDuration = _BreakFadeTime * 0.8f;
 
         private bool _Pause;
         private bool _Webcam;
@@ -2262,8 +2264,6 @@ namespace Vocaluxe.Screens
         {
             const float dt = 4f;
             const float rt = dt * 0.8f;
-            const float breakDt = 2f;
-            const float breakRt = breakDt * 0.8f;
 
             var song = CGame.GetSong();
             if (song == null || !song.NotesLoaded)
@@ -2317,7 +2317,7 @@ namespace Vocaluxe.Screens
                                CGame.GetTimeFromBeats(lines[currentLine].LastNoteBeat, song.Bpm);
 
                     // fade only if there is enough time for fading
-                    if (diff > 3.3f * breakDt)
+                    if (diff > 3.3f * _BreakFadeTime)
                     {
                         // time elapsed since last line
                         var last = currentTime - CGame.GetTimeFromBeats(lines[currentLine].LastNoteBeat, song.Bpm);
@@ -2328,14 +2328,14 @@ namespace Vocaluxe.Screens
                         if (last < next)
                         {
                             // fade out
-                            alpha[i * 2] = 1f - last / breakRt;
+                            alpha[i * 2] = 1f - last / _BreakFadeDuration;
                         }
                         else
                         {
                             // fade in if it is time for
-                            if (next > breakDt)
+                            if (next > _BreakFadeTime)
                             {
-                                alpha[i * 2] = 1f - (next - breakDt) / breakRt;
+                                alpha[i * 2] = 1f - (next - _BreakFadeTime) / _BreakFadeDuration;
                             }
                         }
                     }
@@ -2368,6 +2368,8 @@ namespace Vocaluxe.Screens
                 {
                     alpha[i * 2 + 1] = 0f;
                 }
+
+                alpha[i * 2 + 1] = Math.Min(alpha[i * 2 + 1], alpha[i * 2]);
             }
 
             return alpha;
@@ -2742,6 +2744,11 @@ namespace Vocaluxe.Screens
                     var lastNoteTime = CGame.GetTimeFromBeats(lines[j - 1].LastNoteBeat, song.Bpm);
                     //No line break if last line is not fully evaluated (with 50% tolerance -> tested so notes are drawn)
                     if (lastNoteTime + CConfig.Config.Record.MicDelay / 1000f * 1.5f >= currentTime)
+                    {
+                        return j - 1;
+                    }
+
+                    if (firstNoteTime - lastNoteTime > 3.3f * _BreakFadeTime && lastNoteTime + _BreakFadeDuration > currentTime)
                     {
                         return j - 1;
                     }
