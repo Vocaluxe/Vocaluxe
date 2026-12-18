@@ -63,7 +63,12 @@ namespace VocaluxeLib.Songs
         {
             get
             {
-                var tones = _Notes.Where(note => !note.IsRapNote).Select(note => note.Tone).ToList();
+                var tones = _Notes.Where(note => !note.IsRapNote && !note.IsNoteType(ENoteType.Freestyle)).Select(note => note.Tone).ToList();
+                if (tones.Count == 0)
+                {
+                    tones = _Notes.Where(note => !note.IsRapNote).Select(note => note.Tone).ToList();
+                }
+
                 if (tones.Count == 0)
                 {
                     return 0;
