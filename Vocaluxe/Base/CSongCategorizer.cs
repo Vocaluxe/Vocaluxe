@@ -122,7 +122,7 @@ namespace Vocaluxe.Base
                 case ESongSorting.TR_CONFIG_ARTIST_LETTER:
                     foreach (var songPointer in CSongs.Sorter.SortedSongs)
                     {
-                        songPointer.SortString = songPointer.SortString.Length == 0 || !Char.IsLetter(songPointer.SortString, 0) ? "#" : songPointer.SortString[0].ToString();
+                        songPointer.SortString = songPointer.SortString.Length == 0 || !Char.IsLetter(songPointer.SortString, 0) ? "#" : Char.ToUpper(songPointer.SortString[0]).ToString();
                     }
 
                     break;
