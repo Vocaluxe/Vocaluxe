@@ -43,6 +43,8 @@ namespace Vocaluxe.Base.Web
         /// Song that was started from the queue; after singing it the game returns to the queue screen.
         private static int _StartedSongId = -1;
 
+        private static EScreen _ReturnScreen = EScreen.Song;
+
         public static int PlaylistId
         {
             get
@@ -74,6 +76,17 @@ namespace Vocaluxe.Base.Web
             }
 
             return playlist.Songs.Select(s => new CItem { SongId = s.SongId, GameMode = s.GameMode, AudioMode = s.AudioMode }).ToList();
+        }
+
+        public static void Open(EScreen returnScreen)
+        {
+            _ReturnScreen = returnScreen;
+            CGraphics.FadeTo(EScreen.WebQueue);
+        }
+
+        public static void Leave()
+        {
+            CGraphics.FadeTo(_ReturnScreen);
         }
 
         public static bool CanStart()

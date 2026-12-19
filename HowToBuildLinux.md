@@ -111,7 +111,6 @@ flatpak run org.vocaluxe.Vocaluxe
 
 * Vocaluxe stores the configuration, profiles, highscores and logs in `~/.config/Vocaluxe`.
   Put your songs into its `Songs` folder, or add song folders in the options.
-* The web server for the WebApp is off by default. Set it to "On" in the server options and start Vocaluxe again.
-  Then phones in the local network can connect to it. The default port is 3000. If your system has a firewall, open
-  this port.
+* The web server for the WebApp is on by default, so phones in the local network can connect to it. You can switch it
+  off in the server options. The default port is 3000. If your system has a firewall, open this port.
 * Webcams are not available on Linux yet.

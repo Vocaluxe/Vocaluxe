@@ -2,7 +2,7 @@
 <Screen xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
   <Informations>
     <ScreenName>ScreenMain</ScreenName>
-    <ScreenVersion>6</ScreenVersion>
+    <ScreenVersion>7</ScreenVersion>
   </Informations>
   <Backgrounds>
     <Background Name="Background1">
@@ -25,6 +25,17 @@
 			<Z>0</Z>
       </Rect>
 	</Static>
+    <Static Name="LogoMainQueue">
+      <Skin>LogoMain</Skin>
+      <Color Name="White" />
+      <Rect>
+        <X>360</X>
+        <Y>115</Y>
+        <W>1200</W>
+        <H>219</H>
+        <Z>0</Z>
+      </Rect>
+    </Static>
     <Static Name="StaticMenuBar">
       <Skin>Menu</Skin>
       <Color Name="Invisible" />
@@ -45,6 +56,28 @@
         <W>1140</W>
         <H>75</H>
         <Z>-1.9</Z>
+      </Rect>
+    </Static>
+    <Static Name="StaticWarningProfilesQueue">
+      <Skin>Warning</Skin>
+      <Color Name="StaticWarningColor" />
+      <Rect>
+        <X>130</X>
+        <Y>580</Y>
+        <W>1140</W>
+        <H>75</H>
+        <Z>-1.9</Z>
+      </Rect>
+    </Static>
+    <Static Name="StaticServerQR">
+      <Skin />
+      <Color Name="White" />
+      <Rect>
+        <X>1440</X>
+        <Y>613</Y>
+        <W>320</W>
+        <H>320</H>
+        <Z>-0.5</Z>
       </Rect>
     </Static>
   </Statics>
@@ -76,6 +109,48 @@
       <Style>Bold</Style>
       <Font>Outline</Font>
       <Text>TR_SCREENMAIN_TEXT_NOPROFILES</Text>
+    </Text>
+    <Text Name="TextWarningProfilesQueue">
+      <X>700</X>
+      <Y>600</Y>
+      <Z>-2</Z>
+      <H>37.5</H>
+      <MaxW>960</MaxW>
+      <Color Name="TextWarningColor" />
+      <SelColor Name="TextWarningColor" />
+      <Align>Center</Align>
+      <ResizeAlign>Center</ResizeAlign>
+      <Style>Bold</Style>
+      <Font>Outline</Font>
+      <Text>TR_SCREENMAIN_TEXT_NOPROFILES</Text>
+    </Text>
+    <Text Name="TextServerOff">
+      <X>1600</X>
+      <Y>709</Y>
+      <Z>-0.5</Z>
+      <H>36</H>
+      <MaxW>360</MaxW>
+      <Color Name="TextColor" />
+      <SelColor Name="TextSelColor" />
+      <Align>Center</Align>
+      <ResizeAlign>Center</ResizeAlign>
+      <Style>Bold</Style>
+      <Font>Outline</Font>
+      <Text>TR_SCREENO_BUTTON_SERVER</Text>
+    </Text>
+    <Text Name="TextServerOffInfo">
+      <X>1600</X>
+      <Y>764</Y>
+      <Z>-0.5</Z>
+      <H>36</H>
+      <MaxW>360</MaxW>
+      <Color Name="TextColor" />
+      <SelColor Name="TextSelColor" />
+      <Align>Center</Align>
+      <ResizeAlign>Center</ResizeAlign>
+      <Style>Normal</Style>
+      <Font>Outline</Font>
+      <Text>TR_CONFIG_OFF</Text>
     </Text>
   </Texts>
   <Buttons>
@@ -299,6 +374,254 @@
         <Height>39</Height>
         <Space>15</Space>
       </SelReflection>
+    </Button>
+    <Button Name="ButtonSingQueue">
+      <Skin>Button</Skin>
+      <SkinSelected>Button</SkinSelected>
+      <Rect>
+        <X>500</X>
+        <Y>510</Y>
+        <W>400</W>
+        <H>137.5</H>
+        <Z>0</Z>
+      </Rect>
+      <Color Name="ButtonColor" />
+      <SelColor Name="ButtonSelColor" />
+      <Text Name="Text">
+        <X>200</X>
+        <Y>35.75</Y>
+        <Z>0</Z>
+        <H>66</H>
+        <MaxW>370</MaxW>
+        <Color Name="ButtonTextColor" />
+        <SelColor Name="ButtonTextSelColor" />
+        <Align>Center</Align>
+        <ResizeAlign>Center</ResizeAlign>
+        <Style>Bold</Style>
+        <Font>Outline</Font>
+        <Text>TR_SCREENMAIN_BUTTON_SING</Text>
+      </Text>
+    </Button>
+    <Button Name="ButtonPartyQueue">
+      <Skin>Button</Skin>
+      <SkinSelected>Button</SkinSelected>
+      <Rect>
+        <X>350</X>
+        <Y>695</Y>
+        <W>320</W>
+        <H>110</H>
+        <Z>0</Z>
+      </Rect>
+      <Color Name="ButtonColor" />
+      <SelColor Name="ButtonSelColor" />
+      <Text Name="Text">
+        <X>160</X>
+        <Y>29</Y>
+        <Z>0</Z>
+        <H>52</H>
+        <MaxW>290</MaxW>
+        <Color Name="ButtonTextColor" />
+        <SelColor Name="ButtonTextSelColor" />
+        <Align>Center</Align>
+        <ResizeAlign>Center</ResizeAlign>
+        <Style>Bold</Style>
+        <Font>Outline</Font>
+        <Text>TR_SCREENMAIN_BUTTON_PARTY</Text>
+      </Text>
+    </Button>
+    <Button Name="ButtonJukeboxQueue">
+      <Skin>Button</Skin>
+      <SkinSelected>Button</SkinSelected>
+      <Rect>
+        <X>730</X>
+        <Y>695</Y>
+        <W>320</W>
+        <H>110</H>
+        <Z>0</Z>
+      </Rect>
+      <Color Name="ButtonColor" />
+      <SelColor Name="ButtonSelColor" />
+      <Text Name="Text">
+        <X>160</X>
+        <Y>29</Y>
+        <Z>0</Z>
+        <H>52</H>
+        <MaxW>290</MaxW>
+        <Color Name="ButtonTextColor" />
+        <SelColor Name="ButtonTextSelColor" />
+        <Align>Center</Align>
+        <ResizeAlign>Center</ResizeAlign>
+        <Style>Bold</Style>
+        <Font>Outline</Font>
+        <Text>TR_SCREENMAIN_BUTTON_JUKEBOX</Text>
+      </Text>
+    </Button>
+    <Button Name="ButtonStatisticsQueue">
+      <Skin>Button</Skin>
+      <SkinSelected>Button</SkinSelected>
+      <Rect>
+        <X>140</X>
+        <Y>860</Y>
+        <W>250</W>
+        <H>83.3</H>
+        <Z>0</Z>
+      </Rect>
+      <Color Name="ButtonColor" />
+      <SelColor Name="ButtonSelColor" />
+      <Text Name="Text">
+        <X>125</X>
+        <Y>21.4</Y>
+        <Z>0</Z>
+        <H>40.5</H>
+        <MaxW>220</MaxW>
+        <Color Name="ButtonTextColor" />
+        <SelColor Name="ButtonTextSelColor" />
+        <Align>Center</Align>
+        <ResizeAlign>Center</ResizeAlign>
+        <Style>Bold</Style>
+        <Font>Outline</Font>
+        <Text>TR_SCREENMAIN_BUTTON_STATISTICS</Text>
+      </Text>
+      <Reflection>
+        <Height>39</Height>
+        <Space>15</Space>
+      </Reflection>
+      <SelReflection>
+        <Height>39</Height>
+        <Space>15</Space>
+      </SelReflection>
+    </Button>
+    <Button Name="ButtonOptionsQueue">
+      <Skin>Button</Skin>
+      <SkinSelected>Button</SkinSelected>
+      <Rect>
+        <X>720</X>
+        <Y>860</Y>
+        <W>250</W>
+        <H>83.3</H>
+        <Z>0</Z>
+      </Rect>
+      <Color Name="ButtonColor" />
+      <SelColor Name="ButtonSelColor" />
+      <Text Name="Text">
+        <X>125</X>
+        <Y>21.4</Y>
+        <Z>0</Z>
+        <H>40.5</H>
+        <MaxW>220</MaxW>
+        <Color Name="ButtonTextColor" />
+        <SelColor Name="ButtonTextSelColor" />
+        <Align>Center</Align>
+        <ResizeAlign>Center</ResizeAlign>
+        <Style>Bold</Style>
+        <Font>Outline</Font>
+        <Text>TR_SCREENMAIN_BUTTON_OPTIONS</Text>
+      </Text>
+      <Reflection>
+        <Height>39</Height>
+        <Space>15</Space>
+      </Reflection>
+      <SelReflection>
+        <Height>39</Height>
+        <Space>15</Space>
+      </SelReflection>
+    </Button>
+    <Button Name="ButtonProfilesQueue">
+      <Skin>Button</Skin>
+      <SkinSelected>Button</SkinSelected>
+      <Rect>
+        <X>430</X>
+        <Y>860</Y>
+        <W>250</W>
+        <H>83.3</H>
+        <Z>0</Z>
+      </Rect>
+      <Color Name="ButtonColor" />
+      <SelColor Name="ButtonSelColor" />
+      <Text Name="Text">
+        <X>125</X>
+        <Y>21.4</Y>
+        <Z>0</Z>
+        <H>40.5</H>
+        <MaxW>220</MaxW>
+        <Color Name="ButtonTextColor" />
+        <SelColor Name="ButtonTextSelColor" />
+        <Align>Center</Align>
+        <ResizeAlign>Center</ResizeAlign>
+        <Style>Bold</Style>
+        <Font>Outline</Font>
+        <Text>TR_SCREENMAIN_BUTTON_PROFILES</Text>
+      </Text>
+      <Reflection>
+        <Height>39</Height>
+        <Space>15</Space>
+      </Reflection>
+      <SelReflection>
+        <Height>39</Height>
+        <Space>15</Space>
+      </SelReflection>
+    </Button>
+    <Button Name="ButtonExitQueue">
+      <Skin>Button</Skin>
+      <SkinSelected>Button</SkinSelected>
+      <Rect>
+        <X>1010</X>
+        <Y>860</Y>
+        <W>250</W>
+        <H>83.3</H>
+        <Z>0</Z>
+      </Rect>
+      <Color Name="ButtonColor" />
+      <SelColor Name="ButtonSelColor" />
+      <Text Name="Text">
+        <X>125</X>
+        <Y>21.4</Y>
+        <Z>0</Z>
+        <H>40.5</H>
+        <MaxW>220</MaxW>
+        <Color Name="ButtonTextColor" />
+        <SelColor Name="ButtonTextSelColor" />
+        <Align>Center</Align>
+        <ResizeAlign>Center</ResizeAlign>
+        <Style>Bold</Style>
+        <Font>Outline</Font>
+        <Text>TR_BUTTON_EXIT</Text>
+      </Text>
+      <Reflection>
+        <Height>39</Height>
+        <Space>15</Space>
+      </Reflection>
+      <SelReflection>
+        <Height>39</Height>
+        <Space>15</Space>
+      </SelReflection>
+    </Button>
+    <Button Name="ButtonWebQueue">
+      <Skin>ButtonTilePortrait</Skin>
+      <SkinSelected>ButtonTilePortrait</SkinSelected>
+      <Rect>
+        <X>1400</X>
+        <Y>480</Y>
+        <W>400</W>
+        <H>478</H>
+        <Z>0</Z>
+      </Rect>
+      <Color Name="ButtonColor" />
+      <SelColor Name="ButtonSelColor" />
+      <Text Name="Text">
+        <X>200</X>
+        <Y>36</Y>
+        <Z>0</Z>
+        <H>44</H>
+        <MaxW>360</MaxW>
+        <Color Name="ButtonTextColor" />
+        <SelColor Name="ButtonTextSelColor" />
+        <Align>Center</Align>
+        <ResizeAlign>Center</ResizeAlign>
+        <Style>Bold</Style>
+        <Font>Outline</Font>
+        <Text>TR_SCREENWEBQUEUE_TITLE</Text>
+      </Text>
     </Button>
   </Buttons>
   <SongMenus />

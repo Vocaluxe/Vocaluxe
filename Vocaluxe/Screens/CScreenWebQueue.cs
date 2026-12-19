@@ -28,7 +28,7 @@ namespace Vocaluxe.Screens
 {
     /// The WebApp queue: songs added with the WebApp, shown with the next song, requester and singers.
     /// Only the next song can be started (the order is managed in the WebApp); its game mode, audio mode and singers can still be changed.
-    /// Opened from the general options of the song screen.
+    /// Opened from the general options of the song screen and from the main menu.
     public class CScreenWebQueue : CMenu
     {
         protected override int _ScreenVersion
@@ -131,7 +131,7 @@ namespace Vocaluxe.Screens
             {
                 case Keys.Escape:
                 case Keys.Back:
-                    CGraphics.FadeTo(EScreen.Song);
+                    CWebQueue.Leave();
                     break;
 
                 case Keys.Enter:
@@ -177,7 +177,7 @@ namespace Vocaluxe.Screens
             }
             else if (mouseEvent.RB)
             {
-                CGraphics.FadeTo(EScreen.Song);
+                CWebQueue.Leave();
             }
 
             return true;
@@ -198,7 +198,7 @@ namespace Vocaluxe.Screens
         {
             if (_Buttons[_ButtonBack].Selected)
             {
-                CGraphics.FadeTo(EScreen.Song);
+                CWebQueue.Leave();
             }
             else if (_Buttons[_ButtonServer].Selected)
             {

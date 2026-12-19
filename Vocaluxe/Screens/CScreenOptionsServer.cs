@@ -26,7 +26,7 @@ namespace Vocaluxe.Screens
         // Version number for theme files. Increment it, if you've changed something on the theme files!
         protected override int _ScreenVersion
         {
-            get { return 2; }
+            get { return 3; }
         }
 
         protected override EScreen _OptionsScreen
@@ -36,6 +36,7 @@ namespace Vocaluxe.Screens
 
         private const string _SelectSlideServerActive = "SelectSlideServerActive";
         private const string _SelectSlideServerEncryption = "SelectSlideServerEncryption";
+        private const string _SelectSlideMainMenuQueue = "SelectSlideMainMenuQueue";
         private const string _TextWarningRestart = "TextWarningRestart";
         private const string _StaticWarningRestart = "StaticWarningRestart";
         private const string _ButtonServer = "ButtonServer";
@@ -67,6 +68,11 @@ namespace Vocaluxe.Screens
             base.LoadTheme(xmlPath);
             _SelectSlides[_SelectSlideServerActive].SetValues<EOffOn>((int)CConfig.Config.Server.ServerActive);
             _SelectSlides[_SelectSlideServerEncryption].SetValues<EOffOn>((int)CConfig.Config.Server.ServerEncryption);
+
+            if (_SelectSlides.ContainsKey(_SelectSlideMainMenuQueue))
+            {
+                _SelectSlides[_SelectSlideMainMenuQueue].SetValues<EOffOn>((int)CConfig.Config.Server.ShowQueueInMainMenu);
+            }
 
             _Texts[_TextWarningRestart].Visible = false;
             _Statics[_StaticWarningRestart].Visible = false;
@@ -206,6 +212,11 @@ namespace Vocaluxe.Screens
             else
             {
                 CConfig.Config.Server.ServerEncryption = (EOffOn)_newServerEncryption;
+            }
+
+            if (_SelectSlides.ContainsKey(_SelectSlideMainMenuQueue))
+            {
+                CConfig.Config.Server.ShowQueueInMainMenu = (EOffOn)_SelectSlides[_SelectSlideMainMenuQueue].Selection;
             }
 
             CConfig.SaveConfig();

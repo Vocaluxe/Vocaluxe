@@ -134,6 +134,7 @@
   <Server>
     <ServerActive>TR_CONFIG_OFF</ServerActive>
     <ServerEncryption>TR_CONFIG_OFF</ServerEncryption>
+    <ShowQueueInMainMenu>TR_CONFIG_ON</ShowQueueInMainMenu>
     <ServerPort>3000</ServerPort>
     <SongCountCoverThreshold>70</SongCountCoverThreshold>
   </Server>
