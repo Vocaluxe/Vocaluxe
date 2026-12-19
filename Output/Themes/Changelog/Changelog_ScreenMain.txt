@@ -1,6 +1,16 @@
 ScreenMain
 
 ++++++++++
+Version 7:
+(2026 Dec 19)
+
+Add (optional, the screen works without them, only visible if the WebApp queue is switched on for the main menu in ScreenOptionsServer):
+<ButtonWebQueue> tile that opens the WebApp queue
+<StaticServerQR> QR code of the server address, visible if the server is running
+<TextServerOff>, <TextServerOffInfo> visible if the server is not running
+<LogoMainQueue>, <StaticWarningProfilesQueue>, <TextWarningProfilesQueue> and <$Button$Queue> for all other buttons (e.g. <ButtonSingQueue>) templates for the layout while the tile is visible (only position and size of the element and its text are used)
+
+++++++++++
 Version 6:
 (2026 Oct 22)
 

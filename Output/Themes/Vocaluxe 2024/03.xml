@@ -336,6 +336,7 @@
     <Menu>SongMenu.png</Menu>
     <Button>Button.png</Button>
     <ButtonTile>ButtonTile.png</ButtonTile>
+    <ButtonTilePortrait>ButtonTilePortrait.png</ButtonTilePortrait>
     <ScoreTile>ScoreTile.png</ScoreTile>
     <ScoreTileSmall>ScoreTileSmall.png</ScoreTileSmall>
     <CoverTile>CoverTile.png</CoverTile>

@@ -33,8 +33,8 @@ namespace Vocaluxe.Screens
             get { return 2; }
         }
 
-        private CTextureRef _QRServerAddress;
-        private string _QRAddress;
+        private static CTextureRef _QRServerAddress;
+        private static string _QRAddress;
         private const string _StaticQRServer = "StaticQRServer";
 
         private const string _TextServerAddress = "TextServerAddress";
@@ -51,13 +51,8 @@ namespace Vocaluxe.Screens
         public override void OnShow()
         {
             base.OnShow();
-            if (_QRServerAddress == null || _QRAddress != CWebServer.GetServerAddress())
-            {
-                _GenerateQRs();
-                _Statics[_StaticQRServer].Texture = _QRServerAddress;
-                _Texts[_TextServerAddress].Text = CWebServer.GetServerAddress();
-            }
-
+            _Statics[_StaticQRServer].Texture = GetServerQR();
+            _Texts[_TextServerAddress].Text = CWebServer.GetServerAddress();
             _Texts[_TextServerAddress].Visible = CWebServer.IsServerRunning();
             _Statics[_StaticQRServer].Visible = CWebServer.IsServerRunning();
             _Texts[_TextServerNotRunning].Visible = !CWebServer.IsServerRunning();
@@ -92,7 +87,17 @@ namespace Vocaluxe.Screens
             return true;
         }
 
-        private void _GenerateQRs()
+        public static CTextureRef GetServerQR()
+        {
+            if (_QRServerAddress == null || _QRAddress != CWebServer.GetServerAddress())
+            {
+                _GenerateQRs();
+            }
+
+            return _QRServerAddress;
+        }
+
+        private static void _GenerateQRs()
         {
             var qr = new QRCodeGenerator();
 
