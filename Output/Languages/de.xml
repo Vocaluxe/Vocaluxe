@@ -370,6 +370,7 @@
   <string name="TR_SCREENOSONGFOLDERS_NOFOLDERS">Kein Song-Ordner konfiguriert. Der Song-Ordner des Programms wird verwendet.</string>
   <string name="TR_SCREENOSERVER_ACTIVE">Server aktiv</string>
   <string name="TR_SCREENOSERVER_ENCRYPTION">Serververschlüsselung</string>
+  <string name="TR_SCREENOSERVER_MAINMENUQUEUE">WebApp-Warteschlange im Hauptmenü</string>
   <string name="TR_SCREENOSERVER_BUTTON_SERVER">Serveradresse</string>
   <string name="TR_SCREENOVIDEO_OPTIONS">Videoeinstellungen</string>
   <string name="TR_SCREENOVIDEO_VIDEOBACKGROUNDS">Video-Hintergründe</string>
