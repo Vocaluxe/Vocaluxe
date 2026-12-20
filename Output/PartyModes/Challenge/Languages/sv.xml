@@ -12,7 +12,7 @@
   <string name="TR_BUTTON_NO">Nej</string>
   <string name="TR_BUTTON_NEXT_ROUND">Nästa omgång</string>
   <string name="TR_SONGS">Låtar</string>
-  <string name="TR_SCREENCONFIG_TITLE">Utmaningsläge: Inställningar</string>
+  <string name="TR_SCREENCONFIG_TITLE">Utmanarläge: Inställningar</string>
   <string name="TR_SCREENCONFIG_NUMPLAYERS">Antal spelare</string>
   <string name="TR_SCREENCONFIG_NUMMICS">Antal mikrofoner</string>
   <string name="TR_SCREENCONFIG_NUMROUNDS">Antal omgångar</string>
@@ -31,5 +31,5 @@
   <string name="TR_SCREENMAIN_TABLE_GAMEPOINTS">Poäng</string>
   <string name="TR_SCREENMAIN_POPUP_REALLYEXIT">Vill du verkligen avsluta?</string>
   <string name="TR_SCREENMAIN_NEXT_PLAYER">Spelare i nästa omgång:</string>
-  <string name="TR_SCREENMAIN_FINISH">Alla omgångar är sjungna! Och vinnaren är …</string>
+  <string name="TR_SCREENMAIN_FINISH">Alla omgångar är färdigsjungna! Och vinnaren är …</string>
 </resources>
