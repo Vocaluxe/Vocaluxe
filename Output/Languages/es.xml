@@ -370,6 +370,7 @@
   <string name="TR_SCREENOSONGFOLDERS_NOFOLDERS">No hay carpetas de canciones configuradas. Se utiliza la carpeta Songs del programa.</string>
   <string name="TR_SCREENOSERVER_ACTIVE">Servidor activo</string>
   <string name="TR_SCREENOSERVER_ENCRYPTION">Cifrado de servidor</string>
+  <string name="TR_SCREENOSERVER_MAINMENUQUEUE">Cola de la WebApp en el menú</string>
   <string name="TR_SCREENOSERVER_BUTTON_SERVER">Dirección del servidor</string>
   <string name="TR_SCREENOVIDEO_OPTIONS">Opciones de Video</string>
   <string name="TR_SCREENOVIDEO_VIDEOBACKGROUNDS">Videos de Fondo</string>

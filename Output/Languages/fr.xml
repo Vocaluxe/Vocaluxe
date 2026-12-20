@@ -370,6 +370,7 @@
   <string name="TR_SCREENOSONGFOLDERS_NOFOLDERS">Aucun dossier de chansons configuré. Le dossier Songs du programme est utilisé.</string>
   <string name="TR_SCREENOSERVER_ACTIVE">Serveur actif</string>
   <string name="TR_SCREENOSERVER_ENCRYPTION">Chiffrement du serveur</string>
+  <string name="TR_SCREENOSERVER_MAINMENUQUEUE">File d’attente WebApp dans le menu</string>
   <string name="TR_SCREENOSERVER_BUTTON_SERVER">Adresse du serveur</string>
   <string name="TR_SCREENOVIDEO_OPTIONS">Options Vidéo</string>
   <string name="TR_SCREENOVIDEO_VIDEOBACKGROUNDS">Vidéos en arrière-plan</string>

@@ -121,7 +121,7 @@
   <string name="TR_SCREENSTATISTICS_DETAILHINT">Vänster/höger = Byt vy • Uppåt/nedåt = Bläddra • Esc = Tillbaka till statistiken</string>
   <string name="TR_SCREENSTATISTICS_OVERVIEW">Översikt</string>
   <string name="TR_SCREENSTATISTICS_RECENT">Nyligen sjungna</string>
-  <string name="TR_SCREENSTATISTICS_BEST">Bästa resultat</string>
+  <string name="TR_SCREENSTATISTICS_BEST">Bästalista</string>
   <string name="TR_SCREENSTATISTICS_PLAYERS">Spelare</string>
   <string name="TR_SCREENSTATISTICS_SONGS">Låtar</string>
   <string name="TR_SCREENSTATISTICS_SUNG">sjungna</string>
@@ -222,7 +222,7 @@
   <string name="TR_SCREENNAMES_WARNING_PROFILES_PL">Varning: Det finns inga profiler för spelare %v!</string>
   <string name="TR_SCREENSONG_MENU">Låtval</string>
   <string name="TR_SCREENSONG_BUTTON_SING">Sjung</string>
-  <string name="TR_SCREENSONG_BUTTON_PLAYLIST">Lägg till spellista</string>
+  <string name="TR_SCREENSONG_BUTTON_PLAYLIST">Lägg till i spellistan</string>
   <string name="TR_SCREENSONG_BUTTON_CANCEL">Stäng</string>
   <string name="TR_SCREENSONG_BUTTON_RANDOM">Välj slumpmässig låt</string>
   <string name="TR_SCREENSONG_BUTTON_RANDOMCAT">Välj slumpmässig kategori</string>
@@ -236,7 +236,7 @@
   <string name="TR_SCREENSONG_SONGOPTIONS">Låtalternativ</string>
   <string name="TR_SCREENSONG_LENGTH">Låtens längd</string>
   <string name="TR_SCREENSONG_YEAR">År</string>
-  <string name="TR_SCREENSONG_TIMESPLAYED">Antal gånger sjungen</string>
+  <string name="TR_SCREENSONG_TIMESPLAYED">Antal framföranden</string>
   <string name="TR_SCREENSONG_OPTIONSSELECTION">Urval</string>
   <string name="TR_SCREENSONG_OPTIONSSINGALL">Sjung alla</string>
   <string name="TR_SCREENSONG_AUDIOMODE">Ljudläge</string>
@@ -266,7 +266,7 @@
   <string name="TR_SCREENSING_BUTTON_RESTART_ROUND">Starta om omgången</string>
   <string name="TR_SCREENSING_BUTTON_RESTART_GAME">Starta om spelet</string>
   <string name="TR_SCREENSING_VOCALSVOLUME">Volym för sångspåret</string>
-  <string name="TR_SCREENSING_NOMORESONGS">Inga fler sånger i spellistan!</string>
+  <string name="TR_SCREENSING_NOMORESONGS">Inga fler låtar i spellistan!</string>
   <string name="TR_SCREENSING_NOWEBCAM">Ingen webkamera tillgänglig!</string>
   <string name="TR_SCREENSING_ASPECTRATIO">Bildformat: %a</string>
   <string name="TR_SCREENSING_RATING_1">perfekt!</string>
@@ -354,7 +354,7 @@
   <string name="TR_SCREENOTHEME_NOTELINES">Visa notlinjer</string>
   <string name="TR_SCREENOTHEME_TONEHELPER">Visa tonindikator</string>
   <string name="TR_SCREENOTHEME_TIMERLOOK">Tidslinjeläge</string>
-  <string name="TR_SCREENOTHEME_FADEINFO">Tona spelarinfo</string>
+  <string name="TR_SCREENOTHEME_FADEINFO">Tona ut spelarinfo</string>
   <string name="TR_SCREENOTHEME_COVERLOADING">Beteende vid omslagsladdning</string>
   <string name="TR_SCREENOLYRICS_OPTIONS">Låttextsalternativ</string>
   <string name="TR_SCREENOLYRICS_STYLE">Animeringsstil</string>
@@ -370,6 +370,7 @@
   <string name="TR_SCREENOSONGFOLDERS_NOFOLDERS">Inga låtmappar har angetts. Programmets låtmapp används.</string>
   <string name="TR_SCREENOSERVER_ACTIVE">Server aktiv</string>
   <string name="TR_SCREENOSERVER_ENCRYPTION">Kryptering på servern</string>
+  <string name="TR_SCREENOSERVER_MAINMENUQUEUE">Webbappens kö i huvudmenyn</string>
   <string name="TR_SCREENOSERVER_BUTTON_SERVER">Serveradress</string>
   <string name="TR_SCREENOVIDEO_OPTIONS">Videoalternativ</string>
   <string name="TR_SCREENOVIDEO_VIDEOBACKGROUNDS">Videobakgrund</string>
@@ -379,7 +380,7 @@
   <string name="TR_SCREENOVIDEO_WEBCAMDEVICES">Webbkameror</string>
   <string name="TR_SCREENOVIDEO_WEBCAMRESOLUTION">Webbkameraupplösning</string>
   <string name="TR_SCREENOVIDEO_BUTTON_ADJUSTMENTS">Justera skärm</string>
-  <string name="TR_SCREENOVIDEOADJUSTMENTS_NOTES">Tryck CTRL + ALT (+ SHIFT) + Pilar för att justera skärmen</string>
+  <string name="TR_SCREENOVIDEOADJUSTMENTS_NOTES">Tryck på Ctrl + Alt (+ Skift) + piltangenterna för att justera skärmen</string>
   <string name="TR_SCREENOVIDEOADJUSTMENTS_NOTESRESET">CTRL + ALT + 0 för att återställa</string>
   <string name="TR_SCREENOVIDEOADJUSTMENTS_TOPLEFT">Övre vänster</string>
   <string name="TR_SCREENOVIDEOADJUSTMENTS_TOPRIGHT">Övre höger</string>
