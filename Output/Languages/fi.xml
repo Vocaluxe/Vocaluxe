@@ -236,6 +236,9 @@
   <string name="TR_SCREENSONG_SONGOPTIONS">Lauluasetukset</string>
   <string name="TR_SCREENSONG_LENGTH">Kesto</string>
   <string name="TR_SCREENSONG_YEAR">Vuosi</string>
+  <string name="TR_SCREENSONG_TIMESPLAYED">Laulukertoja</string>
+  <string name="TR_SCREENSONG_OPTIONSSELECTION">Valinta</string>
+  <string name="TR_SCREENSONG_OPTIONSSINGALL">Laula kaikki</string>
   <string name="TR_SCREENSONG_AUDIOMODE">Äänitila</string>
   <string name="TR_SCREENSONG_PLAYLIST">Soittolista</string>
   <string name="TR_SCREENSONG_PLAYERSELECT">Laulajan valitseminen</string>
@@ -280,6 +283,8 @@
   <string name="TR_SCREENSCORE_POINTS">pistettä</string>
   <string name="TR_SCREENSCORE_GAMEDIFFICULTY">Vaikeustaso</string>
   <string name="TR_SCREENSCORE_OVERALLSCORE">Kokonaispisteet</string>
+  <string name="TR_SCREENSCORE_GOLDENNOTES">Kultaiset nuotit</string>
+  <string name="TR_SCREENSCORE_LINEBONUS">Rivibonus</string>
   <string name="TR_SCREENHIGHSCORE_HIGHSCORE">Huippupisteet</string>
   <string name="TR_SCREENPROFILES_PROFILES">Profiilit</string>
   <string name="TR_SCREENPROFILES_PLAYERNAME">Laulajan nimi</string>
@@ -293,6 +298,8 @@
   <string name="TR_SCREENPROFILES_BUTTON_SAVESNAPSHOT">Tallenna ruudunkaappaus</string>
   <string name="TR_SCREENPROFILES_BUTTON_DISCARDSNAPSHOT">Poista ruudunkaappaus</string>
   <string name="TR_SCREENPROFILES_BUTTON_WEBCAM">Kamera</string>
+  <string name="TR_SCREENPROFILES_POPUP_DELETE">Haluatko varmasti poistaa profiilin %s?</string>
+  <string name="TR_SCREENPROFILES_POPUP_UNSAVED">Haluatko tallentaa muutokset?</string>
   <string name="TR_SCREENO_OPTIONS">Asetukset</string>
   <string name="TR_SCREENO_BUTTON_GAME">Peli</string>
   <string name="TR_SCREENO_BUTTON_SOUND">Ääni</string>
@@ -313,6 +320,7 @@
   <string name="TR_SCREENOGAME_SONGMENU">Lauluvalikon tyyli</string>
   <string name="TR_SCREENOGAME_SONGSORTING">Laulujen lajittelu</string>
   <string name="TR_SCREENOGAME_TABS">Ryhmittely</string>
+  <string name="TR_SCREENOGAME_TILECAPTION">Ruutuotsikot</string>
   <string name="TR_SCREENOGAME_AUTOPLAYPREVIEWS">Automaattinen esikatselu</string>
   <string name="TR_SCREENOGAME_DIFFICULTY">Vaikeustaso</string>
   <string name="TR_SCREENOGAME_TIMERMODE">Ajastintila</string>
