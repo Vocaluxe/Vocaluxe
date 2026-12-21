@@ -348,9 +348,16 @@ namespace Vocaluxe.Screens
                 }
             }
 
+            var jokerSelection = (keyEvent.Key == Keys.Left || keyEvent.Key == Keys.Right) && _Sso.Selection.RandomOnly && _Sso.Selection.NumJokers != null &&
+                                 (_Buttons[_ButtonStart].Selected || _ButtonsJoker.Any(button => _Buttons[button].Selected));
+
             // Playlist selection is handled below not in base!
             _Playlist.Selectable = false;
-            base.HandleInput(keyEvent);
+            if (!jokerSelection)
+            {
+                base.HandleInput(keyEvent);
+            }
+
             _Playlist.Selectable = true;
             if (keyEvent.Handled)
             {
@@ -1304,8 +1311,11 @@ namespace Vocaluxe.Screens
             if (_Sso.Selection.RandomOnly && _Sso.Selection.NumJokers != null)
             {
                 //Show and select start button
-                _Buttons[_ButtonStart].Visible = true;
-                _SelectElement(_Buttons[_ButtonStart]);
+                if (!_Buttons[_ButtonStart].Visible)
+                {
+                    _Buttons[_ButtonStart].Visible = true;
+                    _SelectElement(_Buttons[_ButtonStart]);
+                }
 
                 _SongMenu.SmallView = true;
 

@@ -275,6 +275,11 @@ namespace Vocaluxe.Screens
         public override void OnShow()
         {
             base.OnShow();
+            _LoadPartyModeInfos();
+        }
+
+        private void _LoadPartyModeInfos()
+        {
             _PartyModeInfos = CParty.GetPartyModeInfos();
             _PartyModeInfos.Sort((a, b) => string.Compare(CLanguage.Translate(a.Name, a.ExtInfo.Id), CLanguage.Translate(b.Name, b.ExtInfo.Id), StringComparison.CurrentCultureIgnoreCase));
             _Select(Math.Min(_Selected, Math.Max(0, _PartyModeInfos.Count - 1)));
@@ -449,7 +454,12 @@ namespace Vocaluxe.Screens
                 return;
             }
 
-            CParty.SetPartyMode(_PartyModeInfos[_Selected].ExtInfo.Id);
+            if (!CParty.SetPartyMode(_PartyModeInfos[_Selected].ExtInfo.Id))
+            {
+                _LoadPartyModeInfos();
+                return;
+            }
+
             CGraphics.FadeTo(CParty.GetStartScreen());
         }
     }

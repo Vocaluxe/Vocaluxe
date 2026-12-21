@@ -356,7 +356,7 @@ namespace VocaluxeLib.PartyModes.Challenge
 
         public override void OnCategoryChange(int categoryIndex, ref SScreenSongOptions screenSongOptions)
         {
-            if (categoryIndex != -1 || CBase.Config.GetTabs() == EOffOn.TR_CONFIG_OFF)
+            if (categoryIndex != -1 || _ScreenSongOptions.Sorting.Tabs == EOffOn.TR_CONFIG_OFF)
             {
                 //If category is selected or tabs off: only random song selection
                 _ScreenSongOptions.Selection.SelectNextRandomSong = true;
@@ -464,7 +464,7 @@ namespace VocaluxeLib.PartyModes.Challenge
             {
                 case ESongSource.TR_SONGSOURCE_ALLSONGS:
                     _ScreenSongOptions.Sorting.SongSorting = CBase.Config.GetSongSorting();
-                    _ScreenSongOptions.Sorting.Tabs = CBase.Config.GetTabs();
+                    _ScreenSongOptions.Sorting.Tabs = EOffOn.TR_CONFIG_OFF;
                     _ScreenSongOptions.Sorting.FilterPlaylistId = -1;
 
                     _ScreenSongOptions.Selection.SongIndex = -1;
@@ -606,7 +606,8 @@ namespace VocaluxeLib.PartyModes.Challenge
                     for (var i = 0; i < CBase.Playlist.GetSongCount(GameData.PlaylistId); i++)
                     {
                         var id = CBase.Playlist.GetSong(GameData.PlaylistId, i).SongId;
-                        if (CBase.Songs.GetSongById(id).IsGameModeAvailable(EGameMode.TR_GAMEMODE_MEDLEY))
+                        var song = CBase.Songs.GetSongById(id);
+                        if (song != null && song.IsGameModeAvailable(EGameMode.TR_GAMEMODE_MEDLEY))
                         {
                             GameData.Songs.Add(id);
                         }
@@ -730,19 +731,10 @@ namespace VocaluxeLib.PartyModes.Challenge
             GameData.ResultTable.Sort();
 
             //Update position-number
-            var pos = 1;
-            var lastPoints = 0;
-            var lastSingPoints = 0;
-            foreach (var resultRow in GameData.ResultTable)
+            for (var i = 0; i < GameData.ResultTable.Count; i++)
             {
-                if (lastPoints > resultRow.NumGamePoints || lastSingPoints > resultRow.NumSingPoints)
-                {
-                    pos++;
-                }
-
-                resultRow.Position = pos;
-                lastPoints = resultRow.NumGamePoints;
-                lastSingPoints = resultRow.NumSingPoints;
+                var resultRow = GameData.ResultTable[i];
+                resultRow.Position = i > 0 && GameData.ResultTable[i - 1].CompareTo(resultRow) == 0 ? GameData.ResultTable[i - 1].Position : i + 1;
             }
         }
 

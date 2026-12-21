@@ -101,6 +101,7 @@ namespace VocaluxeLib.PartyModes.RuleRoulette
         public const int MedleySongs = 3;
         public const int TeamworkScore = 12000;
         public const int DoubleWinScore = 7000;
+        public const int ReverseMinScore = 200;
 
         public override int MinMics
         {
@@ -399,7 +400,7 @@ namespace VocaluxeLib.PartyModes.RuleRoulette
         public override void OnCategoryChange(int categoryIndex, ref SScreenSongOptions screenSongOptions)
         {
             var freeChoice = CurrentDuel != null && _IsFreeChoiceRule(CurrentDuel.Rule);
-            if (!freeChoice && (categoryIndex != -1 || CBase.Config.GetTabs() == EOffOn.TR_CONFIG_OFF))
+            if (!freeChoice && (categoryIndex != -1 || _ScreenSongOptions.Sorting.Tabs == EOffOn.TR_CONFIG_OFF))
             {
                 _ScreenSongOptions.Selection.SelectNextRandomSong = true;
                 _ScreenSongOptions.Selection.RandomOnly = true;
@@ -556,7 +557,7 @@ namespace VocaluxeLib.PartyModes.RuleRoulette
 
         private void _BuildDuels()
         {
-            var numDuels = Math.Max(1, (GameData.Players.Count * GameData.SongsPerPlayer + 1) / PlayersPerDuel);
+            var numDuels = Math.Max(1, GameData.Players.Count * GameData.SongsPerPlayer / PlayersPerDuel);
             var counts = GameData.Players.ToDictionary(player => player, player => 0);
             var met = new Dictionary<string, int>();
             GameData.Duels = new List<CRouletteDuel>();
@@ -734,7 +735,7 @@ namespace VocaluxeLib.PartyModes.RuleRoulette
             {
                 case ESongSource.TR_SONGSOURCE_ALLSONGS:
                     _ScreenSongOptions.Sorting.SongSorting = CBase.Config.GetSongSorting();
-                    _ScreenSongOptions.Sorting.Tabs = CBase.Config.GetTabs();
+                    _ScreenSongOptions.Sorting.Tabs = EOffOn.TR_CONFIG_OFF;
                     _ScreenSongOptions.Sorting.FilterPlaylistId = -1;
 
                     _ScreenSongOptions.Selection.SongIndex = -1;
@@ -886,7 +887,7 @@ namespace VocaluxeLib.PartyModes.RuleRoulette
                         metric[p] = -Math.Abs(duel.Scores[p] - duel.TargetScore);
                         break;
                     case ERule.Reverse:
-                        metric[p] = -duel.Scores[p];
+                        metric[p] = duel.Scores[p] < ReverseMinScore ? int.MinValue : -duel.Scores[p];
                         break;
                     default:
                         metric[p] = duel.Scores[p];
@@ -931,6 +932,11 @@ namespace VocaluxeLib.PartyModes.RuleRoulette
                 duel.Awarded[1] = 2;
                 duel.Players[0].Wins++;
                 duel.Players[1].Wins++;
+                return;
+            }
+
+            if (duel.Rule == ERule.Reverse && duel.Scores[0] < ReverseMinScore && duel.Scores[1] < ReverseMinScore)
+            {
                 return;
             }
 

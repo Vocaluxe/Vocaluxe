@@ -682,7 +682,7 @@ namespace VocaluxeLib.PartyModes.TicTacToe
             }
         }
 
-        private void _FieldSelected(bool jokerUsed = false)
+        private bool _FieldSelected(bool jokerUsed = false)
         {
             var numSongs = _PartyMode.GameData.GameMode == EGameMode.TR_GAMEMODE_MEDLEY ? _PartyMode.GameData.NumMedleySongs : 1;
             var songIds = new List<int>();
@@ -700,7 +700,7 @@ namespace VocaluxeLib.PartyModes.TicTacToe
 
             if (songIds.Count == 0)
             {
-                return;
+                return false;
             }
 
             if (!jokerUsed)
@@ -720,6 +720,7 @@ namespace VocaluxeLib.PartyModes.TicTacToe
             _Buttons[_ButtonBack].Visible = false;
 
             _SelectElement(_Buttons[_ButtonNextRound]);
+            return true;
         }
 
         private void _FieldSelectedAgain()
@@ -817,10 +818,9 @@ namespace VocaluxeLib.PartyModes.TicTacToe
             {
                 //Random-Joker
                 case 0:
-                    if (_PartyMode.GameData.NumJokerRandom[teamNr] > 0)
+                    if (_PartyMode.GameData.NumJokerRandom[teamNr] > 0 && _FieldSelected(true))
                     {
                         _PartyMode.GameData.NumJokerRandom[teamNr]--;
-                        _FieldSelected(true);
                     }
 
                     break;

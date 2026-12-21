@@ -146,9 +146,10 @@ namespace Vocaluxe.Base
             CurrentPartyModeId = -1;
         }
 
-        public static void SetPartyMode(int partyModeId)
+        public static bool SetPartyMode(int partyModeId)
         {
             CurrentPartyModeId = partyModeId;
+            return _CurrentPartyMode.Id == partyModeId;
         }
         #endregion public stuff
 

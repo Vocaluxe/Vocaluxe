@@ -96,7 +96,7 @@ namespace VocaluxeLib.PartyModes
                 return;
             }
 
-            if (_ScreenSongOptions.Selection.NumJokers.Length < teamNr)
+            if (_ScreenSongOptions.Selection.NumJokers.Length <= teamNr)
             {
                 return;
             }

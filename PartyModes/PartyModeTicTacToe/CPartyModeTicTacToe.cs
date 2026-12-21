@@ -86,8 +86,6 @@ namespace VocaluxeLib.PartyModes.TicTacToe
             get { return 10; }
         }
 
-        public readonly EGameMode[] AvailableGameModes = { EGameMode.TR_GAMEMODE_NORMAL, EGameMode.TR_GAMEMODE_SHORTSONG, EGameMode.TR_GAMEMODE_DUET };
-
         private enum EStage
         {
             Config,
@@ -356,7 +354,8 @@ namespace VocaluxeLib.PartyModes.TicTacToe
                     for (var i = 0; i < CBase.Playlist.GetSongCount(GameData.PlaylistId); i++)
                     {
                         var id = CBase.Playlist.GetSong(GameData.PlaylistId, i).SongId;
-                        if (CBase.Songs.GetSongById(id).IsGameModeAvailable(GameData.GameMode))
+                        var song = CBase.Songs.GetSongById(id);
+                        if (song != null && song.IsGameModeAvailable(GameData.GameMode))
                         {
                             GameData.Songs.Add(id);
                         }
@@ -370,12 +369,14 @@ namespace VocaluxeLib.PartyModes.TicTacToe
                     break;
 
                 case ESongSource.TR_SONGSOURCE_CATEGORY:
+                    var oldSorting = CBase.Config.GetSongSorting();
                     CBase.Songs.SortSongs(GameData.Sorting, EOffOn.TR_CONFIG_ON, CBase.Config.GetIgnoreArticles(), "", EDuetOptions.All, -1);
                     CBase.Songs.SetCategory(GameData.CategoryIndex);
                     avSongs = CBase.Songs.GetVisibleSongs();
                     GameData.Songs.AddRange(avSongs.Where(song => song.IsGameModeAvailable(GameData.GameMode)).Select(song => song.Id));
 
                     CBase.Songs.SetCategory(-1);
+                    CBase.Songs.SortSongs(oldSorting, CBase.Config.GetTabs(), CBase.Config.GetIgnoreArticles(), "", EDuetOptions.All, -1);
                     break;
             }
 
