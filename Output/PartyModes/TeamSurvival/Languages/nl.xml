@@ -1,0 +1,36 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<resources>
+  <string name="language">Nederlands</string>
+  <string name="TR_PARTYMODE_NAME">Teamoverleving</string>
+  <string name="TR_PARTYMODE_DESCRIPTION">Twee teams zingen duels, de verliezer verliest een hart, het laatste overgebleven team wint.</string>
+  <string name="TR_PARTYMODE_AUDIENCE">Voor twee teams met elk maximaal 8 spelers, 2 microfoons nodig.</string>
+  <string name="TR_BUTTON_NEXT">Volgende</string>
+  <string name="TR_BUTTON_BACK">Terug</string>
+  <string name="TR_BUTTON_EXIT">Afsluiten</string>
+  <string name="TR_BUTTON_YES">Ja</string>
+  <string name="TR_BUTTON_NO">Nee</string>
+  <string name="TR_BUTTON_NEXT_ROUND">Duel starten</string>
+  <string name="TR_SONGS">Liedjes</string>
+  <string name="TR_TEAM">Team</string>
+  <string name="TR_SCREENCONFIG_TITLE">Teamoverleving: Configuratie</string>
+  <string name="TR_SCREENCONFIG_HEARTSMODE">Harten</string>
+  <string name="TR_SCREENCONFIG_HEARTS_EQUAL">Gelijk voor iedereen</string>
+  <string name="TR_SCREENCONFIG_HEARTS_PERPLAYER">Per speler instellen</string>
+  <string name="TR_SCREENCONFIG_NUMHEARTS">Harten per speler</string>
+  <string name="TR_SCREENCONFIG_NUMJOKERS">Jokers per speler</string>
+  <string name="TR_SCREENNAMES_TITLE">Teamoverleving: Kies teams</string>
+  <string name="TR_SCREENNAMES_SELPLAYERSTITLE">Gekozen spelers voor dit team:</string>
+  <string name="TR_SCREENNAMES_TEAM1">Team 1</string>
+  <string name="TR_SCREENNAMES_TEAM2">Team 2</string>
+  <string name="TR_SCREENNAMES_BUTTON_RANDOM">Willekeurig kiezen</string>
+  <string name="TR_SCREENNAMES_HELPMESSAGE">Voeg aan beide teams minstens één speler toe! / Sleep spelersavatars naar de lijst met gekozen spelers om ze toe te voegen! / Klik met rechts op de avatar van een gekozen speler om hem te verwijderen!</string>
+  <string name="TR_SCREENHEARTS_TITLE">Teamoverleving: Harten per speler</string>
+  <string name="TR_SCREENHEARTS_HINT">Omhoog/Omlaag = Speler kiezen  ·  Links/Rechts of klik op een hart = Harten wijzigen  ·  Enter = Volgende  ·  ESC = Terug</string>
+  <string name="TR_SCREENMAIN_TITLE">Teamoverleving</string>
+  <string name="TR_SCREENMAIN_POPUP_REALLYEXIT">Wil je het spel echt verlaten?</string>
+  <string name="TR_SCREENMAIN_PASS">Ronde</string>
+  <string name="TR_SCREENMAIN_DUEL">Duel</string>
+  <string name="TR_SCREENMAIN_VERSUS">vs.</string>
+  <string name="TR_SCREENMAIN_REMATCH">Gelijkspel! Het duel wordt opnieuw gezongen.</string>
+  <string name="TR_SCREENMAIN_CHAMPION">Winnend team</string>
+</resources>
