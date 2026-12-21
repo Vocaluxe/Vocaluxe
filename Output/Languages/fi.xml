@@ -256,7 +256,7 @@
   <string name="TR_SCREENSONG_ARTIST_TITLE">%a - %t</string>
   <string name="TR_SCREENSONG_HELPMESSAGE">A–Z = Siirry kirjaimeen • F3 = Etsi • CTRL+R = Satunnainen valinta • CTRL+S = Aloita potpuri • CTRL+# = Vaihda laulujen lajittelua • CTRL+T = Kategorianäkymä päälle/pois • Välilyönti = Avaa lauluasetukset • ESC = Palaa päävalikkoon</string>
   <string name="TR_SCREENSONG_HELPMESSAGESEARCH">A–Z = Etsi artistia ja nimeä, haun etuliitteet → a: = artisti • t: = nimi • c: = tekijä • e: = editio • g: = genre • y: = vuosi (esim. 1999 tai 1980-1989) • l: = kieli • al: = albumi • fi: = tiedoston nimi • fo: = kansion nimi • #: = tagit</string>
-  <string name="TR_SCREENSONG_HELPMESSAGEPARTY">1–6 = Paina joukkueesi numeroa käyttääksesi satunnaisen laulun jokerin</string>
+  <string name="TR_SCREENSONG_HELPMESSAGEPARTY">1-6 = Paina joukkueesi numeroa käyttääksesi satunnaisen laulun jokerin</string>
   <string name="TR_SCREENSONG_SORTING">Lajittelu: %s</string>
   <string name="TR_SCREENSONG_NOMEDLEY">Tällä laululla ei ole potpuria!</string>
   <string name="TR_SCREENSING_PAUSE">Tauko</string>
