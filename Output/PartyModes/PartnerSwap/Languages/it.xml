@@ -1,0 +1,42 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<resources>
+  <string name="language">Italiano</string>
+  <string name="TR_PARTYMODE_NAME">Cambio partner</string>
+  <string name="TR_PARTYMODE_DESCRIPTION">Canta in coppia con partner sempre diversi. Entrambi i cantanti di una coppia ricevono il punteggio della coppia, vince la media migliore.</string>
+  <string name="TR_PARTYMODE_AUDIENCE">Da 3 a 12 giocatori che amano cantare insieme, servono 2 microfoni.</string>
+  <string name="TR_BUTTON_NEXT">Avanti</string>
+  <string name="TR_BUTTON_BACK">Indietro</string>
+  <string name="TR_BUTTON_START">Inizia</string>
+  <string name="TR_BUTTON_EXIT">Esci</string>
+  <string name="TR_BUTTON_YES">Sì</string>
+  <string name="TR_BUTTON_NO">No</string>
+  <string name="TR_BUTTON_NEXT_ROUND">Inizia canzone</string>
+  <string name="TR_SONGS">Canzoni</string>
+  <string name="TR_SCREENCONFIG_TITLE">Cambio partner: Configurazione</string>
+  <string name="TR_SCREENCONFIG_NUMPLAYERS">Numero di giocatori</string>
+  <string name="TR_SCREENCONFIG_NUMPASSES">Giri</string>
+  <string name="TR_SCREENCONFIG_HARMONYBONUS">Bonus armonia</string>
+  <string name="TR_SCREENCONFIG_DUETS">Canzoni duetto</string>
+  <string name="TR_SCREENCONFIG_DUETS_MIXED">Miste</string>
+  <string name="TR_SCREENCONFIG_DUETS_ONLY">Solo duetti</string>
+  <string name="TR_SCREENCONFIG_DUETS_NONE">Nessun duetto</string>
+  <string name="TR_SCREENCONFIG_NUMJOKERS">Jolly per giocatore</string>
+  <string name="TR_SCREENNAMES_TITLE">Cambio partner: Scegli i giocatori</string>
+  <string name="TR_SCREENNAMES_BUTTON_RANDOM">Selezione casuale</string>
+  <string name="TR_SCREENMAIN_TITLE">Cambio partner</string>
+  <string name="TR_SCREENMAIN_POPUP_REALLYEXIT">Vuoi davvero uscire dalla partita?</string>
+  <string name="TR_SCREENMAIN_HEADER_POS">Pos</string>
+  <string name="TR_SCREENMAIN_HEADER_NAME">Nome</string>
+  <string name="TR_SCREENMAIN_HEADER_SONGS">Canzoni</string>
+  <string name="TR_SCREENMAIN_HEADER_AVERAGE">Ø</string>
+  <string name="TR_SCREENMAIN_PASS">Giro</string>
+  <string name="TR_SCREENMAIN_SONG">Canzone</string>
+  <string name="TR_SCREENMAIN_PAUSE">In pausa:</string>
+  <string name="TR_SCREENMAIN_FIRST_TIME">cantano insieme per la prima volta</string>
+  <string name="TR_SCREENMAIN_TIMES_TOGETHER">cantano insieme per la %nª volta</string>
+  <string name="TR_SCREENMAIN_LAST_SONG">Ultima canzone:</string>
+  <string name="TR_SCREENMAIN_HARMONY_BONUS">Bonus armonia</string>
+  <string name="TR_SCREENMAIN_BEST_PAIR">Miglior coppia finora</string>
+  <string name="TR_SCREENMAIN_BEST_PAIR_FINAL">Miglior coppia della serata</string>
+  <string name="TR_SCREENMAIN_CHAMPION">Vincitore</string>
+</resources>
