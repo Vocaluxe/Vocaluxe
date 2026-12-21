@@ -1,0 +1,36 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<resources>
+  <string name="language">Suomi</string>
+  <string name="TR_PARTYMODE_NAME">Joukkueselviytyminen</string>
+  <string name="TR_PARTYMODE_DESCRIPTION">Kaksi joukkuetta laulaa kaksintaisteluja. Häviäjä menettää sydämen, viimeisenä pystyssä oleva joukkue voittaa.</string>
+  <string name="TR_PARTYMODE_AUDIENCE">Kahdelle joukkueelle, joissa kummassakin enintään 8 pelaajaa. Tarvitaan 2 mikrofonia.</string>
+  <string name="TR_BUTTON_NEXT">Seuraava</string>
+  <string name="TR_BUTTON_BACK">Takaisin</string>
+  <string name="TR_BUTTON_EXIT">Poistu</string>
+  <string name="TR_BUTTON_YES">Kyllä</string>
+  <string name="TR_BUTTON_NO">Ei</string>
+  <string name="TR_BUTTON_NEXT_ROUND">Aloita kaksintaistelu</string>
+  <string name="TR_SONGS">Laulut</string>
+  <string name="TR_TEAM">Joukkue</string>
+  <string name="TR_SCREENCONFIG_TITLE">Joukkueselviytyminen: Asetukset</string>
+  <string name="TR_SCREENCONFIG_HEARTSMODE">Sydämet</string>
+  <string name="TR_SCREENCONFIG_HEARTS_EQUAL">Sama kaikille</string>
+  <string name="TR_SCREENCONFIG_HEARTS_PERPLAYER">Pelaajakohtaisesti</string>
+  <string name="TR_SCREENCONFIG_NUMHEARTS">Sydämiä pelaajaa kohden</string>
+  <string name="TR_SCREENCONFIG_NUMJOKERS">Jokereita pelaajaa kohden</string>
+  <string name="TR_SCREENNAMES_TITLE">Joukkueselviytyminen: Valitse joukkueet</string>
+  <string name="TR_SCREENNAMES_SELPLAYERSTITLE">Tähän joukkueeseen valitut pelaajat:</string>
+  <string name="TR_SCREENNAMES_TEAM1">Joukkue 1</string>
+  <string name="TR_SCREENNAMES_TEAM2">Joukkue 2</string>
+  <string name="TR_SCREENNAMES_BUTTON_RANDOM">Satunnaisvalinta</string>
+  <string name="TR_SCREENNAMES_HELPMESSAGE">Lisää vähintään yksi pelaaja kumpaankin joukkueeseen! / Lisää pelaajia vetämällä heidän kuvansa valittujen pelaajien listaan! / Poista valittu pelaaja napsauttamalla hänen kuvaansa hiiren oikealla painikkeella!</string>
+  <string name="TR_SCREENHEARTS_TITLE">Joukkueselviytyminen: Sydämet pelaajaa kohden</string>
+  <string name="TR_SCREENHEARTS_HINT">Ylös/Alas = Valitse pelaaja  ·  Vasen/Oikea tai napsauta sydäntä = Muuta sydämiä  ·  Enter = Seuraava  ·  ESC = Takaisin</string>
+  <string name="TR_SCREENMAIN_TITLE">Joukkueselviytyminen</string>
+  <string name="TR_SCREENMAIN_POPUP_REALLYEXIT">Haluatko varmasti poistua pelistä?</string>
+  <string name="TR_SCREENMAIN_PASS">Kierros</string>
+  <string name="TR_SCREENMAIN_DUEL">Kaksintaistelu</string>
+  <string name="TR_SCREENMAIN_VERSUS">vs.</string>
+  <string name="TR_SCREENMAIN_REMATCH">Tasapeli! Kaksintaistelu lauletaan uudelleen.</string>
+  <string name="TR_SCREENMAIN_CHAMPION">Voittajajoukkue</string>
+</resources>
