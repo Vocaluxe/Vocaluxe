@@ -336,6 +336,8 @@
   <string name="TR_SCREENORECORD_PLAYER_6">Laulaja 6</string>
   <string name="TR_SCREENORECORD_MIC_DELAY">Mikrofonin viive</string>
   <string name="TR_SCREENORECORD_MIC_WARNING">Varoitus: Ainakin yhdelle laulajalle on asetettu kaksi mikkiä.</string>
+  <string name="TR_SCREENORECORD_CHANNEL_WARNING">Varoitus: Sama kanava on useamman laulajan käytössä. Vain yhden ääni tallentuu.</string>
+  <string name="TR_SCREENORECORD_NO_MIC_WARNING">Varoitus: Mikrofonia ei ole asetettu.</string>
   <string name="TR_SCREENORECORD_BUTTON_DELAYTEST">Viivetesti</string>
   <string name="TR_SCREENOSOUND_OPTIONS">Ääniasetukset</string>
   <string name="TR_SCREENOSOUND_BACKGROUNDMUSIC">Taustamusiikki</string>
@@ -363,6 +365,8 @@
   <string name="TR_SCREENOGRAPHICS_FULLSCREEN">Kokoruututila</string>
   <string name="TR_SCREENOGRAPHICS_STRETCH">Venytä</string>
   <string name="TR_SCREENOSERVER_OPTIONS">Palvelimen vaihtoehdot</string>
+  <string name="TR_SCREENOSONGFOLDERS_TITLE">Laulakansiot</string>
+  <string name="TR_SCREENOSONGFOLDERS_BUTTON_ADD">Lisää kansio</string>
   <string name="TR_SCREENOSERVER_ACTIVE"> Palvelin</string>
   <string name="TR_SCREENOSERVER_ENCRYPTION"> Palvelimen salaus</string>
   <string name="TR_SCREENOSERVER_BUTTON_SERVER"> Palvelimen osoite</string>
