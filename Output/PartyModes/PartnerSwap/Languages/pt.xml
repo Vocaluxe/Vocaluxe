@@ -1,0 +1,42 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<resources>
+  <string name="language">Português</string>
+  <string name="TR_PARTYMODE_NAME">Troca de parceiros</string>
+  <string name="TR_PARTYMODE_DESCRIPTION">Cantem em pares com parceiros sempre diferentes. Os dois cantores de um par recebem a pontuação do par, ganha a melhor média.</string>
+  <string name="TR_PARTYMODE_AUDIENCE">Para 3 a 12 jogadores que gostam de cantar juntos, são necessários 2 microfones.</string>
+  <string name="TR_BUTTON_NEXT">Seguinte</string>
+  <string name="TR_BUTTON_BACK">Voltar</string>
+  <string name="TR_BUTTON_START">Iniciar</string>
+  <string name="TR_BUTTON_EXIT">Sair</string>
+  <string name="TR_BUTTON_YES">Sim</string>
+  <string name="TR_BUTTON_NO">Não</string>
+  <string name="TR_BUTTON_NEXT_ROUND">Iniciar música</string>
+  <string name="TR_SONGS">Músicas</string>
+  <string name="TR_SCREENCONFIG_TITLE">Troca de parceiros: Configuração</string>
+  <string name="TR_SCREENCONFIG_NUMPLAYERS">Número de jogadores</string>
+  <string name="TR_SCREENCONFIG_NUMPASSES">Voltas</string>
+  <string name="TR_SCREENCONFIG_HARMONYBONUS">Bónus de harmonia</string>
+  <string name="TR_SCREENCONFIG_DUETS">Músicas em dueto</string>
+  <string name="TR_SCREENCONFIG_DUETS_MIXED">Misturadas</string>
+  <string name="TR_SCREENCONFIG_DUETS_ONLY">Só duetos</string>
+  <string name="TR_SCREENCONFIG_DUETS_NONE">Sem duetos</string>
+  <string name="TR_SCREENCONFIG_NUMJOKERS">Jokers por jogador</string>
+  <string name="TR_SCREENNAMES_TITLE">Troca de parceiros: Escolher jogadores</string>
+  <string name="TR_SCREENNAMES_BUTTON_RANDOM">Escolha aleatória</string>
+  <string name="TR_SCREENMAIN_TITLE">Troca de parceiros</string>
+  <string name="TR_SCREENMAIN_POPUP_REALLYEXIT">Deseja mesmo sair do jogo?</string>
+  <string name="TR_SCREENMAIN_HEADER_POS">Pos.</string>
+  <string name="TR_SCREENMAIN_HEADER_NAME">Nome</string>
+  <string name="TR_SCREENMAIN_HEADER_SONGS">Músicas</string>
+  <string name="TR_SCREENMAIN_HEADER_AVERAGE">Ø</string>
+  <string name="TR_SCREENMAIN_PASS">Volta</string>
+  <string name="TR_SCREENMAIN_SONG">Música</string>
+  <string name="TR_SCREENMAIN_PAUSE">Em pausa:</string>
+  <string name="TR_SCREENMAIN_FIRST_TIME">cantam juntos pela primeira vez</string>
+  <string name="TR_SCREENMAIN_TIMES_TOGETHER">cantam juntos pela %nª vez</string>
+  <string name="TR_SCREENMAIN_LAST_SONG">Última música:</string>
+  <string name="TR_SCREENMAIN_HARMONY_BONUS">Bónus de harmonia</string>
+  <string name="TR_SCREENMAIN_BEST_PAIR">Melhor par até agora</string>
+  <string name="TR_SCREENMAIN_BEST_PAIR_FINAL">Melhor par da noite</string>
+  <string name="TR_SCREENMAIN_CHAMPION">Vencedor</string>
+</resources>
