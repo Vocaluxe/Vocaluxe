@@ -1,0 +1,31 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<resources>
+  <string name="language">Português</string>
+  <string name="TR_PARTYMODE_NAME">Torneio eliminatório</string>
+  <string name="TR_PARTYMODE_DESCRIPTION">Cantem duelos num quadro eliminatório até restar apenas um campeão.</string>
+  <string name="TR_PARTYMODE_AUDIENCE">Para 3 a 16 jogadores que gostam de uma verdadeira competição.</string>
+  <string name="TR_BUTTON_NEXT">Seguinte</string>
+  <string name="TR_BUTTON_BACK">Voltar</string>
+  <string name="TR_BUTTON_START">Iniciar</string>
+  <string name="TR_BUTTON_EXIT">Sair</string>
+  <string name="TR_BUTTON_YES">Sim</string>
+  <string name="TR_BUTTON_NO">Não</string>
+  <string name="TR_BUTTON_NEXT_ROUND">Iniciar duelo</string>
+  <string name="TR_SONGS">Músicas</string>
+  <string name="TR_SCREENCONFIG_TITLE">Torneio eliminatório: Configuração</string>
+  <string name="TR_SCREENCONFIG_NUMPLAYERS">Número de jogadores</string>
+  <string name="TR_SCREENCONFIG_NUMJOKERS">Jokers por jogador</string>
+  <string name="TR_SCREENNAMES_TITLE">Torneio eliminatório: Escolher jogadores</string>
+  <string name="TR_SCREENNAMES_BUTTON_RANDOM">Escolha aleatória</string>
+  <string name="TR_SCREENMAIN_TITLE">Torneio eliminatório</string>
+  <string name="TR_SCREENMAIN_POPUP_REALLYEXIT">Deseja mesmo sair do torneio?</string>
+  <string name="TR_SCREENMAIN_ROUND_EIGHTHFINAL">Oitavos de final</string>
+  <string name="TR_SCREENMAIN_ROUND_QUARTERFINAL">Quartos de final</string>
+  <string name="TR_SCREENMAIN_ROUND_SEMIFINAL">Meia-final</string>
+  <string name="TR_SCREENMAIN_ROUND_FINAL">Final</string>
+  <string name="TR_SCREENMAIN_BYE">Isento</string>
+  <string name="TR_SCREENMAIN_CHAMPION">Campeão</string>
+  <string name="TR_SCREENMAIN_NEXT_MATCH">Próximo duelo:</string>
+  <string name="TR_SCREENMAIN_VERSUS">vs.</string>
+  <string name="TR_SCREENMAIN_REMATCH">Empate! O duelo é cantado outra vez.</string>
+</resources>
