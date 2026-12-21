@@ -1,0 +1,36 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<resources>
+  <string name="language">Português</string>
+  <string name="TR_PARTYMODE_NAME">Sobrevivência em equipa</string>
+  <string name="TR_PARTYMODE_DESCRIPTION">Duas equipas cantam duelos, quem perde perde um coração, ganha a última equipa em jogo.</string>
+  <string name="TR_PARTYMODE_AUDIENCE">Para duas equipas com até 8 jogadores cada, são necessários 2 microfones.</string>
+  <string name="TR_BUTTON_NEXT">Seguinte</string>
+  <string name="TR_BUTTON_BACK">Voltar</string>
+  <string name="TR_BUTTON_EXIT">Sair</string>
+  <string name="TR_BUTTON_YES">Sim</string>
+  <string name="TR_BUTTON_NO">Não</string>
+  <string name="TR_BUTTON_NEXT_ROUND">Iniciar duelo</string>
+  <string name="TR_SONGS">Músicas</string>
+  <string name="TR_TEAM">Equipa</string>
+  <string name="TR_SCREENCONFIG_TITLE">Sobrevivência em equipa: Configuração</string>
+  <string name="TR_SCREENCONFIG_HEARTSMODE">Corações</string>
+  <string name="TR_SCREENCONFIG_HEARTS_EQUAL">Iguais para todos</string>
+  <string name="TR_SCREENCONFIG_HEARTS_PERPLAYER">Definir por jogador</string>
+  <string name="TR_SCREENCONFIG_NUMHEARTS">Corações por jogador</string>
+  <string name="TR_SCREENCONFIG_NUMJOKERS">Jokers por jogador</string>
+  <string name="TR_SCREENNAMES_TITLE">Sobrevivência em equipa: Escolher equipas</string>
+  <string name="TR_SCREENNAMES_SELPLAYERSTITLE">Jogadores selecionados para esta equipa:</string>
+  <string name="TR_SCREENNAMES_TEAM1">Equipa 1</string>
+  <string name="TR_SCREENNAMES_TEAM2">Equipa 2</string>
+  <string name="TR_SCREENNAMES_BUTTON_RANDOM">Escolha aleatória</string>
+  <string name="TR_SCREENNAMES_HELPMESSAGE">Adicione pelo menos um jogador a cada equipa! / Arraste os avatares dos jogadores para os adicionar à lista de jogadores selecionados! / Clique com o botão direito no avatar de um jogador selecionado para o remover!</string>
+  <string name="TR_SCREENHEARTS_TITLE">Sobrevivência em equipa: Corações por jogador</string>
+  <string name="TR_SCREENHEARTS_HINT">Cima/Baixo = Selecionar jogador  ·  Esquerda/Direita ou clicar num coração = Mudar corações  ·  Enter = Seguinte  ·  ESC = Voltar</string>
+  <string name="TR_SCREENMAIN_TITLE">Sobrevivência em equipa</string>
+  <string name="TR_SCREENMAIN_POPUP_REALLYEXIT">Deseja mesmo sair do jogo?</string>
+  <string name="TR_SCREENMAIN_PASS">Volta</string>
+  <string name="TR_SCREENMAIN_DUEL">Duelo</string>
+  <string name="TR_SCREENMAIN_VERSUS">vs.</string>
+  <string name="TR_SCREENMAIN_REMATCH">Empate! O duelo é cantado outra vez.</string>
+  <string name="TR_SCREENMAIN_CHAMPION">Equipa vencedora</string>
+</resources>
