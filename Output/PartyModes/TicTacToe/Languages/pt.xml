@@ -1,9 +1,9 @@
 <?xml version='1.0' encoding='UTF-8'?>
 <resources>
-  <string name="language">Inglês</string>
+  <string name="language">Português</string>
   <string name="TR_PARTYMODE_NAME">Jogo do Galo</string>
   <string name="TR_PARTYMODE_DESCRIPTION">Jogar o Jogo do Galo de uma maneira especial</string>
-  <string name="TR_PARTYMODE_AUDIENCE">Rondas engraçadas com estratéga, sorte e habilidade </string>
+  <string name="TR_PARTYMODE_AUDIENCE">Rondas divertidas com estratégia, sorte e habilidade</string>
   <string name="TR_BUTTON_NEXT">Seguinte</string>
   <string name="TR_BUTTON_BACK">Voltar</string>
   <string name="TR_BUTTON_START">Iniciar</string>
@@ -14,18 +14,24 @@
   <string name="TR_SONGS">Músicas</string>
   <string name="TR_TEAM">Equipa</string>
   <string name="TR_SCREENCONFIG_TITLE">Jogo do Galo: Configuração</string>
-  <string name="TR_SCREENCONFIG_NUMPLAYERST1">Número de Jogadores na Equipa 1 </string>
-  <string name="TR_SCREENCONFIG_NUMPLAYERST2">Número de Jogadores na Equipa 2</string>
-  <string name="TR_SCREENCONFIG_NUMFIELDS">Número de Campos</string>
-  <string name="TR_SCREENCONFIG_REFILLJOKERS">Recarregar os \"Jokers\" todas as rondas</string>
-  <string name="TR_SCREENNAMES_TITLE">Jogo do Galo: Esolher Jogador</string>
+  <string name="TR_SCREENCONFIG_NUMPLAYERST1">Número de jogadores na equipa 1</string>
+  <string name="TR_SCREENCONFIG_NUMPLAYERST2">Número de jogadores na equipa 2</string>
+  <string name="TR_SCREENCONFIG_NUMFIELDS">Número de casas</string>
+  <string name="TR_SCREENCONFIG_REFILLJOKERS">Repor os jokers em cada ronda</string>
+  <string name="TR_SCREENCONFIG_NUMJOKERS">Número de jokers</string>
+  <string name="TR_SCREENCONFIG_SWITCH_PLAYER">Trocar jogador</string>
+  <string name="TR_SCREENNAMES_TITLE">Jogo do Galo: Escolher jogadores</string>
+  <string name="TR_SCREENNAMES_SELPLAYERSTITLE">Jogadores selecionados para esta equipa:</string>
   <string name="TR_SCREENNAMES_TEAM1">Equipa 1</string>
   <string name="TR_SCREENNAMES_TEAM2">Equipa 2</string>
-  <string name="TR_SCREENNAMES_BUTTON_RANDOM">Escolha Aleatória</string>
+  <string name="TR_SCREENNAMES_BUTTON_RANDOM">Escolha aleatória</string>
+  <string name="TR_SCREENNAMES_HELPMESSAGE">Adicione pelo menos um jogador a cada equipa! / Arraste os avatares dos jogadores para os adicionar à lista de jogadores selecionados! / Clique com o botão direito no avatar de um jogador selecionado para o remover!</string>
   <string name="TR_SCREENMAIN_TITLE">Jogo do Galo</string>
-  <string name="TR_SCREENMAIN_TEAM_CHOOSE">Escolher um campo.</string>
-  <string name="TR_SCREENMAIN_NEXT_PLAYER">Jogador Seguinte</string>
-  <string name="TR_SCREENMAIN_POPUP_REALLYEXIT">Sair do Jogo do Galo?</string>
+  <string name="TR_SCREENMAIN_TEAM_CHOOSE">Escolha uma casa.</string>
+  <string name="TR_SCREENMAIN_JOKER_RANDOM">Nova música</string>
+  <string name="TR_SCREENMAIN_JOKER_RETRY">Repetir uma casa</string>
+  <string name="TR_SCREENMAIN_NEXT_PLAYER">Jogador seguinte</string>
+  <string name="TR_SCREENMAIN_POPUP_REALLYEXIT">Deseja mesmo sair do Jogo do Galo?</string>
   <string name="TR_SCREENMAIN_WINNER">E o vencedor é...</string>
   <string name="TR_SCREENMAIN_NOWINNER">Não existe vencedor nesta ronda...</string>
 </resources>
