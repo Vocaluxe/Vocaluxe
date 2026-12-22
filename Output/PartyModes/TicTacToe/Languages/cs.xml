@@ -1,6 +1,6 @@
 <?xml version='1.0' encoding='UTF-8'?>
 <resources>
-  <string name="language">Anglický</string>
+  <string name="language">Čeština</string>
   <string name="TR_PARTYMODE_NAME">Tic-Tac-Toe</string>
   <string name="TR_PARTYMODE_DESCRIPTION">Hrajte Tic-Tac-Toe zvláštním způsobem</string>
   <string name="TR_PARTYMODE_AUDIENCE">Zábavná kola se strategií, štěstím a dovednostmi</string>
