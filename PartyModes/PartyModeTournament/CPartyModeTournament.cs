@@ -376,7 +376,7 @@ namespace VocaluxeLib.PartyModes.Tournament
 
         public override void OnCategoryChange(int categoryIndex, ref SScreenSongOptions screenSongOptions)
         {
-            if (categoryIndex != -1 || CBase.Config.GetTabs() == EOffOn.TR_CONFIG_OFF)
+            if (categoryIndex != -1 || _ScreenSongOptions.Sorting.Tabs == EOffOn.TR_CONFIG_OFF)
             {
                 _ScreenSongOptions.Selection.SelectNextRandomSong = true;
                 _ScreenSongOptions.Selection.RandomOnly = true;
@@ -556,7 +556,7 @@ namespace VocaluxeLib.PartyModes.Tournament
             {
                 case ESongSource.TR_SONGSOURCE_ALLSONGS:
                     _ScreenSongOptions.Sorting.SongSorting = CBase.Config.GetSongSorting();
-                    _ScreenSongOptions.Sorting.Tabs = CBase.Config.GetTabs();
+                    _ScreenSongOptions.Sorting.Tabs = EOffOn.TR_CONFIG_OFF;
                     _ScreenSongOptions.Sorting.FilterPlaylistId = -1;
 
                     _ScreenSongOptions.Selection.SongIndex = -1;
@@ -634,7 +634,8 @@ namespace VocaluxeLib.PartyModes.Tournament
                     for (var i = 0; i < CBase.Playlist.GetSongCount(GameData.PlaylistId); i++)
                     {
                         var id = CBase.Playlist.GetSong(GameData.PlaylistId, i).SongId;
-                        if (CBase.Songs.GetSongById(id).IsGameModeAvailable(EGameMode.TR_GAMEMODE_MEDLEY))
+                        var song = CBase.Songs.GetSongById(id);
+                        if (song != null && song.IsGameModeAvailable(EGameMode.TR_GAMEMODE_MEDLEY))
                         {
                             GameData.Songs.Add(id);
                         }

@@ -15,6 +15,7 @@
 // along with Vocaluxe. If not, see <http://www.gnu.org/licenses/>.
 #endregion
 
+using System;
 
 namespace VocaluxeLib.PartyModes.RuleRoulette
 {
@@ -117,13 +118,7 @@ namespace VocaluxeLib.PartyModes.RuleRoulette
 
             _SelectSlides[_SelectSlideNumPlayers].SelectedValue = _PartyMode.GameData.NumPlayer.ToString();
 
-            _SelectSlides[_SelectSlideSongsPerPlayer].Clear();
-            for (var i = 1; i <= CPartyModeRuleRoulette.MaxSongsPerPlayer; i++)
-            {
-                _SelectSlides[_SelectSlideSongsPerPlayer].AddValue(i.ToString());
-            }
-
-            _SelectSlides[_SelectSlideSongsPerPlayer].SelectedValue = _PartyMode.GameData.SongsPerPlayer.ToString();
+            _FillSongsPerPlayer();
 
             _SelectSlides[_SelectSlideRuleSelection].Clear();
             _SelectSlides[_SelectSlideRuleSelection].AddValue(CBase.Language.Translate("TR_SCREENCONFIG_RULES_RANDOM", PartyModeId));
@@ -156,9 +151,24 @@ namespace VocaluxeLib.PartyModes.RuleRoulette
         {
             _PartyMode.GameData.NumPlayer = _SelectSlides[_SelectSlideNumPlayers].Selection + _PartyMode.MinPlayers;
             _PartyMode.GameData.NumJokers = _SelectSlides[_SelectSlideNumJokers].Selection;
-            _PartyMode.GameData.SongsPerPlayer = _SelectSlides[_SelectSlideSongsPerPlayer].Selection + 1;
+            _PartyMode.GameData.SongsPerPlayer = _SelectSlides[_SelectSlideSongsPerPlayer].SelectedTag;
             _PartyMode.GameData.ManualRules = _SelectSlides[_SelectSlideRuleSelection].Selection == 1;
             _PartyMode.GameData.NumRulesOnWheel = _SelectSlides[_SelectSlideNumRules].Selection + CPartyModeRuleRoulette.MinRulesOnWheel;
+            _FillSongsPerPlayer();
+        }
+
+        private void _FillSongsPerPlayer()
+        {
+            var step = _PartyMode.GameData.NumPlayer % 2 == 0 ? 1 : 2;
+            var songsPerPlayer = Math.Min(_PartyMode.GameData.SongsPerPlayer + _PartyMode.GameData.SongsPerPlayer % step, CPartyModeRuleRoulette.MaxSongsPerPlayer);
+            _SelectSlides[_SelectSlideSongsPerPlayer].Clear();
+            for (var i = step; i <= CPartyModeRuleRoulette.MaxSongsPerPlayer; i += step)
+            {
+                _SelectSlides[_SelectSlideSongsPerPlayer].AddValue(i.ToString(), null, i);
+            }
+
+            _SelectSlides[_SelectSlideSongsPerPlayer].SelectedTag = songsPerPlayer;
+            _PartyMode.GameData.SongsPerPlayer = songsPerPlayer;
         }
     }
 }
