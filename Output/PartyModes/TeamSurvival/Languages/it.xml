@@ -1,0 +1,36 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<resources>
+  <string name="language">Italiano</string>
+  <string name="TR_PARTYMODE_NAME">Sopravvivenza a squadre</string>
+  <string name="TR_PARTYMODE_DESCRIPTION">Due squadre cantano duelli, chi perde perde un cuore, vince l\'ultima squadra rimasta.</string>
+  <string name="TR_PARTYMODE_AUDIENCE">Per due squadre fino a 8 giocatori ciascuna, servono 2 microfoni.</string>
+  <string name="TR_BUTTON_NEXT">Avanti</string>
+  <string name="TR_BUTTON_BACK">Indietro</string>
+  <string name="TR_BUTTON_EXIT">Esci</string>
+  <string name="TR_BUTTON_YES">Sì</string>
+  <string name="TR_BUTTON_NO">No</string>
+  <string name="TR_BUTTON_NEXT_ROUND">Inizia duello</string>
+  <string name="TR_SONGS">Canzoni</string>
+  <string name="TR_TEAM">Squadra</string>
+  <string name="TR_SCREENCONFIG_TITLE">Sopravvivenza a squadre: Configurazione</string>
+  <string name="TR_SCREENCONFIG_HEARTSMODE">Cuori</string>
+  <string name="TR_SCREENCONFIG_HEARTS_EQUAL">Uguali per tutti</string>
+  <string name="TR_SCREENCONFIG_HEARTS_PERPLAYER">Per ogni giocatore</string>
+  <string name="TR_SCREENCONFIG_NUMHEARTS">Cuori per giocatore</string>
+  <string name="TR_SCREENCONFIG_NUMJOKERS">Jolly per giocatore</string>
+  <string name="TR_SCREENNAMES_TITLE">Sopravvivenza a squadre: Scegli le squadre</string>
+  <string name="TR_SCREENNAMES_SELPLAYERSTITLE">Giocatori selezionati per questa squadra:</string>
+  <string name="TR_SCREENNAMES_TEAM1">Squadra 1</string>
+  <string name="TR_SCREENNAMES_TEAM2">Squadra 2</string>
+  <string name="TR_SCREENNAMES_BUTTON_RANDOM">Selezione casuale</string>
+  <string name="TR_SCREENNAMES_HELPMESSAGE">Aggiungi almeno un giocatore a entrambe le squadre! / Trascina gli avatar dei giocatori per aggiungerli all\'elenco dei giocatori selezionati! / Clic destro sull\'avatar di un giocatore selezionato per rimuoverlo!</string>
+  <string name="TR_SCREENHEARTS_TITLE">Sopravvivenza a squadre: Cuori per giocatore</string>
+  <string name="TR_SCREENHEARTS_HINT">Su/Giù = Seleziona giocatore  ·  Sinistra/Destra o clic su un cuore = Cambia cuori  ·  Invio = Avanti  ·  ESC = Indietro</string>
+  <string name="TR_SCREENMAIN_TITLE">Sopravvivenza a squadre</string>
+  <string name="TR_SCREENMAIN_POPUP_REALLYEXIT">Vuoi davvero uscire dalla partita?</string>
+  <string name="TR_SCREENMAIN_PASS">Giro</string>
+  <string name="TR_SCREENMAIN_DUEL">Duello</string>
+  <string name="TR_SCREENMAIN_VERSUS">vs.</string>
+  <string name="TR_SCREENMAIN_REMATCH">Pareggio! Il duello si ripete.</string>
+  <string name="TR_SCREENMAIN_CHAMPION">Squadra vincitrice</string>
+</resources>
