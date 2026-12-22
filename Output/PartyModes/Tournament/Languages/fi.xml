@@ -1,0 +1,31 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<resources>
+  <string name="language">Suomi</string>
+  <string name="TR_PARTYMODE_NAME">Pudotusturnaus</string>
+  <string name="TR_PARTYMODE_DESCRIPTION">Laulakaa kaksintaisteluja pudotuskaaviossa, kunnes jäljellä on vain yksi mestari.</string>
+  <string name="TR_PARTYMODE_AUDIENCE">3–16 pelaajalle, jotka pitävät kunnon kilpailusta.</string>
+  <string name="TR_BUTTON_NEXT">Seuraava</string>
+  <string name="TR_BUTTON_BACK">Takaisin</string>
+  <string name="TR_BUTTON_START">Aloita</string>
+  <string name="TR_BUTTON_EXIT">Poistu</string>
+  <string name="TR_BUTTON_YES">Kyllä</string>
+  <string name="TR_BUTTON_NO">Ei</string>
+  <string name="TR_BUTTON_NEXT_ROUND">Aloita kaksintaistelu</string>
+  <string name="TR_SONGS">Laulut</string>
+  <string name="TR_SCREENCONFIG_TITLE">Pudotusturnaus: Asetukset</string>
+  <string name="TR_SCREENCONFIG_NUMPLAYERS">Pelaajien määrä</string>
+  <string name="TR_SCREENCONFIG_NUMJOKERS">Jokereita pelaajaa kohden</string>
+  <string name="TR_SCREENNAMES_TITLE">Pudotusturnaus: Valitse pelaajat</string>
+  <string name="TR_SCREENNAMES_BUTTON_RANDOM">Satunnaisvalinta</string>
+  <string name="TR_SCREENMAIN_TITLE">Pudotusturnaus</string>
+  <string name="TR_SCREENMAIN_POPUP_REALLYEXIT">Haluatko varmasti poistua turnauksesta?</string>
+  <string name="TR_SCREENMAIN_ROUND_EIGHTHFINAL">16 parhaan kierros</string>
+  <string name="TR_SCREENMAIN_ROUND_QUARTERFINAL">Puolivälierä</string>
+  <string name="TR_SCREENMAIN_ROUND_SEMIFINAL">Välierä</string>
+  <string name="TR_SCREENMAIN_ROUND_FINAL">Finaali</string>
+  <string name="TR_SCREENMAIN_BYE">Vapaakierros</string>
+  <string name="TR_SCREENMAIN_CHAMPION">Mestari</string>
+  <string name="TR_SCREENMAIN_NEXT_MATCH">Seuraava kaksintaistelu:</string>
+  <string name="TR_SCREENMAIN_VERSUS">vs.</string>
+  <string name="TR_SCREENMAIN_REMATCH">Tasapeli! Kaksintaistelu lauletaan uudelleen.</string>
+</resources>
