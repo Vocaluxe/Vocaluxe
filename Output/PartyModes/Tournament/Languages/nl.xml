@@ -1,0 +1,31 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<resources>
+  <string name="language">Nederlands</string>
+  <string name="TR_PARTYMODE_NAME">Knock-outtoernooi</string>
+  <string name="TR_PARTYMODE_DESCRIPTION">Zing duels in een knock-outschema tot er nog maar één kampioen over is.</string>
+  <string name="TR_PARTYMODE_AUDIENCE">Voor 3 tot 16 spelers die van een echte wedstrijd houden.</string>
+  <string name="TR_BUTTON_NEXT">Volgende</string>
+  <string name="TR_BUTTON_BACK">Terug</string>
+  <string name="TR_BUTTON_START">Start</string>
+  <string name="TR_BUTTON_EXIT">Afsluiten</string>
+  <string name="TR_BUTTON_YES">Ja</string>
+  <string name="TR_BUTTON_NO">Nee</string>
+  <string name="TR_BUTTON_NEXT_ROUND">Duel starten</string>
+  <string name="TR_SONGS">Liedjes</string>
+  <string name="TR_SCREENCONFIG_TITLE">Knock-outtoernooi: Configuratie</string>
+  <string name="TR_SCREENCONFIG_NUMPLAYERS">Aantal spelers</string>
+  <string name="TR_SCREENCONFIG_NUMJOKERS">Jokers per speler</string>
+  <string name="TR_SCREENNAMES_TITLE">Knock-outtoernooi: Kies spelers</string>
+  <string name="TR_SCREENNAMES_BUTTON_RANDOM">Willekeurig kiezen</string>
+  <string name="TR_SCREENMAIN_TITLE">Knock-outtoernooi</string>
+  <string name="TR_SCREENMAIN_POPUP_REALLYEXIT">Wil je het toernooi echt verlaten?</string>
+  <string name="TR_SCREENMAIN_ROUND_EIGHTHFINAL">Achtste finale</string>
+  <string name="TR_SCREENMAIN_ROUND_QUARTERFINAL">Kwartfinale</string>
+  <string name="TR_SCREENMAIN_ROUND_SEMIFINAL">Halve finale</string>
+  <string name="TR_SCREENMAIN_ROUND_FINAL">Finale</string>
+  <string name="TR_SCREENMAIN_BYE">Vrijloting</string>
+  <string name="TR_SCREENMAIN_CHAMPION">Kampioen</string>
+  <string name="TR_SCREENMAIN_NEXT_MATCH">Volgend duel:</string>
+  <string name="TR_SCREENMAIN_VERSUS">vs.</string>
+  <string name="TR_SCREENMAIN_REMATCH">Gelijkspel! Het duel wordt opnieuw gezongen.</string>
+</resources>
