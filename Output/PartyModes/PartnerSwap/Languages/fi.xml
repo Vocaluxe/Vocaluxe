@@ -1,0 +1,42 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<resources>
+  <string name="language">Suomi</string>
+  <string name="TR_PARTYMODE_NAME">Parivaihto</string>
+  <string name="TR_PARTYMODE_DESCRIPTION">Laulakaa pareittain vaihtuvien parien kanssa. Molemmat parin laulajat saavat parin pisteet, paras keskiarvo voittaa.</string>
+  <string name="TR_PARTYMODE_AUDIENCE">3–12 pelaajalle, jotka laulavat mielellään yhdessä. Tarvitaan 2 mikrofonia.</string>
+  <string name="TR_BUTTON_NEXT">Seuraava</string>
+  <string name="TR_BUTTON_BACK">Takaisin</string>
+  <string name="TR_BUTTON_START">Aloita</string>
+  <string name="TR_BUTTON_EXIT">Poistu</string>
+  <string name="TR_BUTTON_YES">Kyllä</string>
+  <string name="TR_BUTTON_NO">Ei</string>
+  <string name="TR_BUTTON_NEXT_ROUND">Aloita laulu</string>
+  <string name="TR_SONGS">Laulut</string>
+  <string name="TR_SCREENCONFIG_TITLE">Parivaihto: Asetukset</string>
+  <string name="TR_SCREENCONFIG_NUMPLAYERS">Pelaajien määrä</string>
+  <string name="TR_SCREENCONFIG_NUMPASSES">Kierrokset</string>
+  <string name="TR_SCREENCONFIG_HARMONYBONUS">Harmoniabonus</string>
+  <string name="TR_SCREENCONFIG_DUETS">Duettolaulut</string>
+  <string name="TR_SCREENCONFIG_DUETS_MIXED">Sekaisin</string>
+  <string name="TR_SCREENCONFIG_DUETS_ONLY">Vain duetot</string>
+  <string name="TR_SCREENCONFIG_DUETS_NONE">Ei duettoja</string>
+  <string name="TR_SCREENCONFIG_NUMJOKERS">Jokereita pelaajaa kohden</string>
+  <string name="TR_SCREENNAMES_TITLE">Parivaihto: Valitse pelaajat</string>
+  <string name="TR_SCREENNAMES_BUTTON_RANDOM">Satunnaisvalinta</string>
+  <string name="TR_SCREENMAIN_TITLE">Parivaihto</string>
+  <string name="TR_SCREENMAIN_POPUP_REALLYEXIT">Haluatko varmasti poistua pelistä?</string>
+  <string name="TR_SCREENMAIN_HEADER_POS">Sija</string>
+  <string name="TR_SCREENMAIN_HEADER_NAME">Nimi</string>
+  <string name="TR_SCREENMAIN_HEADER_SONGS">Laulut</string>
+  <string name="TR_SCREENMAIN_HEADER_AVERAGE">Ø</string>
+  <string name="TR_SCREENMAIN_PASS">Kierros</string>
+  <string name="TR_SCREENMAIN_SONG">Laulu</string>
+  <string name="TR_SCREENMAIN_PAUSE">Tauolla:</string>
+  <string name="TR_SCREENMAIN_FIRST_TIME">laulavat yhdessä ensimmäistä kertaa</string>
+  <string name="TR_SCREENMAIN_TIMES_TOGETHER">laulavat yhdessä %n. kertaa</string>
+  <string name="TR_SCREENMAIN_LAST_SONG">Edellinen laulu:</string>
+  <string name="TR_SCREENMAIN_HARMONY_BONUS">Harmoniabonus</string>
+  <string name="TR_SCREENMAIN_BEST_PAIR">Paras pari tähän mennessä</string>
+  <string name="TR_SCREENMAIN_BEST_PAIR_FINAL">Illan paras pari</string>
+  <string name="TR_SCREENMAIN_CHAMPION">Voittaja</string>
+</resources>
