@@ -1,22 +1,27 @@
 <?xml version='1.0' encoding='UTF-8'?>
 <resources>
-  <string name="language">Engels</string>
+  <string name="language">Nederlands</string>
   <string name="TR_PARTYMODE_NAME">Uitdaging</string>
-  <string name="TR_PARTYMODE_DESCRIPTION">Speel Uitdaging.</string>
+  <string name="TR_PARTYMODE_DESCRIPTION">Speel een paar uitdagingsrondes.</string>
   <string name="TR_PARTYMODE_AUDIENCE">Voor iedereen geïnteresseerd in duelleren.</string>
   <string name="TR_BUTTON_NEXT">Volgende</string>
-  <string name="TR_BUTTON_BACK">Vorige</string>
+  <string name="TR_BUTTON_BACK">Terug</string>
   <string name="TR_BUTTON_START">Start</string>
   <string name="TR_BUTTON_EXIT">Afsluiten</string>
   <string name="TR_BUTTON_YES">Ja</string>
   <string name="TR_BUTTON_NO">Nee</string>
-  <string name="TR_BUTTON_NEXT_ROUND">Volgende Ronde</string>
+  <string name="TR_BUTTON_NEXT_ROUND">Volgende ronde</string>
+  <string name="TR_SONGS">Liedjes</string>
   <string name="TR_SCREENCONFIG_TITLE">Uitdaging: Configuratie</string>
   <string name="TR_SCREENCONFIG_NUMPLAYERS">Aantal spelers</string>
   <string name="TR_SCREENCONFIG_NUMMICS">Aantal microfoons</string>
   <string name="TR_SCREENCONFIG_NUMROUNDS">Aantal rondes</string>
-  <string name="TR_SCREENNAMES_TITLE">Uitdaging: Kies speler</string>
-  <string name="TR_SCREENNAMES_BUTTON_RANDOM">Selecteer willekeurig</string>
+  <string name="TR_SCREENCONFIG_NUMJOKERS">Aantal jokers</string>
+  <string name="TR_SCREENCONFIG_REFILLJOKERS">Jokers elke ronde aanvullen</string>
+  <string name="TR_SCREENCONFIG_SONGSPERPLAYER">Liedjes per speler</string>
+  <string name="TR_SCREENCONFIG_REMEMBERSONGS">Gezongen liedjes onthouden</string>
+  <string name="TR_SCREENNAMES_TITLE">Uitdaging: Kies spelers</string>
+  <string name="TR_SCREENNAMES_BUTTON_RANDOM">Willekeurig kiezen</string>
   <string name="TR_SCREENMAIN_TITLE">Uitdaging: Overzicht</string>
   <string name="TR_SCREENMAIN_TABLE_POS">#</string>
   <string name="TR_SCREENMAIN_TABLE_PLAYERNAME">Naam</string>
@@ -26,5 +31,5 @@
   <string name="TR_SCREENMAIN_TABLE_GAMEPOINTS">Score</string>
   <string name="TR_SCREENMAIN_POPUP_REALLYEXIT">Wil je echt afsluiten?</string>
   <string name="TR_SCREENMAIN_NEXT_PLAYER">Speler van volgende ronde:</string>
-  <string name="TR_SCREENMAIN_FINISH">Alle rondes zijn gezongen! De winnaar is...</string>
+  <string name="TR_SCREENMAIN_FINISH">Alle rondes zijn gezongen! En de winnaar is...</string>
 </resources>
