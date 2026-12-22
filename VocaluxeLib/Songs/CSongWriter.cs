@@ -85,7 +85,10 @@ namespace VocaluxeLib.Songs
                 _WriteHeaderEntry("VERSION", _Song.Version);
                 _WriteHeaderEntry("LENGTH", _Song.Length);
                 _WriteHeaderEntry("SOURCE", _Song.Source);
-                _WriteHeaderEntry("COMMENT", _Song._Comment);
+                foreach (var comment in _Song._Comment.Split(new[] { "\r\n" }, StringSplitOptions.None))
+                {
+                    _WriteHeaderEntry("COMMENT", comment);
+                }
 
                 _WriteHeaderEntry("TITLE", _Song.Title);
                 _WriteHeaderEntry("ARTIST", _Song.Artist);
@@ -107,6 +110,8 @@ namespace VocaluxeLib.Songs
                 _WriteHeaderEntry("ALBUM", _Song.Album);
                 _WriteHeaderEntry("YEAR", _Song.Year);
                 _WriteHeaderEntry("MP3", _Song.Audio);
+                _WriteHeaderEntry("INSTRUMENTAL", _Song.Instrumental);
+                _WriteHeaderEntry("VOCALS", _Song.Vocals);
                 _WriteHeaderEntry("COVER", _Song.Cover);
                 // This is a custom behaviour, normally multiple backgrounds is not supported in official US format
                 foreach (var songBackgroundFileName in _Song.BackgroundFileNames)
@@ -125,14 +130,14 @@ namespace VocaluxeLib.Songs
                 _WriteHeaderEntry("GAP", (int)(_Song.Gap * 1000f));
                 if (_Song.Preview.Source == EDataSource.Tag)
                 {
-                    _WriteHeaderEntry("PREVIEWSTART", _Song.Preview.StartTime);
+                    _WriteHeaderEntry("PREVIEWSTART", _Song.Preview.StartTime.ToInvariantString());
                 }
 
                 _WriteHeaderEntry("START", _Song.Start);
                 _WriteHeaderEntry("END", (int)(_Song.End * 1000f));
                 if (_Song.ShortEnd.Source == EDataSource.Tag)
                 {
-                    _WriteHeaderEntry("ENDSHORT", (int)(CBase.Game.GetTimeFromBeats(_Song.ShortEnd.EndBeat, _Song.Bpm) + _Song.Gap) * 1000);
+                    _WriteHeaderEntry("ENDSHORT", (int)Math.Ceiling((CBase.Game.GetTimeFromBeats(_Song.ShortEnd.EndBeat, _Song.Bpm) + _Song.Gap) * 1000f));
                 }
 
                 if (!_Song._CalculateMedley)
@@ -142,15 +147,15 @@ namespace VocaluxeLib.Songs
 
                 if (_Song.Medley.Source == EDataSource.Tag)
                 {
-                    _WriteHeaderEntry("MEDLEYSTARTBEAT", _Song.Medley.StartBeat);
-                    _WriteHeaderEntry("MEDLEYENDBEAT", _Song.Medley.EndBeat);
+                    _WriteHeaderEntry("MEDLEYSTARTBEAT", _Song.Medley.StartBeat.ToString());
+                    _WriteHeaderEntry("MEDLEYENDBEAT", _Song.Medley.EndBeat.ToString());
                 }
 
                 for (var i = 0; i < _Song.Notes.VoiceCount; i++)
                 {
                     if (_Song.Notes.VoiceNames.IsSet(i))
                     {
-                        _WriteHeaderEntry("P" + i, _Song.Notes.VoiceNames[i]);
+                        _WriteHeaderEntry("P" + (1 << i), _Song.Notes.VoiceNames[i]);
                     }
                 }
 
@@ -266,31 +271,43 @@ namespace VocaluxeLib.Songs
 
             public bool SaveFile(string filePath)
             {
+                var tempPath = filePath + ".tmp";
                 try
                 {
-                    _Tw = new StreamWriter(filePath, false, _Song.Encoding);
-                    _WriteHeader();
-                    _WriteNotes();
+                    using (_Tw = new StreamWriter(tempPath, false, _Song.Encoding))
+                    {
+                        _WriteHeader();
+                        _WriteNotes();
+                    }
+
+                    File.Move(tempPath, filePath, true);
                 }
                 catch (UnauthorizedAccessException)
                 {
                     CLog.Error("Cannot write " + filePath + ". Directory might be readonly or requires admin rights.");
+                    _DeleteTempFile(tempPath);
                     return false;
                 }
                 catch (Exception e)
                 {
                     CLog.Error("Unhandled exception while writing " + filePath + ": " + e);
+                    _DeleteTempFile(tempPath);
                     return false;
-                }
-                finally
-                {
-                    if (_Tw != null)
-                    {
-                        _Tw.Dispose();
-                    }
                 }
 
                 return true;
+            }
+
+            private static void _DeleteTempFile(string tempPath)
+            {
+                try
+                {
+                    File.Delete(tempPath);
+                }
+                catch (Exception e)
+                {
+                    CLog.Error("Cannot delete " + tempPath + ": " + e.Message);
+                }
             }
         }
     }
