@@ -37,6 +37,7 @@ namespace Vocaluxe.Screens
         }
 
         private const int _NumRows = 8;
+        private const int _NumSongsToPrioritize = 2;
         private const long _RefreshIntervalMs = 500;
 
         private const string _TextInfo = "TextInfo";
@@ -274,6 +275,8 @@ namespace Vocaluxe.Screens
                 _HasPlayedWarningSound = true;
             }
 
+            _PrioritizeLoudness();
+
             _UpdateNext();
             _UpdateRows();
             _UpdateSlides();
@@ -287,6 +290,16 @@ namespace Vocaluxe.Screens
                               _SelectSlides[_SelectSlideAudio].Selected))
             {
                 _SelectElement(_Buttons[_ButtonBack]);
+            }
+        }
+
+        /// Measures the loudness of the next songs first, so it is known when they are started.
+        private void _PrioritizeLoudness()
+        {
+            // This screen is still updated while fading to the started song, which must stay the first one then
+            if (CLoudness.Enabled && CGraphics.NextScreen == null)
+            {
+                CLoudness.Prioritize(_Items.Take(_NumSongsToPrioritize).Select(item => CSongs.GetSong(item.SongId)));
             }
         }
 

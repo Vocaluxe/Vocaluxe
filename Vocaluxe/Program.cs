@@ -221,6 +221,7 @@ namespace Vocaluxe
                         }
                     }
 
+                    CLoudness.Init();
                     CSongs.StartLoadSongs();
 
                     CSdl.DoEvents();
@@ -437,6 +438,15 @@ namespace Vocaluxe
             catch (Exception e)
             {
                 CLog.Error(e, "Error during shutdown! (CWebcam)");
+            }
+
+            try
+            {
+                CLoudness.Close();
+            }
+            catch (Exception e)
+            {
+                CLog.Error(e, "Error during shutdown! (CLoudness)");
             }
 
             try

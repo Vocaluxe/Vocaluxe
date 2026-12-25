@@ -498,6 +498,7 @@ namespace Vocaluxe.Base
 
             Category = -1;
             SongsLoaded = true;
+            CLoudness.StartAnalysis();
 
             switch (CConfig.Config.Theme.CoverLoading)
             {

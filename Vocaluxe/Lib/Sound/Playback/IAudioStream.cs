@@ -32,6 +32,8 @@ namespace Vocaluxe.Lib.Sound.Playback
         bool Loop { get; set; }
         float Volume { get; set; }
         float VolumeMax { get; set; }
+        float Gain { get; set; }
+        string Medium { get; }
         float Length { get; }
         float Position { get; set; }
         bool IsPaused { get; set; }
@@ -47,5 +49,6 @@ namespace Vocaluxe.Lib.Sound.Playback
         void Stop();
         void Fade(float targetVolume, float seconds, EStreamAction afterFadeAction);
         void CancelFading();
+        void FadeGain(float targetGain, float seconds);
     }
 }

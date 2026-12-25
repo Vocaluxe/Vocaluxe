@@ -31,8 +31,14 @@ namespace Vocaluxe.Lib.Sound.Playback
 
         protected EStreamAction _AfterFadeAction = EStreamAction.Nothing;
         protected CFading _Fading;
+        private CFading _GainFading;
 
         public int Id { get; }
+
+        public string Medium
+        {
+            get { return _Medium; }
+        }
 
         public bool IsFading
         {
@@ -47,6 +53,7 @@ namespace Vocaluxe.Lib.Sound.Playback
 
         public virtual float Volume { get; set; }
         public virtual float VolumeMax { get; set; }
+        public virtual float Gain { get; set; } = 1f;
         public virtual float Length { get; protected set; }
         public abstract float Position { get; set; }
         public abstract bool IsPaused { get; set; }
@@ -100,8 +107,22 @@ namespace Vocaluxe.Lib.Sound.Playback
             _Fading = null;
         }
 
+        public void FadeGain(float targetGain, float seconds)
+        {
+            _GainFading = new CFading(Gain, targetGain, seconds);
+        }
+
         public virtual void Update()
         {
+            if (_GainFading != null)
+            {
+                Gain = _GainFading.GetValue(out var gainFinished);
+                if (gainFinished)
+                {
+                    _GainFading = null;
+                }
+            }
+
             if (_Fading != null)
             {
                 bool finished;

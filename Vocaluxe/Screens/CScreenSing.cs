@@ -171,7 +171,9 @@ namespace Vocaluxe.Screens
         private bool _PauseAnimationOpening;
 
         private bool _StartDelayed;
+        private bool _WaitForLoudness;
         private const float _StartCountdownSeconds = 3f;
+        private const float _MaxLoudnessWaitSeconds = 2f;
         private const int _CountdownRingDots = 60;
         private const float _BreakFadeTime = 2f;
         private const float _BreakFadeDuration = _BreakFadeTime * 0.8f;
@@ -571,6 +573,7 @@ namespace Vocaluxe.Screens
         public override void OnShow()
         {
             base.OnShow();
+            CLoudness.Paused = true;
 
             _InitiatePlayerStatics();
             _InitiatePlayerStrings();
@@ -657,6 +660,7 @@ namespace Vocaluxe.Screens
             }
 
             CBackgroundMusic.Disabled = false;
+            CLoudness.Paused = false;
         }
         #endregion
 
@@ -691,15 +695,16 @@ namespace Vocaluxe.Screens
                 return true;
             }
 
-            if (CGame.GameMode == EGameMode.TR_GAMEMODE_MEDLEY)
-            {
-                _UpdateMedleyCountdown();
-            }
-            else if (_StartDelayed)
+            if (_StartDelayed)
             {
                 _UpdateStartCountdown();
                 _UpdateRatingPopups();
                 return true;
+            }
+
+            if (CGame.GameMode == EGameMode.TR_GAMEMODE_MEDLEY)
+            {
+                _UpdateMedleyCountdown();
             }
 
             _UpdateTimeLine();
@@ -998,6 +1003,20 @@ namespace Vocaluxe.Screens
             }
 
             var elapsed = _TimerStartCountdown.ElapsedMilliseconds / 1000f;
+            if (_WaitForLoudness)
+            {
+                if (!_Pause && (elapsed >= _MaxLoudnessWaitSeconds || !CLoudness.IsPending(CGame.GetSong())))
+                {
+                    _TimerStartCountdown.Reset();
+                    _WaitForLoudness = false;
+
+                    _StartSongNow();
+                    _StartDelayed = false;
+                }
+
+                return;
+            }
+
             var remaining = _StartCountdownSeconds - elapsed;
 
             if (remaining > 0f)
@@ -1482,6 +1501,17 @@ namespace Vocaluxe.Screens
                 return;
             }
 
+            // Wait a moment for the loudness of the song, its volume can't be changed anymore while singing.
+            // The start countdown takes longer than the maximum time, so it doesn't need this
+            if (CLoudness.IsPending(song))
+            {
+                _StartDelayed = true;
+                _WaitForLoudness = true;
+                _TimerStartCountdown.Restart();
+                _SetCountdown(0f);
+                return;
+            }
+
             _StartSongNow();
         }
 
@@ -1501,6 +1531,9 @@ namespace Vocaluxe.Screens
         {
             _SetPlayerInfoAlpha(1f);
             _PrepareTimeLine();
+            // The loudness may have been measured after the streams were loaded
+            CSound.UpdateGain(_CurrentStream);
+            CSound.UpdateGain(_CurrentStreamVocals);
             CSound.Play(_CurrentStream);
 
             if (CGame.AudioMode == EAudioMode.TR_AUDIOMODE_VOCALS)
@@ -1828,7 +1861,7 @@ namespace Vocaluxe.Screens
                     }
                 }
 
-                _Texts[_TextMedleyCountdown].Visible = !_Pause;
+                _Texts[_TextMedleyCountdown].Visible = !_Pause && !_WaitForLoudness;
                 return;
             }
 
@@ -2093,6 +2126,7 @@ namespace Vocaluxe.Screens
             _Texts[_TextMedleyCountdown].Visible = false;
             _Texts[_TextMedleyCountdown].Text = string.Empty;
             _StartDelayed = false;
+            _WaitForLoudness = false;
             _TimerStartCountdown.Reset();
         }
         #endregion

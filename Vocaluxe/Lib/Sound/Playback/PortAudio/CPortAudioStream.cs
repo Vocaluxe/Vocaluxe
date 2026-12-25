@@ -475,10 +475,10 @@ namespace Vocaluxe.Lib.Sound.Playback.PortAudio
                     _Data.Read(buf);
                     //We want to scale all values. No matter how many channels we have (_ByteCount=2 or 4) we have short values
                     //So just process 2 bytes a time
-                    var volume = Volume * VolumeMax;
+                    var volume = Volume * VolumeMax * Gain;
                     for (var i = 0; i < dataLen; i += 2)
                     {
-                        var b = BitConverter.GetBytes((Int16)(BitConverter.ToInt16(buf, i) * volume));
+                        var b = BitConverter.GetBytes((Int16)Math.Clamp(BitConverter.ToInt16(buf, i) * volume, Int16.MinValue, Int16.MaxValue));
                         buf[i] = b[0];
                         buf[i + 1] = b[1];
                     }
