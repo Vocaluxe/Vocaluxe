@@ -891,7 +891,13 @@ namespace Vocaluxe.Screens
             }
 
             var timeToFirstMedleyNote = CGame.GetTimeFromBeats(song.Medley.StartBeat, song.Bpm) + song.Gap;
-            if (_CurrentTime < timeToFirstMedleyNote)
+            var countdownActive = _CurrentTime < timeToFirstMedleyNote;
+            foreach (var notes in _SingNotes[_SingBars].PlayerNotes)
+            {
+                notes.ToneHelperVisible = !countdownActive;
+            }
+
+            if (countdownActive)
             {
                 _SetCountdown(_GetSmoothedMedleyCountdown(timeToFirstMedleyNote - _CurrentTime));
             }
@@ -2657,6 +2663,7 @@ namespace Vocaluxe.Screens
                             _RatingPopups["RatingPopup" + target].Visible = false;
                             _RatingPopups["RatingPopupS" + (screen + 1) + target] = GetNewRatingPopup(_RatingPopups["RatingPopup" + target]);
                             _RatingPopups["RatingPopupS" + (screen + 1) + target].X += screen * CSettings.RenderW;
+                            _RatingPopups["RatingPopupS" + (screen + 1) + target].Alpha = 0f;
                         }
                     }
                 }

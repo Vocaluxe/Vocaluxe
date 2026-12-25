@@ -35,6 +35,7 @@ namespace VocaluxeLib.Menu.SingNotes
         private readonly SColorF _NoteLinesColor;
         private readonly SColorF _NoteBaseColor;
         public float Alpha = 1;
+        public bool ToneHelperVisible = true;
         private readonly CSongLine[] _Lines;
 
         /// <summary>
@@ -126,7 +127,7 @@ namespace VocaluxeLib.Menu.SingNotes
                 }
             }
 
-            if (CBase.Config.GetDrawToneHelper() == EOffOn.TR_CONFIG_ON)
+            if (ToneHelperVisible && CBase.Config.GetDrawToneHelper() == EOffOn.TR_CONFIG_ON)
             {
                 _DrawToneHelper(line, (CBase.Game.GetMidRecordedBeat() - line.FirstNoteBeat) / beats * Rect.W);
             }
