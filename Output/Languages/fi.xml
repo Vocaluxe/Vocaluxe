@@ -347,6 +347,7 @@
   <string name="TR_SCREENOSOUND_GAMEMUSICVOLUME">Musiikin äänenvoimakkuus</string>
   <string name="TR_SCREENOSOUND_SOUNDEFFECTVOLUME">Äänitehosteiden äänenvoimakkuus</string>
   <string name="TR_SCREENOSOUND_KARAOKEEFFECT">Karaoke-tehoste</string>
+  <string name="TR_SCREENOSOUND_LOUDNESSNORMALIZATION">Äänenvoimakkuuden normalisointi</string>
   <string name="TR_SCREENOTHEME_OPTIONS">Teema-asetukset</string>
   <string name="TR_SCREENOTHEME_THEME">Teema</string>
   <string name="TR_SCREENOTHEME_SKIN">Ulkoasu</string>
