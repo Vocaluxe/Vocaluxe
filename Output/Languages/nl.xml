@@ -347,6 +347,7 @@
   <string name="TR_SCREENOSOUND_GAMEMUSICVOLUME">Volume spelmuziek</string>
   <string name="TR_SCREENOSOUND_SOUNDEFFECTVOLUME">Volume geluidseffecten</string>
   <string name="TR_SCREENOSOUND_KARAOKEEFFECT">Karaoke-effect</string>
+  <string name="TR_SCREENOSOUND_LOUDNESSNORMALIZATION">Volumenormalisatie</string>
   <string name="TR_SCREENOTHEME_OPTIONS">Thema-opties</string>
   <string name="TR_SCREENOTHEME_THEME">Thema</string>
   <string name="TR_SCREENOTHEME_SKIN">Skin</string>
