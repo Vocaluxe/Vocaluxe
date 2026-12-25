@@ -1075,6 +1075,12 @@ namespace Vocaluxe.Screens
 
         public override bool UpdateGame()
         {
+            // This screen is still updated while fading to the next one, the songs that were started must stay the first ones then
+            if (CLoudness.Enabled && CGraphics.NextScreen == null)
+            {
+                CLoudness.Prioritize(CSongs.GetVisibleSongByIndex(_SongMenu.GetSelectedSongNr()));
+            }
+
             if (_Playlist.Visible)
             {
                 if (_Playlist.ActivePlaylistId == -1)

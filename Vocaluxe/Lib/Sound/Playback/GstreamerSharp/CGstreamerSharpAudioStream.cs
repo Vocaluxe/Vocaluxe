@@ -28,6 +28,7 @@ namespace Vocaluxe.Lib.Sound.Playback.GstreamerSharp
         private const ulong _PrescanTimeout = 5UL * 1000 * 1000 * 1000;
 
         private Element _Element;
+        private Element _VolumeElement;
         private bool _FileOpened;
 
         private volatile bool _IsFinished;
@@ -52,6 +53,16 @@ namespace Vocaluxe.Lib.Sound.Playback.GstreamerSharp
             set
             {
                 base.VolumeMax = value;
+                _SetElementVolume();
+            }
+        }
+
+        public override float Gain
+        {
+            get { return base.Gain; }
+            set
+            {
+                base.Gain = value;
                 _SetElementVolume();
             }
         }
@@ -132,14 +143,20 @@ namespace Vocaluxe.Lib.Sound.Playback.GstreamerSharp
 
             Length = -1;
             var convert = ElementFactory.Make("audioconvert", "convert");
+            var volume = ElementFactory.Make("volume", "volume");
             var audiosink = ElementFactory.Make("autoaudiosink", "audiosink");
 
-            if (convert == null || audiosink == null)
+            if (convert == null || volume == null || audiosink == null)
             {
                 CLog.Error("Could not create pipeline");
                 if (convert != null)
                 {
                     convert.Dispose();
+                }
+
+                if (volume != null)
+                {
+                    volume.Dispose();
                 }
 
                 if (audiosink != null)
@@ -150,6 +167,8 @@ namespace Vocaluxe.Lib.Sound.Playback.GstreamerSharp
                 return false;
             }
 
+            volume["volume"] = 0d;
+
             var audioSinkBin = new Bin("Audiosink");
             Element audiokaraoke = null;
             if (_Effect.HasFlag(EAudioEffect.Karaoke))
@@ -157,9 +176,11 @@ namespace Vocaluxe.Lib.Sound.Playback.GstreamerSharp
                 audiokaraoke = ElementFactory.Make("audiokaraoke", "karaoke");
                 audioSinkBin.Add(audiokaraoke);
                 audioSinkBin.Add(convert);
+                audioSinkBin.Add(volume);
                 audioSinkBin.Add(audiosink);
 
-                audiokaraoke.Link(audiosink);
+                audiokaraoke.Link(volume);
+                volume.Link(audiosink);
                 audiokaraoke["level"] = CConfig.Config.Sound.KaraokeEffectLevel;
                 audiokaraoke["mono-level"] = CConfig.Config.Sound.KaraokeEffectLevel;
 
@@ -168,8 +189,10 @@ namespace Vocaluxe.Lib.Sound.Playback.GstreamerSharp
             else
             {
                 audioSinkBin.Add(convert);
+                audioSinkBin.Add(volume);
                 audioSinkBin.Add(audiosink);
-                convert.Link(audiosink);
+                convert.Link(volume);
+                volume.Link(audiosink);
             }
 
 
@@ -180,6 +203,7 @@ namespace Vocaluxe.Lib.Sound.Playback.GstreamerSharp
             {
                 CLog.Error("Could not create pads");
                 convert.Dispose();
+                volume.Dispose();
                 audiosink.Dispose();
                 audioSinkBin.Dispose();
                 if (audiokaraoke != null)
@@ -194,6 +218,7 @@ namespace Vocaluxe.Lib.Sound.Playback.GstreamerSharp
             {
                 CLog.Error("Could not link pads");
                 convert.Dispose();
+                volume.Dispose();
                 audiosink.Dispose();
                 audioSinkBin.Dispose();
                 ghostpad.Dispose();
@@ -209,6 +234,7 @@ namespace Vocaluxe.Lib.Sound.Playback.GstreamerSharp
             {
                 CLog.Error("Could not add pad");
                 convert.Dispose();
+                volume.Dispose();
                 audiosink.Dispose();
                 audioSinkBin.Dispose();
                 ghostpad.Dispose();
@@ -225,6 +251,7 @@ namespace Vocaluxe.Lib.Sound.Playback.GstreamerSharp
             {
                 CLog.Error("Could not create playbin");
                 convert.Dispose();
+                volume.Dispose();
                 audiosink.Dispose();
                 audioSinkBin.Dispose();
                 ghostpad.Dispose();
@@ -236,14 +263,9 @@ namespace Vocaluxe.Lib.Sound.Playback.GstreamerSharp
                 return false;
             }
 
+            _VolumeElement = volume;
             _Element["audio-sink"] = audioSinkBin;
-#if WIN
             _Element["flags"] = 1 << 1; // GST_PLAY_FLAG_AUDIO
-#else
-            // GST_PLAY_FLAG_AUDIO | GST_PLAY_FLAG_SOFT_VOLUME: without soft volume playbin passes the volume to the audio sink,
-            // which ignores it on macOS (osxaudiosink), so volume settings and fades had no effect
-            _Element["flags"] = (1 << 1) | (1 << 4);
-#endif
             _Element["uri"] = new Uri(_Medium).AbsoluteUri;
             _Element.Connect("about-to-finish", _OnAboutToFinish);
             _Element.SetState(State.Paused);
@@ -341,7 +363,7 @@ namespace Vocaluxe.Lib.Sound.Playback.GstreamerSharp
         {
             if (_Element != null)
             {
-                _Element["volume"] = Volume * VolumeMax;
+                _VolumeElement["volume"] = Volume * VolumeMax * Gain;
             }
         }
 

@@ -82,6 +82,7 @@ namespace Vocaluxe.Base
 
         public const int DatabaseHighscoreVersion = 3;
         public const int DatabaseCoverVersion = 2;
+        public const int DatabaseLoudnessVersion = 1;
         public const int DatabaseCreditsRessourcesVersion = 1;
 
         public const int MaxNumScreens = 6;
@@ -120,6 +121,7 @@ namespace Vocaluxe.Base
 
         public const string FileNameOldHighscoreDB = "Ultrastar.db";
         public const string FileNameCoverDB = "CoverDB.sqlite";
+        public const string FileNameLoudnessDB = "LoudnessDB.sqlite";
 
         public const string FileNameMainLog = "Vocaluxe.log";
         public const string FileNameSongLog = "Song.log";

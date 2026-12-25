@@ -147,6 +147,11 @@ namespace Vocaluxe.Base
             _Playback.Play(stream);
         }
 
+        public static void UpdateGain(int streamId)
+        {
+            _Playback.UpdateGain(streamId);
+        }
+
         public static void Pause(int stream)
         {
             _Playback.Pause(stream);

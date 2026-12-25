@@ -434,12 +434,12 @@ namespace Vocaluxe.Lib.Sound.Playback.OpenAL
 
                     _Data.Read(_SampleBuf);
 
-                    var volume = Volume * VolumeMax;
+                    var volume = Volume * VolumeMax * Gain;
                     //We want to scale all values. No matter how many channels we have (_ByteCount=2 or 4) we have short values
                     //So just process 2 bytes a time
                     for (var i = 0; i < _SampleBuf.Length; i += 2)
                     {
-                        var b = BitConverter.GetBytes((Int16)(BitConverter.ToInt16(_SampleBuf, i) * volume));
+                        var b = BitConverter.GetBytes((Int16)Math.Clamp(BitConverter.ToInt16(_SampleBuf, i) * volume, Int16.MinValue, Int16.MaxValue));
                         _SampleBuf[i] = b[0];
                         _SampleBuf[i + 1] = b[1];
                     }

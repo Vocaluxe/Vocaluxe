@@ -40,6 +40,7 @@ namespace Vocaluxe.Lib.Sound.Playback
         void Close(int streamId);
 
         void Play(int streamId);
+        void UpdateGain(int streamId);
         void Pause(int streamId);
         void Stop(int streamId);
         void Fade(int streamId, int targetVolume, float seconds, EStreamAction afterFadeAction = EStreamAction.Nothing);

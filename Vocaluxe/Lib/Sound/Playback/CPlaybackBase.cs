@@ -18,6 +18,7 @@
 using System;
 using System.Collections.Generic;
 using System.Threading;
+using Vocaluxe.Base;
 using VocaluxeLib;
 
 namespace Vocaluxe.Lib.Sound.Playback
@@ -28,6 +29,9 @@ namespace Vocaluxe.Lib.Sound.Playback
         protected readonly List<IAudioStream> _Streams = new List<IAudioStream>();
         private readonly List<IAudioStream> _StreamsToDelete = new List<IAudioStream>();
         private bool _InUpdate;
+        private const float _GainFadeTime = 2f;
+        private int _LoudnessVersion;
+        private int _LoudnessBackgroundVersion;
         private int _NextId;
         protected float _GlobalVolume = 1f;
 
@@ -126,11 +130,27 @@ namespace Vocaluxe.Lib.Sound.Playback
                 return;
             }
 
+            var loudnessVersion = CLoudness.Version;
+            var refreshGain = loudnessVersion != _LoudnessVersion;
+            _LoudnessVersion = loudnessVersion;
+            var backgroundVersion = CLoudness.BackgroundVersion;
+            var refreshBackground = backgroundVersion != _LoudnessBackgroundVersion;
+            _LoudnessBackgroundVersion = backgroundVersion;
+
             lock (_Streams)
             {
                 _InUpdate = true;
                 foreach (var stream in _Streams)
                 {
+                    if (refreshGain || (refreshBackground && CLoudness.IsBackgroundMusic(stream.Medium)))
+                    {
+                        var gain = CLoudness.GetGain(stream.Medium);
+                        if (gain != stream.Gain)
+                        {
+                            stream.FadeGain(gain, _GainFadeTime);
+                        }
+                    }
+
                     stream.Update();
                 }
 
@@ -164,8 +184,10 @@ namespace Vocaluxe.Lib.Sound.Playback
 
             if (stream.Open(prescan))
             {
+                var gain = CLoudness.GetGain(medium);
                 lock (_Streams)
                 {
+                    stream.Gain = gain;
                     stream.Volume = 1f;
                     stream.VolumeMax = _GlobalVolume;
                     stream.SetOnCloseListener(this);
@@ -206,6 +228,28 @@ namespace Vocaluxe.Lib.Sound.Playback
                 if (_StreamExists(streamId))
                 {
                     _Streams[_GetStreamIndex(streamId)].Play();
+                }
+            }
+        }
+
+        /// <summary>
+        ///     Applies the current loudness gain at once. Use it only before the playback, otherwise the volume jumps.
+        /// </summary>
+        public void UpdateGain(int streamId)
+        {
+            if (!_Initialized)
+            {
+                return;
+            }
+
+            lock (_Streams)
+            {
+                if (_StreamExists(streamId))
+                {
+                    var stream = _Streams[_GetStreamIndex(streamId)];
+                    var gain = CLoudness.GetGain(stream.Medium);
+                    stream.FadeGain(gain, 0f); // Replaces a running fade
+                    stream.Gain = gain;
                 }
             }
         }

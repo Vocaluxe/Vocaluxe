@@ -15,7 +15,9 @@
 // along with Vocaluxe. If not, see <http://www.gnu.org/licenses/>.
 #endregion
 
+using System;
 using System.Collections.Generic;
+using System.Linq;
 using Vocaluxe.Base;
 using Vocaluxe.GameModes;
 using VocaluxeLib;
@@ -40,6 +42,8 @@ namespace Vocaluxe.SongQueue
 
     class CSongQueue : ISongQueue
     {
+        private const int _NumSongsToPrioritize = 2;
+
         private List<SSongQueueEntry> _SongQueue;
         private int _CurrentRound;
         private CPoints _Points;
@@ -87,6 +91,11 @@ namespace Vocaluxe.SongQueue
             }
 
             _SongQueue.Add(new SSongQueueEntry(songId, gameMode, audioMode));
+            if (_SongQueue.Count <= Math.Max(_CurrentRound, 0) + _NumSongsToPrioritize)
+            {
+                _PrioritizeLoudness();
+            }
+
             return true;
         }
 
@@ -149,6 +158,18 @@ namespace Vocaluxe.SongQueue
 
             _CurrentRound++;
             _CurrentSong = IsFinished() ? null : CGameModes.Get(GetCurrentGameMode()).GetSong(_SongQueue[_CurrentRound].SongId);
+            _PrioritizeLoudness();
+        }
+
+        /// <summary>
+        ///     The loudness of a song must be known when it is loaded. So measure the current and the next song first.
+        /// </summary>
+        private void _PrioritizeLoudness()
+        {
+            if (CLoudness.Enabled)
+            {
+                CLoudness.Prioritize(_SongQueue.Skip(Math.Max(_CurrentRound, 0)).Take(_NumSongsToPrioritize).Select(entry => CSongs.GetSong(entry.SongId)));
+            }
         }
 
         public bool IsFinished()

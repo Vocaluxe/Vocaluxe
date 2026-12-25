@@ -59,6 +59,7 @@ namespace Vocaluxe.Lib.Video.FFmpeg
         private int _SwsSourceRange = -1;
         private AVRational _TimeBase;
         private bool _EndOfFile;
+        private bool _ReadError;
         private int _BufferCapacity;
         private byte_ptr4 _ImageData;
         private int4 _ImageLineSize;
@@ -682,9 +683,11 @@ namespace Vocaluxe.Lib.Video.FFmpeg
 
                 while (true)
                 {
-                    if (ffmpeg.av_read_frame(_FormatContext, _Packet) < 0)
+                    var readResult = ffmpeg.av_read_frame(_FormatContext, _Packet);
+                    if (readResult < 0)
                     {
                         _EndOfFile = true;
+                        _ReadError = (readResult != ffmpeg.AVERROR_EOF && readResult != ffmpeg.AVERROR_INVALIDDATA) || (_FormatContext->pb != null && _FormatContext->pb->error < 0);
                         ffmpeg.avcodec_send_packet(_CodecContext, null);
                         break;
                     }
@@ -895,6 +898,28 @@ namespace Vocaluxe.Lib.Video.FFmpeg
             return true;
         }
 
+        public bool EndOfFile
+        {
+            get
+            {
+                lock (_Lock)
+                {
+                    return _EndOfFile;
+                }
+            }
+        }
+
+        public bool ReadError
+        {
+            get
+            {
+                lock (_Lock)
+                {
+                    return _EndOfFile && _ReadError;
+                }
+            }
+        }
+
         public bool GetFrame()
         {
             lock (_Lock)
@@ -905,6 +930,17 @@ namespace Vocaluxe.Lib.Video.FFmpeg
                 }
 
                 return _Type == EFFmpegStreamType.Video ? _ConvertVideoFrame() : _ConvertAudioFrame();
+            }
+        }
+
+        /// <summary>
+        ///     Decodes the next audio frame without converting it. The frame is valid until the next call.
+        /// </summary>
+        public AVFrame* GetAudioFrame()
+        {
+            lock (_Lock)
+            {
+                return _CodecContext != null && _Type == EFFmpegStreamType.Audio && _ReceiveFrame() ? _Frame : null;
             }
         }
 

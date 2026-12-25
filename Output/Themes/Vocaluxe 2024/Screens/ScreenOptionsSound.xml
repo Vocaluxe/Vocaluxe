@@ -2,7 +2,7 @@
 <Screen xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
   <Informations>
     <ScreenName>ScreenOptionsSound</ScreenName>
-    <ScreenVersion>6</ScreenVersion>
+    <ScreenVersion>7</ScreenVersion>
   </Informations>
   <Backgrounds>
     <Background Name="Background1">
@@ -402,6 +402,20 @@
       <Style>Bold</Style>
       <Font>Outline</Font>
       <Text>TR_SCREENOSOUND_KARAOKEEFFECT</Text>
+    </Text>
+    <Text Name="TextLoudnessNormalization">
+      <X>465</X>
+      <Y>741.75</Y>
+      <Z>0</Z>
+      <H>40.5</H>
+      <MaxW>480</MaxW>
+      <Color Name="TextColor" />
+      <SelColor Name="TextSelColor" />
+      <Align>Left</Align>
+      <ResizeAlign>Center</ResizeAlign>
+      <Style>Bold</Style>
+      <Font>Outline</Font>
+      <Text>TR_SCREENOSOUND_LOUDNESSNORMALIZATION</Text>
     </Text>
     <Text Name="TextNavGame">
       <X>135</X>
@@ -874,6 +888,48 @@
       <RectArrowRight>
         <X>1801</X>
         <Y>658</Y>
+        <W>48</W>
+        <H>48</H>
+        <Z>0</Z>
+      </RectArrowRight>
+      <Color Name="SelectSlideColor" />
+      <SelColor Name="SelectSlideSelColor" />
+      <ArrowColor Name="ArrowColor" />
+      <ArrowSelColor Name="ArrowSelColor" />
+      <TextColor Name="TextColorAlpha" />
+      <TextSelColor Name="TextSelColor" />
+      <TextH>36</TextH>
+      <TextRelativeX>60</TextRelativeX>
+      <TextRelativeY>0</TextRelativeY>
+      <TextMaxW>246.67</TextMaxW>
+      <TextFont>Outline</TextFont>
+      <TextStyle>Bold</TextStyle>
+      <NumVisible>3</NumVisible>
+    </SelectSlide>
+    <SelectSlide Name="SelectSlideLoudnessNormalization">
+      <Skin />
+      <SkinArrowLeft>SelectSlideArrowLeft</SkinArrowLeft>
+      <SkinArrowRight>SelectSlideArrowRight</SkinArrowRight>
+      <SkinSelected>OptionsSlideSelected</SkinSelected>
+      <SkinArrowLeftSelected>SelectSlideArrowLeft</SkinArrowLeftSelected>
+      <SkinArrowRightSelected>SelectSlideArrowRight</SkinArrowRightSelected>
+      <Rect>
+        <X>965</X>
+        <Y>732</Y>
+        <W>890</W>
+        <H>60</H>
+        <Z>0</Z>
+      </Rect>
+      <RectArrowLeft>
+        <X>971</X>
+        <Y>738</Y>
+        <W>48</W>
+        <H>48</H>
+        <Z>0</Z>
+      </RectArrowLeft>
+      <RectArrowRight>
+        <X>1801</X>
+        <Y>738</Y>
         <W>48</W>
         <H>48</H>
         <Z>0</Z>

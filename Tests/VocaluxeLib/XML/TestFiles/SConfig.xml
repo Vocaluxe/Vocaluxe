@@ -60,6 +60,7 @@
     <VocalsVolume>50</VocalsVolume>
     <KaraokeEffect>TR_CONFIG_OFF</KaraokeEffect>
     <KaraokeEffectLevel>1</KaraokeEffectLevel>
+    <LoudnessNormalization>TR_CONFIG_OFF</LoudnessNormalization>
   </Sound>
   <Game>
     <Language>English</Language>
