@@ -2623,6 +2623,7 @@ namespace Vocaluxe.Screens
                             _RatingPopups["RatingPopup" + target].Visible = false;
                             _RatingPopups["RatingPopupS" + (screen + 1) + target] = GetNewRatingPopup(_RatingPopups["RatingPopup" + target]);
                             _RatingPopups["RatingPopupS" + (screen + 1) + target].X += screen * CSettings.RenderW;
+                            _RatingPopups["RatingPopupS" + (screen + 1) + target].Alpha = 0f;
                         }
                     }
                 }
