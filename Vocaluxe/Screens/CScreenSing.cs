@@ -886,7 +886,13 @@ namespace Vocaluxe.Screens
             }
 
             var timeToFirstMedleyNote = CGame.GetTimeFromBeats(song.Medley.StartBeat, song.Bpm) + song.Gap;
-            if (_CurrentTime < timeToFirstMedleyNote)
+            var countdownActive = _CurrentTime < timeToFirstMedleyNote;
+            foreach (var notes in _SingNotes[_SingBars].PlayerNotes)
+            {
+                notes.ToneHelperVisible = !countdownActive;
+            }
+
+            if (countdownActive)
             {
                 _SetCountdown(_GetSmoothedMedleyCountdown(timeToFirstMedleyNote - _CurrentTime));
             }
