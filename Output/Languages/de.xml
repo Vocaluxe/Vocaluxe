@@ -347,6 +347,7 @@
   <string name="TR_SCREENOSOUND_GAMEMUSICVOLUME">Lautstärke des Spiels</string>
   <string name="TR_SCREENOSOUND_SOUNDEFFECTVOLUME">Lautstärke der Soundeffekte</string>
   <string name="TR_SCREENOSOUND_KARAOKEEFFECT">Karaoke Effekt</string>
+  <string name="TR_SCREENOSOUND_LOUDNESSNORMALIZATION">Lautstärke angleichen</string>
   <string name="TR_SCREENOTHEME_OPTIONS">Designeinstellungen</string>
   <string name="TR_SCREENOTHEME_THEME">Design</string>
   <string name="TR_SCREENOTHEME_SKIN">Skin</string>
