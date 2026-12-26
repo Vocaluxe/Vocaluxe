@@ -43,6 +43,8 @@ namespace Vocaluxe.Screens
         private const string _SelectSlideKaraokeEffect = "SelectSlideKaraokeEffect";
         private const string _SelectSlideLoudnessNormalization = "SelectSlideLoudnessNormalization";
 
+        private const string _TextKaraokeEffect = "TextKaraokeEffect";
+
         private const string _ButtonExit = "ButtonExit";
 
         private int _BackgroundMusicVolume;
@@ -57,6 +59,7 @@ namespace Vocaluxe.Screens
                 _SelectSlideBackgroundMusic, _SelectSlideBackgroundMusicVolume, _SelectSlideBackgroundMusicSource, _SelectSlidePreviewMusicVolume, _SelectSlideGameMusicVolume,
                 _SelectSlideSoundEffectVolume, _SelectSlideKaraokeEffect, _SelectSlideLoudnessNormalization
             };
+            _ThemeTexts = new string[] { _TextKaraokeEffect };
         }
 
         public override void LoadTheme(string xmlPath)
@@ -77,11 +80,10 @@ namespace Vocaluxe.Screens
             _SelectSlides[_SelectSlideSoundEffectVolume].AddValues(new string[]
                 { "0", "5", "10", "15", "20", "25", "30", "35", "40", "45", "50", "55", "60", "65", "70", "75", "80", "85", "90", "95", "100" });
             _SelectSlides[_SelectSlideSoundEffectVolume].Selection = CConfig.SoundEffectVolume / 5;
-            if (CConfig.Config.Sound.PlayBackLib == EPlaybackLib.GstreamerSharp)
-            {
-                _SelectSlides[_SelectSlideKaraokeEffect].SetValues<EOffOn>((int)CConfig.Config.Sound.KaraokeEffect);
-                _SelectSlides[_SelectSlideKaraokeEffect].Selection = (int)CConfig.Config.Sound.KaraokeEffect;
-            }
+            var karaokeEffectAvailable = CConfig.Config.Sound.PlayBackLib == EPlaybackLib.GstreamerSharp;
+            _SelectSlides[_SelectSlideKaraokeEffect].SetValues<EOffOn>((int)(karaokeEffectAvailable ? CConfig.Config.Sound.KaraokeEffect : EOffOn.TR_CONFIG_OFF));
+            _SelectSlides[_SelectSlideKaraokeEffect].Enabled = karaokeEffectAvailable;
+            _Texts[_TextKaraokeEffect].Alpha = karaokeEffectAvailable ? 1f : 0.4f;
 
             _SelectSlides[_SelectSlideLoudnessNormalization].SetValues<EOffOn>((int)CConfig.Config.Sound.LoudnessNormalization);
         }
