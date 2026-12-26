@@ -1994,7 +1994,10 @@ namespace Vocaluxe.Screens
             {
                 CLog.Information("Loading video {File}", CLog.Params(Path.Combine(song.Folder, song.Video)));
                 _CurrentVideo = CVideo.Load(Path.Combine(song.Folder, song.Video));
-                CVideo.Skip(_CurrentVideo, song.Start, song.VideoGap);
+                if (_CurrentVideo != null)
+                {
+                    CVideo.Skip(_CurrentVideo, song.Start, song.VideoGap);
+                }
             }
 
             CDraw.RemoveTexture(ref _Background);
