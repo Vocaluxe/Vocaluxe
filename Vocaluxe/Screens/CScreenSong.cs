@@ -1180,7 +1180,8 @@ namespace Vocaluxe.Screens
             }
 
             _InfoSongId = song.Id;
-            var scores = CDataBase.LoadScore(song.Id, EGameMode.TR_GAMEMODE_NORMAL, EHighscoreStyle.TR_CONFIG_HIGHSCORE_LIST_BEST);
+            var gameMode = song.IsDuet ? EGameMode.TR_GAMEMODE_DUET : EGameMode.TR_GAMEMODE_NORMAL;
+            var scores = CDataBase.LoadScore(song.Id, gameMode, EHighscoreStyle.TR_CONFIG_HIGHSCORE_LIST_BEST);
             if (scores == null || scores.Count == 0)
             {
                 _Texts[_TextInfoHighscoreValue].Text = "-";
