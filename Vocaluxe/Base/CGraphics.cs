@@ -245,6 +245,11 @@ namespace Vocaluxe.Base
             {
                 _Fading = new CFading(0f, 1f, CConfig.Config.Graphics.FadeTime);
 
+                if (NextScreen == CurrentScreen)
+                {
+                    CurrentScreen.OnClose();
+                }
+
                 if (NextScreen.PartyModeId != -1)
                 {
                     CFonts.PartyModeId = NextScreen.PartyModeId;
@@ -324,7 +329,11 @@ namespace Vocaluxe.Base
             }
 
             Debug.Assert(NextScreen != null);
-            CurrentScreen.OnClose();
+            if (CurrentScreen != NextScreen)
+            {
+                CurrentScreen.OnClose();
+            }
+
             CurrentScreen = NextScreen;
             NextScreen = null;
             CurrentScreen.OnShowFinish();
