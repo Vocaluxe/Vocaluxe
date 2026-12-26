@@ -347,6 +347,7 @@
   <string name="TR_SCREENOSOUND_GAMEMUSICVOLUME">Hlasitost hry</string>
   <string name="TR_SCREENOSOUND_SOUNDEFFECTVOLUME">Hlasitost zvukových efektů</string>
   <string name="TR_SCREENOSOUND_KARAOKEEFFECT">Efekt Karaoke</string>
+  <string name="TR_SCREENOSOUND_LOUDNESSNORMALIZATION">Normalizace hlasitosti</string>
   <string name="TR_SCREENOTHEME_OPTIONS">Nastavení tématu</string>
   <string name="TR_SCREENOTHEME_THEME">Téma</string>
   <string name="TR_SCREENOTHEME_SKIN">Vzhled</string>
