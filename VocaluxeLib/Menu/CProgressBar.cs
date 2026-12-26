@@ -233,6 +233,10 @@ namespace VocaluxeLib.Menu
             _ProgressLast = 0f;
             _ProgressTarget = 0f;
 
+            _RectProgressBegin = new SRectF();
+            _RectProgressMid = new SRectF();
+            _RectProgressEnd = new SRectF();
+
             _ProgressColors[0].Color.Get(_PartyModeId, out _ColorProgressLast);
 
             _AnimTimer.Reset();

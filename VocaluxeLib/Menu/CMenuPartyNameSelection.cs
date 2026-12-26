@@ -17,6 +17,7 @@
 
 using System;
 using System.Collections.Generic;
+using System.Linq;
 using VocaluxeLib.Profile;
 
 namespace VocaluxeLib.Menu
@@ -984,7 +985,12 @@ namespace VocaluxeLib.Menu
             {
                 for (var p = 0; p < _NumPlayerTeams[t]; p++)
                 {
-                    var profileId = _NameSelections[_NameSelection].GetRandomUnusedProfile();
+                    var profileId = _NameSelections[_NameSelection].GetRandomUnusedProfile(_TeamList.SelectMany(team => team).ToList());
+                    if (profileId == Guid.Empty)
+                    {
+                        profileId = _NameSelections[_NameSelection].GetRandomUnusedProfile(_TeamList[t]);
+                    }
+
                     if (profileId != Guid.Empty)
                     {
                         _AddPlayer(t, profileId);
