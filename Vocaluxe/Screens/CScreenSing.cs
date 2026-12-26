@@ -746,7 +746,7 @@ namespace Vocaluxe.Screens
                         _Texts[_PlayerTextName[p]].Alpha = alpha[CGame.Players[p].VoiceNr * 2];
                         _Texts[_PlayerTextScore[p]].Alpha = alpha[CGame.Players[p].VoiceNr * 2];
                         _ProgressBars[_PlayerProgressBarRating[p]].Alpha = alpha[CGame.Players[p].VoiceNr * 2];
-                        _RatingPopups[_PlayerRatingPopup[p]].Alpha = alpha[CGame.Players[p].VoiceNr * 2];
+                        _RatingPopups[_PlayerRatingPopup[p]].Alpha *= alpha[CGame.Players[p].VoiceNr * 2];
                     }
                 }
 
