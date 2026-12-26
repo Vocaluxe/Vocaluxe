@@ -482,9 +482,9 @@ namespace VocaluxeLib.Menu
             }
         }
 
-        public Guid GetRandomUnusedProfile()
+        public Guid GetRandomUnusedProfile(ICollection<Guid> excludedProfiles)
         {
-            var unusedProfiles = _VisibleProfiles.Where(profileId => !_UsedProfiles.Contains(profileId)).ToList();
+            var unusedProfiles = _VisibleProfiles.Where(profileId => !_UsedProfiles.Contains(profileId) && !excludedProfiles.Contains(profileId)).ToList();
             if (unusedProfiles.Count == 0)
             {
                 return Guid.Empty;
