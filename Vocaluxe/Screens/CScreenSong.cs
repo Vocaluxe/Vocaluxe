@@ -969,7 +969,7 @@ namespace Vocaluxe.Screens
         {
             if (CSongs.IsInCategory)
             {
-                if (!_Sso.Selection.PartyMode)
+                if (!_Sso.Selection.PartyMode && _SongMenu.GetPreviewSongNr() != -1)
                 {
                     _ToggleSongOptions(ESongOptionsView.Song);
                 }
@@ -1384,6 +1384,7 @@ namespace Vocaluxe.Screens
             _Sso.Sorting.SongSorting = CSongs.Sorter.SongSorting;
 
             _SongMenu.Update(_Sso);
+            _SongMenu.OnHide();
             _SongMenu.OnShow();
 
             _ShowInfoText(CBase.Language.Translate("TR_SCREENSONG_SORTING").Replace("%s", CBase.Language.Translate(_Sso.Sorting.SongSorting.ToString())));
@@ -1420,6 +1421,7 @@ namespace Vocaluxe.Screens
             CConfig.Config.Game.Tabs = CSongs.Categorizer.Tabs;
             _Sso.Sorting.Tabs = CSongs.Categorizer.Tabs;
             _SongMenu.Update(_Sso);
+            _SongMenu.OnHide();
             _SongMenu.OnShow();
         }
 
@@ -1836,6 +1838,7 @@ namespace Vocaluxe.Screens
 
             CSongs.Sort(_Sso.Sorting.SongSorting, _Sso.Sorting.Tabs, _Sso.Sorting.IgnoreArticles, _Sso.Sorting.SearchString, _Sso.Sorting.DuetOptions,
                 _Sso.Sorting.FilterPlaylistId);
+            _SongMenu.OnHide();
             _SongMenu.OnShow();
         }
 
