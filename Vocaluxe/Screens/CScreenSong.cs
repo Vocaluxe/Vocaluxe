@@ -427,6 +427,10 @@ namespace Vocaluxe.Screens
                                     _HandlePartySongSelection(_SongMenu.GetPreviewSongNr());
                                 }
                             }
+                            else if (_Sso.Selection.PartyMode && !_Sso.Selection.RandomOnly)
+                            {
+                                _HandlePartySongSelection(_SongMenu.GetPreviewSongNr());
+                            }
 
                             if (CSongs.NumSongsVisible > 0 && !_Sso.Selection.PartyMode)
                             {
@@ -931,10 +935,19 @@ namespace Vocaluxe.Screens
                     }
                 }
 
-                if (_SongMenu.GetPreviewSongNr() != -1 && !_Sso.Selection.PartyMode && _SongMenu.IsMouseOverSelectedSong(mouseEvent))
+                if (_SongMenu.GetPreviewSongNr() != -1 && _SongMenu.IsMouseOverSelectedSong(mouseEvent))
                 {
-                    _ToggleSongOptions(ESongOptionsView.Song);
-                    return true;
+                    if (!_Sso.Selection.PartyMode)
+                    {
+                        _ToggleSongOptions(ESongOptionsView.Song);
+                        return true;
+                    }
+
+                    if (!_Sso.Selection.RandomOnly)
+                    {
+                        _HandlePartySongSelection(_SongMenu.GetPreviewSongNr());
+                        return true;
+                    }
                 }
             }
 
