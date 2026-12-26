@@ -80,7 +80,41 @@ namespace Vocaluxe.Base
                 _LoadLanguageFile(file);
             }
 
-            return _CurrentLanguage >= 0 && _FallbackLanguage >= 0;
+            _FallbackLanguage = _GetLanguageNr(CSettings.FallbackLanguage);
+            if (_FallbackLanguage < 0)
+            {
+                return false;
+            }
+
+#if !DEBUG
+            _RemoveIncompleteLanguages();
+#endif
+
+            _CurrentLanguage = _FallbackLanguage;
+            return true;
+        }
+
+        private static void _RemoveIncompleteLanguages()
+        {
+            var fallbackTexts = _Languages[_FallbackLanguage].Texts;
+
+            foreach (var lang in _Languages.ToList())
+            {
+                var percent = _GetTranslatedPercent(lang.Texts, fallbackTexts);
+                if (percent < CSettings.MinTranslatedPercent)
+                {
+                    CLog.Information("Language {Language} is hidden, only {Percent}% translated", CLog.Params(lang.Name, (int)percent));
+                    _Languages.Remove(lang);
+                }
+            }
+
+            _FallbackLanguage = _GetLanguageNr(CSettings.FallbackLanguage);
+        }
+
+        private static double _GetTranslatedPercent(Dictionary<string, string> texts, Dictionary<string, string> fallbackTexts)
+        {
+            var translated = fallbackTexts.Keys.Count(key => texts.TryGetValue(key, out var text) && !string.IsNullOrWhiteSpace(text));
+            return 100.0 * translated / fallbackTexts.Count;
         }
 
         public static bool SetLanguage(string language)
@@ -229,15 +263,6 @@ namespace Vocaluxe.Base
             }
 
             lang.Name = lang.Texts["language"];
-            if (lang.Name == CSettings.FallbackLanguage)
-            {
-                _FallbackLanguage = _Languages.Count;
-                if (_CurrentLanguage < 0)
-                {
-                    _CurrentLanguage = _FallbackLanguage;
-                }
-            }
-
             _Languages.Add(lang);
         }
 

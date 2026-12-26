@@ -112,6 +112,7 @@ namespace Vocaluxe.Base
 #endif
 
         public const string FallbackLanguage = "English";
+        public const int MinTranslatedPercent = 80;
 
         public const string FileNameIcon = "Vocaluxe.ico";
         public const string FileNameLogo = "Logo.png";
