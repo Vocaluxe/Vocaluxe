@@ -26,6 +26,6 @@
   <string name="TR_SCREENMAIN_BYE">Exempt</string>
   <string name="TR_SCREENMAIN_CHAMPION">Champion</string>
   <string name="TR_SCREENMAIN_NEXT_MATCH">Prochain duel :</string>
-  <string name="TR_SCREENMAIN_VERSUS">c.</string>
+  <string name="TR_SCREENMAIN_VERSUS">contre</string>
   <string name="TR_SCREENMAIN_REMATCH">Égalité ! Le duel est chanté à nouveau.</string>
 </resources>
