@@ -2324,7 +2324,7 @@ namespace Vocaluxe.Screens
                 }
 
                 //Create new playlist
-                _Playlist.ActivePlaylistId = CPlaylists.NewPlaylist();
+                _Playlist.ActivePlaylistId = CPlaylists.NewPlaylist(CLanguage.Translate("TR_SCREENSONG_NEWPLAYLIST"));
 
                 //Add song to playlist
                 CPlaylists.AddSong(_Playlist.ActivePlaylistId, CSongs.VisibleSongs[_SongMenu.GetPreviewSongNr()].Id, gm);

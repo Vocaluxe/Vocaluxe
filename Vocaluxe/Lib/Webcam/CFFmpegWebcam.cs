@@ -60,8 +60,14 @@ namespace Vocaluxe.Lib.Webcam
         private int _Width, _Height;
         private bool _NewFrameAvailable;
         private volatile bool _Paused;
-        private volatile bool _StopRequested;
-        private Thread _Thread;
+        private CCapture _Capture;
+        private Thread _LastThread;
+
+        private sealed class CCapture
+        {
+            public Thread Thread;
+            public volatile bool StopRequested;
+        }
 
         public bool Init()
         {
@@ -178,6 +184,8 @@ namespace Vocaluxe.Lib.Webcam
         public void Close()
         {
             DeSelect();
+            _LastThread?.Join(3000);
+            _LastThread = null;
             _Devices.Clear();
         }
 
@@ -231,16 +239,27 @@ namespace Vocaluxe.Lib.Webcam
             }
 
             _Paused = false;
-            if (_Thread != null && _Thread.IsAlive)
+            if (_Capture != null && _Capture.Thread.IsAlive)
             {
                 return;
             }
 
             // a capture thread that ended (e.g. the camera could not be opened) is started again
 
-            _StopRequested = false;
-            _Thread = new Thread(_CaptureLoop) { Name = "Webcam", IsBackground = true };
-            _Thread.Start();
+            var previous = _LastThread;
+            var config = _Config;
+            var capture = new CCapture();
+            capture.Thread = new Thread(() =>
+            {
+                previous?.Join();
+                if (!capture.StopRequested)
+                {
+                    _CaptureLoop(capture, config);
+                }
+            }) { Name = "Webcam", IsBackground = true };
+            _Capture = capture;
+            _LastThread = capture.Thread;
+            capture.Thread.Start();
         }
 
         public void Pause()
@@ -250,15 +269,17 @@ namespace Vocaluxe.Lib.Webcam
 
         public void Stop()
         {
-            var thread = _Thread;
-            if (thread == null)
+            if (_Capture == null)
             {
                 return;
             }
 
-            _StopRequested = true;
-            thread.Join(3000);
-            _Thread = null;
+            lock (_MutexData)
+            {
+                _Capture.StopRequested = true;
+            }
+
+            _Capture = null;
         }
 
         public bool GetFrame(ref CTextureRef frame)
@@ -316,12 +337,11 @@ namespace Vocaluxe.Lib.Webcam
 
         public bool IsCapturing()
         {
-            var thread = _Thread;
-            return thread != null && thread.IsAlive && !_Paused;
+            return _Capture != null && _Capture.Thread.IsAlive && !_Paused;
         }
 
         #region Capture
-        private void _CaptureLoop()
+        private void _CaptureLoop(CCapture capture, SWebcamConfig config)
         {
             AVFormatContext* format = null;
             AVCodecContext* codec = null;
@@ -330,10 +350,10 @@ namespace Vocaluxe.Lib.Webcam
             SwsContext* sws = null;
             try
             {
-                format = _Open(_Config);
+                format = _Open(config);
                 if (format == null)
                 {
-                    CLog.Error("Could not open the camera {Camera}", new object[] { _Config.MonikerString });
+                    CLog.Error("Could not open the camera {Camera}", new object[] { config.MonikerString });
                     return;
                 }
 
@@ -355,7 +375,7 @@ namespace Vocaluxe.Lib.Webcam
                 frame = ffmpeg.av_frame_alloc();
                 byte[] buffer = null;
 
-                while (!_StopRequested)
+                while (!capture.StopRequested)
                 {
                     if (ffmpeg.av_read_frame(format, packet) < 0)
                     {
@@ -392,6 +412,11 @@ namespace Vocaluxe.Lib.Webcam
 
                             lock (_MutexData)
                             {
+                                if (capture.StopRequested)
+                                {
+                                    break;
+                                }
+
                                 if (_Data == null || _Data.Length != buffer.Length)
                                 {
                                     _Data = new byte[buffer.Length];

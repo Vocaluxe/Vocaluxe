@@ -330,7 +330,7 @@ namespace Vocaluxe.Screens
 
         private static bool _IsPlayable(SPartyModeInfos info)
         {
-            return CConfig.GetMaxNumMics() >= info.ExtInfo.MinMics;
+            return CSongs.NumAllSongs > 0 && CConfig.GetMaxNumMics() >= info.ExtInfo.MinMics;
         }
 
         private void _Select(int index)
@@ -436,8 +436,16 @@ namespace Vocaluxe.Screens
             if (!_IsPlayable(infos))
             {
                 _Buttons[_ButtonStart].Visible = false;
-                _Texts[_TextError].Text = CConfig.GetMaxNumMics() == 0
-                    ? "TR_SCREENPARTY_ERROR_MICS" : CLanguage.Translate("TR_SCREENPARTY_ERROR_MIC_NUM").Replace("%d", extInfo.MinMics.ToString());
+                if (CSongs.NumAllSongs == 0)
+                {
+                    _Texts[_TextError].Text = "TR_SCREENJUKEBOX_NOSONGS";
+                }
+                else
+                {
+                    _Texts[_TextError].Text = CConfig.GetMaxNumMics() == 0
+                        ? "TR_SCREENPARTY_ERROR_MICS" : CLanguage.Translate("TR_SCREENPARTY_ERROR_MIC_NUM").Replace("%d", extInfo.MinMics.ToString());
+                }
+
                 _Texts[_TextError].Visible = true;
             }
             else

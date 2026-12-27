@@ -56,7 +56,8 @@ namespace Vocaluxe.Base.Web
 
         public RemoteState GetState()
         {
-            return new RemoteState { Screen = CGraphics.CurrentScreenType.ToString(), SongId = CGame.GetSong()?.Id };
+            var screen = CGraphics.CurrentScreenType == EScreen.Unknown ? EScreen.Party : CGraphics.CurrentScreenType;
+            return new RemoteState { Screen = screen.ToString(), SongId = CGame.GetSong()?.Id };
         }
 
         #region profiles

@@ -20,6 +20,7 @@ using System.Collections.Generic;
 using System.IO;
 using System.Linq;
 using System.Text;
+using Vocaluxe.Base.Web;
 using Vocaluxe.Lib.Playlist;
 using VocaluxeLib;
 using VocaluxeLib.Log;
@@ -38,7 +39,7 @@ namespace Vocaluxe.Base
 
         public static List<string> Names
         {
-            get { return _Playlists.Select(t => t.Name).ToList(); }
+            get { return _Playlists.Select(_GetDisplayName).ToList(); }
         }
 
         public static List<int> Ids
@@ -97,14 +98,14 @@ namespace Vocaluxe.Base
         public static string GetName(int playlistId)
         {
             var pl = Get(playlistId);
-            return pl == null ? "Error: Can't find Playlist" : pl.Name;
+            return pl == null ? "Error: Can't find Playlist" : _GetDisplayName(pl);
         }
 
         public static void SetName(int playlistId, string name)
         {
             var pl = Get(playlistId);
 
-            if (pl != null)
+            if (pl != null && name != _GetDisplayName(pl))
             {
                 pl.Name = name;
             }
@@ -236,6 +237,11 @@ namespace Vocaluxe.Base
         }
 
         #region private methods
+        private static string _GetDisplayName(CPlaylistFile playlist)
+        {
+            return playlist.Name == CWebServer.DefaultQueuePlaylistName ? CLanguage.Translate("TR_SCREENWEBQUEUE_TITLE") : playlist.Name;
+        }
+
         private static void _SortByName()
         {
             _Playlists.Sort(_CompareByName);

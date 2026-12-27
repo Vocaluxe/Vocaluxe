@@ -32,7 +32,7 @@ namespace Vocaluxe.Base.Web
         private const string _CertificateFileName = "WebServer.pfx";
         private const string _SettingsFileName = "WebServer.json";
         private const string _CacheFolderName = "WebCache";
-        private const string _DefaultQueuePlaylistName = "WebApp Queue";
+        public const string DefaultQueuePlaylistName = "WebApp Queue";
 
         public static readonly CRemoteKeyboard Controller = new CRemoteKeyboard();
 
@@ -116,7 +116,7 @@ namespace Vocaluxe.Base.Web
             {
                 CLog.Warning(e, "Could not read the webserver settings");
             }
-            return _DefaultQueuePlaylistName;
+            return DefaultQueuePlaylistName;
         }
 
         /// The queue with requesters and singers, or null if the webserver is not running.

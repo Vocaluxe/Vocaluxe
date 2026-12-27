@@ -39,7 +39,7 @@ namespace VocaluxeWeb.Services
             _CacheFolder = cacheFolder;
         }
 
-        /// Path of a cached, square-bounded JPEG of the image, or null if the source does not exist.
+        /// Path of a cached, square-bounded JPEG of the image, or null if the source does not exist or is not a valid image.
         public string GetScaled(string sourcePath, int requestedSize, out string etag)
         {
             etag = null;
@@ -67,12 +67,20 @@ namespace VocaluxeWeb.Services
                 if (!File.Exists(target))
                 {
                     Directory.CreateDirectory(_CacheFolder);
-                    using (var source = _Load(sourcePath))
-                    using (var scaled = _Resize(source, size, false))
+                    try
                     {
-                        var temp = target + ".tmp";
-                        _SaveJpeg(scaled, temp);
-                        File.Move(temp, target);
+                        using (var source = _Load(sourcePath))
+                        using (var scaled = _Resize(source, size, false))
+                        {
+                            var temp = target + ".tmp";
+                            _SaveJpeg(scaled, temp);
+                            File.Move(temp, target);
+                        }
+                    }
+                    catch (ArgumentException)
+                    {
+                        etag = null;
+                        return null;
                     }
                 }
             }

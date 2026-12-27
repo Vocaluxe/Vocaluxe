@@ -563,7 +563,7 @@
       <Y>75</Y>
       <Z>-1</Z>
       <H>40.5</H>
-      <MaxW>0</MaxW>
+      <MaxW>1050</MaxW>
       <Color Name="TextColor" />
       <SelColor Name="TextSelColor" />
       <Align>Center</Align>

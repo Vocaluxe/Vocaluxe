@@ -706,7 +706,7 @@ namespace VocaluxeLib.PartyModes.PartnerSwap
                 pair.Scores[p] = (int)Math.Round(scores[p] / points.NumRounds);
             }
 
-            pair.Bonus = GameData.HarmonyBonus && Math.Abs(pair.Scores[0] - pair.Scores[1]) <= HarmonyRange ? HarmonyBonusPoints : 0;
+            pair.Bonus = GameData.HarmonyBonus && pair.Scores.Any(s => s > 0) && Math.Abs(pair.Scores[0] - pair.Scores[1]) <= HarmonyRange ? HarmonyBonusPoints : 0;
             pair.Sung = true;
 
             foreach (var player in pair.Players)
