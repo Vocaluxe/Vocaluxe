@@ -30,6 +30,7 @@
   <string name="TR_SCREENMAIN_TEAM_CHOOSE">Choisissez une case.</string>
   <string name="TR_SCREENMAIN_JOKER_RANDOM">Nouvelle chanson</string>
   <string name="TR_SCREENMAIN_JOKER_RETRY">Rejouer une case</string>
+  <string name="TR_SCREENMAIN_VERSUS">contre</string>
   <string name="TR_SCREENMAIN_NEXT_PLAYER">Joueur suivant</string>
   <string name="TR_SCREENMAIN_POPUP_REALLYEXIT">Voulez-vous vraiment quitter Tic-Tac-Toe ?</string>
   <string name="TR_SCREENMAIN_WINNER">Et le gagnant est...</string>

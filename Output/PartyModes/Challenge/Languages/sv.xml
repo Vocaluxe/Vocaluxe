@@ -30,6 +30,7 @@
   <string name="TR_SCREENMAIN_TABLE_SINGPOINTS">Sångpoäng</string>
   <string name="TR_SCREENMAIN_TABLE_GAMEPOINTS">Poäng</string>
   <string name="TR_SCREENMAIN_POPUP_REALLYEXIT">Vill du verkligen avsluta?</string>
+  <string name="TR_SCREENMAIN_VERSUS">mot</string>
   <string name="TR_SCREENMAIN_NEXT_PLAYER">Spelare i nästa omgång:</string>
   <string name="TR_SCREENMAIN_FINISH">Alla omgångar är färdigsjungna! Och vinnaren är …</string>
 </resources>

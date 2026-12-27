@@ -30,6 +30,7 @@
   <string name="TR_SCREENMAIN_TABLE_SINGPOINTS">Body za zpívání</string>
   <string name="TR_SCREENMAIN_TABLE_GAMEPOINTS">Výsledky</string>
   <string name="TR_SCREENMAIN_POPUP_REALLYEXIT">Opravdu chcete odejít?</string>
+  <string name="TR_SCREENMAIN_VERSUS">proti</string>
   <string name="TR_SCREENMAIN_NEXT_PLAYER">Hráč dalšího kola:</string>
   <string name="TR_SCREENMAIN_FINISH">Všechna kola byla odzpívána! A vítězem se stal...</string>
 </resources>

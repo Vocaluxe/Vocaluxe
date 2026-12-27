@@ -355,7 +355,7 @@
   <string name="TR_SCREENOTHEME_NOTELINES">Notenlinien anzeigen</string>
   <string name="TR_SCREENOTHEME_TONEHELPER">Ton-Helfer anzeigen</string>
   <string name="TR_SCREENOTHEME_TIMERLOOK">Zeitleisten-Modus</string>
-  <string name="TR_SCREENOTHEME_FADEINFO">Spieler-Informationen einblenden</string>
+  <string name="TR_SCREENOTHEME_FADEINFO">Spieler-Informationen ausblenden</string>
   <string name="TR_SCREENOTHEME_COVERLOADING">Verhalten beim Laden der Cover</string>
   <string name="TR_SCREENOLYRICS_OPTIONS">Liedtexteinstellungen</string>
   <string name="TR_SCREENOLYRICS_STYLE">Lyrics-Animation</string>

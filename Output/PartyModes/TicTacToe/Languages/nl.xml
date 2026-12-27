@@ -30,6 +30,7 @@
   <string name="TR_SCREENMAIN_TEAM_CHOOSE">Kies een vakje.</string>
   <string name="TR_SCREENMAIN_JOKER_RANDOM">Nieuw liedje</string>
   <string name="TR_SCREENMAIN_JOKER_RETRY">Vakje opnieuw spelen</string>
+  <string name="TR_SCREENMAIN_VERSUS">vs.</string>
   <string name="TR_SCREENMAIN_NEXT_PLAYER">Volgende speler</string>
   <string name="TR_SCREENMAIN_POPUP_REALLYEXIT">Wil je Drie-op-een-rij echt verlaten?</string>
   <string name="TR_SCREENMAIN_WINNER">En de winnaar is...</string>

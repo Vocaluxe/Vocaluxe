@@ -30,6 +30,7 @@
   <string name="TR_SCREENMAIN_TEAM_CHOOSE">Escolha uma casa.</string>
   <string name="TR_SCREENMAIN_JOKER_RANDOM">Nova música</string>
   <string name="TR_SCREENMAIN_JOKER_RETRY">Repetir uma casa</string>
+  <string name="TR_SCREENMAIN_VERSUS">vs.</string>
   <string name="TR_SCREENMAIN_NEXT_PLAYER">Jogador seguinte</string>
   <string name="TR_SCREENMAIN_POPUP_REALLYEXIT">Deseja mesmo sair do Jogo do Galo?</string>
   <string name="TR_SCREENMAIN_WINNER">E o vencedor é...</string>

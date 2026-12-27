@@ -30,6 +30,7 @@
   <string name="TR_SCREENMAIN_TABLE_SINGPOINTS">Puntos de canto</string>
   <string name="TR_SCREENMAIN_TABLE_GAMEPOINTS">Puntuación</string>
   <string name="TR_SCREENMAIN_POPUP_REALLYEXIT">¿Realmente deseas salir?</string>
+  <string name="TR_SCREENMAIN_VERSUS">frente a</string>
   <string name="TR_SCREENMAIN_NEXT_PLAYER">Jugador de la siguiente ronda:</string>
   <string name="TR_SCREENMAIN_FINISH">¡Todas las rondas se han cantado! Y el ganador es...</string>
 </resources>

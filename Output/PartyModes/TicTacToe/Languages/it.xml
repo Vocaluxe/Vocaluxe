@@ -30,6 +30,7 @@
   <string name="TR_SCREENMAIN_TEAM_CHOOSE">Scegli una casella.</string>
   <string name="TR_SCREENMAIN_JOKER_RANDOM">Nuova canzone</string>
   <string name="TR_SCREENMAIN_JOKER_RETRY">Rigioca una casella</string>
+  <string name="TR_SCREENMAIN_VERSUS">vs.</string>
   <string name="TR_SCREENMAIN_NEXT_PLAYER">Prossimo giocatore</string>
   <string name="TR_SCREENMAIN_POPUP_REALLYEXIT">Vuoi davvero uscire dal Tris?</string>
   <string name="TR_SCREENMAIN_WINNER">E il vincitore è...</string>

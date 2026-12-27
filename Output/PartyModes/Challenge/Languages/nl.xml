@@ -30,6 +30,7 @@
   <string name="TR_SCREENMAIN_TABLE_SINGPOINTS">Zingpunten</string>
   <string name="TR_SCREENMAIN_TABLE_GAMEPOINTS">Score</string>
   <string name="TR_SCREENMAIN_POPUP_REALLYEXIT">Wil je echt afsluiten?</string>
+  <string name="TR_SCREENMAIN_VERSUS">vs.</string>
   <string name="TR_SCREENMAIN_NEXT_PLAYER">Speler van volgende ronde:</string>
   <string name="TR_SCREENMAIN_FINISH">Alle rondes zijn gezongen! En de winnaar is...</string>
 </resources>

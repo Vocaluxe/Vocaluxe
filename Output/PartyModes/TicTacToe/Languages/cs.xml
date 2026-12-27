@@ -30,6 +30,7 @@
   <string name="TR_SCREENMAIN_TEAM_CHOOSE">Vybrat pole.</string>
   <string name="TR_SCREENMAIN_JOKER_RANDOM">Nová píseň</string>
   <string name="TR_SCREENMAIN_JOKER_RETRY">Zopakovat pole</string>
+  <string name="TR_SCREENMAIN_VERSUS">proti</string>
   <string name="TR_SCREENMAIN_NEXT_PLAYER">Další hráč</string>
   <string name="TR_SCREENMAIN_POPUP_REALLYEXIT">Opravdu opustit Tic-Tac-Toe?</string>
   <string name="TR_SCREENMAIN_WINNER">A vítězem se stal...</string>

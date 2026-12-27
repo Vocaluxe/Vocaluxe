@@ -30,6 +30,7 @@
   <string name="TR_SCREENMAIN_TEAM_CHOOSE">Valitse kenttä.</string>
   <string name="TR_SCREENMAIN_JOKER_RANDOM">Uusi laulu</string>
   <string name="TR_SCREENMAIN_JOKER_RETRY">Pelaa kenttä uudelleen</string>
+  <string name="TR_SCREENMAIN_VERSUS">vs.</string>
   <string name="TR_SCREENMAIN_NEXT_PLAYER">Seuraava pelaaja</string>
   <string name="TR_SCREENMAIN_POPUP_REALLYEXIT">Haluatko varmasti lopettaa ristinollan?</string>
   <string name="TR_SCREENMAIN_WINNER">Ja voittaja on...</string>
