@@ -746,7 +746,7 @@ namespace Vocaluxe.Screens
                         _Texts[_PlayerTextName[p]].Alpha = alpha[CGame.Players[p].VoiceNr * 2];
                         _Texts[_PlayerTextScore[p]].Alpha = alpha[CGame.Players[p].VoiceNr * 2];
                         _ProgressBars[_PlayerProgressBarRating[p]].Alpha = alpha[CGame.Players[p].VoiceNr * 2];
-                        _RatingPopups[_PlayerRatingPopup[p]].Alpha = alpha[CGame.Players[p].VoiceNr * 2];
+                        _RatingPopups[_PlayerRatingPopup[p]].Alpha *= alpha[CGame.Players[p].VoiceNr * 2];
                     }
                 }
 
@@ -1994,7 +1994,10 @@ namespace Vocaluxe.Screens
             {
                 CLog.Information("Loading video {File}", CLog.Params(Path.Combine(song.Folder, song.Video)));
                 _CurrentVideo = CVideo.Load(Path.Combine(song.Folder, song.Video));
-                CVideo.Skip(_CurrentVideo, song.Start, song.VideoGap);
+                if (_CurrentVideo != null)
+                {
+                    CVideo.Skip(_CurrentVideo, song.Start, song.VideoGap);
+                }
             }
 
             CDraw.RemoveTexture(ref _Background);
