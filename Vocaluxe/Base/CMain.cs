@@ -921,6 +921,17 @@ namespace Vocaluxe.Base
             return CSound.Load(uri, loop, prescan);
         }
 
+        public int PlayApplause()
+        {
+            var stream = CSound.PlaySound(ESounds.ApplauseHigh, false);
+            if (stream >= 0)
+            {
+                CSound.SetStreamVolume(stream, CConfig.SoundEffectVolume);
+            }
+
+            return stream;
+        }
+
         public void SetPosition(int soundStream, float newPosition)
         {
             CSound.SetPosition(soundStream, newPosition);

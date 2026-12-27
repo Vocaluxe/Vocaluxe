@@ -7,9 +7,18 @@
     <VersionMajor>0</VersionMajor>
     <VersionMinor>1</VersionMinor>
   </Info>
-  <Colors />
+  <Colors>
+    <PartyModeColor>
+      <R>0.240</R>
+      <G>0.860</G>
+      <B>0.600</B>
+      <A>1.000</A>
+    </PartyModeColor>
+  </Colors>
   <Skins>
     <PartyModeIcon>PartyModeIcon.png</PartyModeIcon>
+    <FieldX>FieldX.png</FieldX>
+    <FieldO>FieldO.png</FieldO>
   </Skins>
   <Videos />
 </root>

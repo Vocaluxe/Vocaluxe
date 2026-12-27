@@ -379,6 +379,14 @@
     <Score>Score.png</Score>
     <Star>Star.png</Star>
     <PartyModeIcon>PartyModeIcon.png</PartyModeIcon>
+    <PartyStageLeft>PartyStageLeft.png</PartyStageLeft>
+    <PartyStageRight>PartyStageRight.png</PartyStageRight>
+    <PartyCircle>PartyCircle.png</PartyCircle>
+    <PartyPodium>PartyPodium.png</PartyPodium>
+    <PartyMedal1>PartyMedal1.png</PartyMedal1>
+    <PartyMedal2>PartyMedal2.png</PartyMedal2>
+    <PartyMedal3>PartyMedal3.png</PartyMedal3>
+    <PartyTrophy>PartyTrophy.png</PartyTrophy>
     <CountdownDot>CountdownDot.png</CountdownDot>
     <NoAvatar>NoAvatar.png</NoAvatar>
     <SongMenu>SongMenu.png</SongMenu>

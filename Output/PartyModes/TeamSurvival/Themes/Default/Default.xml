@@ -7,10 +7,19 @@
     <VersionMajor>0</VersionMajor>
     <VersionMinor>1</VersionMinor>
   </Info>
-  <Colors />
+  <Colors>
+    <PartyModeColor>
+      <R>1.000</R>
+      <G>0.330</G>
+      <B>0.380</B>
+      <A>1.000</A>
+    </PartyModeColor>
+  </Colors>
   <Skins>
     <Heart>Heart.png</Heart>
     <PartyModeIcon>PartyModeIcon.png</PartyModeIcon>
+    <HeartLeft>HeartLeft.png</HeartLeft>
+    <HeartRight>HeartRight.png</HeartRight>
   </Skins>
   <Videos />
 </root>

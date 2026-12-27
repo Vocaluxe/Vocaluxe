@@ -1,4 +1,5 @@
 using VocaluxeLib.Menu;
+using VocaluxeLib.Songs;
 
 namespace VocaluxeLib.PartyModes.PartnerSwap
 {
@@ -51,6 +52,24 @@ namespace VocaluxeLib.PartyModes.PartnerSwap
             base._SetAllowedOptions();
 
             AllowedSongModes = new EGameMode[] { EGameMode.TR_GAMEMODE_NORMAL, EGameMode.TR_GAMEMODE_SHORTSONG, EGameMode.TR_GAMEMODE_MEDLEY };
+        }
+
+        protected override bool _IsSongUsable(CSong song)
+        {
+            if (SongMode == EGameMode.TR_GAMEMODE_MEDLEY)
+            {
+                return !song.IsDuet && song.IsGameModeAvailable(SongMode);
+            }
+
+            switch (_PartyMode.GetDuetOptions())
+            {
+                case EDuetOptions.NoDuets:
+                    return !song.IsDuet;
+                case EDuetOptions.Duets:
+                    return song.IsDuet;
+                default:
+                    return true;
+            }
         }
 
         private void _SaveConfig()

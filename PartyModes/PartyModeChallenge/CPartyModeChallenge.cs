@@ -459,6 +459,7 @@ namespace VocaluxeLib.PartyModes.Challenge
             _ScreenSongOptions.Selection.SelectNextRandomSong = true;
 
             _ScreenSongOptions.Sorting.IgnoreArticles = CBase.Config.GetIgnoreArticles();
+            _ScreenSongOptions.Selection.SongIndex = -1;
 
             switch (GameData.SongSource)
             {
@@ -467,7 +468,6 @@ namespace VocaluxeLib.PartyModes.Challenge
                     _ScreenSongOptions.Sorting.Tabs = EOffOn.TR_CONFIG_OFF;
                     _ScreenSongOptions.Sorting.FilterPlaylistId = -1;
 
-                    _ScreenSongOptions.Selection.SongIndex = -1;
                     _ScreenSongOptions.Selection.CategoryIndex = -1;
                     _ScreenSongOptions.Selection.CategoryChangeAllowed = true;
                     break;

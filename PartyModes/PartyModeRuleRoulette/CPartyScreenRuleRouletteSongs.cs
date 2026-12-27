@@ -1,4 +1,5 @@
 using VocaluxeLib.Menu;
+using VocaluxeLib.Songs;
 
 namespace VocaluxeLib.PartyModes.RuleRoulette
 {
@@ -51,6 +52,11 @@ namespace VocaluxeLib.PartyModes.RuleRoulette
             base._SetAllowedOptions();
 
             AllowedSongModes = new EGameMode[] { EGameMode.TR_GAMEMODE_NORMAL, EGameMode.TR_GAMEMODE_SHORTSONG };
+        }
+
+        protected override bool _IsSongUsable(CSong song)
+        {
+            return true;
         }
 
         private void _SaveConfig()

@@ -104,6 +104,8 @@ namespace VocaluxeLib.Menu
         private SColorF _TextColor;
         private SColorF _SelTextColor;
 
+        private bool _RowStyle;
+
         private float _TextRelativeX;
         private float _TextRelativeY;
         private float _TextH;
@@ -157,6 +159,11 @@ namespace VocaluxeLib.Menu
                 if (value && !base.Selected)
                 {
                     _SelectTimer.Restart();
+                }
+
+                if (_RowStyle && value != base.Selected)
+                {
+                    _NeedsRevalidate = true;
                 }
 
                 base.Selected = value;
@@ -456,6 +463,21 @@ namespace VocaluxeLib.Menu
             _Invalidate();
         }
 
+        public void SetRowStyle(SColorF valueColor, SColorF selectedValueColor)
+        {
+            _RowStyle = true;
+            _Color.A = 0f;
+            _SelColor.A = 0f;
+            _TextColor = valueColor;
+            _SelTextColor = selectedValueColor;
+            _NeedsRevalidate = true;
+        }
+
+        private SColorF _GetSelectedValueColor()
+        {
+            return _RowStyle && Selected ? new SColorF(1f, 1f, 1f, 1f) : _SelTextColor;
+        }
+
         private int _GetCurOffset()
         {
             var offset = _Selection - _NumVisible / 2;
@@ -556,7 +578,7 @@ namespace VocaluxeLib.Menu
                     text.Visible = true;
                     text.Text = _Values[i + offset].Text;
                     text.TranslationId = _Values[i + offset].TranslationId;
-                    text.Color = i + offset == Selection ? _SelTextColor : _TextColor;
+                    text.Color = i + offset == Selection ? _GetSelectedValueColor() : _TextColor;
                     textBounds = CBase.Fonts.GetTextBounds(text);
                     text.X = curX;
                     text.Z = Rect.Z;

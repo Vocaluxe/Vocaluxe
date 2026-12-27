@@ -494,6 +494,7 @@ namespace VocaluxeLib.PartyModes.TicTacToe
             else
             {
                 GameData.Rounds[GameData.FieldNr].Finished = false;
+                GameData.Rounds[GameData.FieldNr].Winner = 0;
                 GameData.LastWonField = -1;
                 GameData.CurrentRoundNr--;
             }

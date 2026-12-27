@@ -28,6 +28,8 @@ namespace VocaluxeLib.Menu
     {
         protected readonly List<CInteraction> _Elements = new List<CInteraction>();
         private int _Selection;
+        private int _SelectionBeforeLimit = -1;
+        private IMenuElement[] _SelectionLimit;
 
         private Point _PrevMouse;
 
@@ -77,6 +79,7 @@ namespace VocaluxeLib.Menu
         protected virtual void _ClearElements()
         {
             _Elements.Clear();
+            _SelectionLimit = null;
             _Backgrounds.Clear();
             _Buttons.Clear();
             _Texts.Clear();
@@ -495,6 +498,31 @@ namespace VocaluxeLib.Menu
             }
         }
 
+        protected void _LimitSelection(params IMenuElement[] elements)
+        {
+            if (_SelectionLimit == null)
+            {
+                _SelectionBeforeLimit = _Selection;
+            }
+
+            _SelectionLimit = elements;
+        }
+
+        protected void _ClearSelectionLimit()
+        {
+            if (_SelectionLimit == null)
+            {
+                return;
+            }
+
+            var restore = !_IsSelectionValid() || Array.IndexOf(_SelectionLimit, _GetElement(_Selection)) >= 0;
+            _SelectionLimit = null;
+            if (restore && _IsSelectable(_SelectionBeforeLimit))
+            {
+                _SetSelected(_SelectionBeforeLimit);
+            }
+        }
+
         public void ProcessMouseClick(int x, int y)
         {
             if (!_IsSelectionValid())
@@ -871,7 +899,13 @@ namespace VocaluxeLib.Menu
         private bool _IsSelectable(int element)
         {
             var el = _GetElement(element);
-            return el != null && (el.Selectable || CBase.Settings.GetProgramState() == EProgramState.EditTheme);
+            if (el == null)
+            {
+                return false;
+            }
+
+            return CBase.Settings.GetProgramState() == EProgramState.EditTheme ||
+                   el.Selectable && (_SelectionLimit == null || Array.IndexOf(_SelectionLimit, el) >= 0);
         }
 
         private SRectF _GetRect(CInteraction element)

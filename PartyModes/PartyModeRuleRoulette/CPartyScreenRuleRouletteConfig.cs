@@ -34,6 +34,11 @@ namespace VocaluxeLib.PartyModes.RuleRoulette
         private const string _ButtonNext = "ButtonNext";
         private const string _ButtonBack = "ButtonBack";
 
+        protected override bool _HasSettingsPanel
+        {
+            get { return true; }
+        }
+
         public override void Init()
         {
             base.Init();

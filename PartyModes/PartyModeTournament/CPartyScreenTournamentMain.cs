@@ -18,6 +18,7 @@
 using System;
 using System.Collections.Generic;
 using System.Diagnostics;
+using System.Linq;
 using VocaluxeLib.Menu;
 
 namespace VocaluxeLib.PartyModes.Tournament
@@ -65,17 +66,26 @@ namespace VocaluxeLib.PartyModes.Tournament
 
         private const int _MaxMatches = 15;
         private const int _MaxColumns = 7;
-        private const int _MaxLines = 32;
+        private const int _MaxLines = 64;
         private const float _Margin = 40f;
         private const float _AreaTop = 210f;
         private const float _AreaBottom = 830f;
-        private const float _MaxBoxW = 380f;
+        private const float _MaxBoxW = 460f;
         private const float _ColumnGap = 24f;
         private const float _ScoreW = 70f;
-        private const float _RowH = 46f;
+        private const float _MinRowH = 46f;
+        private const float _MaxRowH = 84f;
+        private const float _BoxGap = 22f;
+        private const float _StackedBoxW = 300f;
         private const float _BoxPadding = 4f;
         private const float _ActiveBorder = 4f;
         private const float _LineThickness = 3f;
+        private const float _PathThickness = 8f;
+        private const float _PathZ = 0.05f;
+        private const float _TrophySize = 120f;
+        private const float _TrophySpace = 8f;
+        private const float _TrophyAlpha = 0.4f;
+        private const float _PodiumDelay = 2200f;
         private const float _AdvanceDelay = 600f;
         private const float _AdvanceDuration = 900f;
         private const float _ChampionPopDuration = 700f;
@@ -87,6 +97,10 @@ namespace VocaluxeLib.PartyModes.Tournament
         private List<CText> _RoundLabels;
         private List<CStatic> _Lines;
         private int _NumLinesUsed;
+        private float _RowH = _MinRowH;
+        private float _NameHeight;
+        private CStatic _Trophy;
+        private readonly SColorF _PathColor = new SColorF(1f, 0.8f, 0f, 1f);
 
         private readonly Stopwatch _AnimTimer = new Stopwatch();
         private CTournamentMatch _AdvanceMatch;
@@ -185,10 +199,19 @@ namespace VocaluxeLib.PartyModes.Tournament
             _SetFlyVisible(false);
 
             _ChampionHeight = _Texts[_TextChampion].Font.Height;
+            _NameHeight = _Texts[_TextMatchName].Font.Height;
+
+            _Trophy = new CStatic(PartyModeId, "PartyTrophy", new SColorF(1f, 1f, 1f, 1f), new SRectF(0f, 0f, _TrophySize, _TrophySize, _Texts[_TextChampionLabel].Z));
+            _AddStatic(_Trophy);
         }
 
         public override bool HandleInput(SKeyEvent keyEvent)
         {
+            if (_HandleOverlayInput(keyEvent))
+            {
+                return true;
+            }
+
             base.HandleInput(keyEvent);
 
             if (!keyEvent.KeyPressed)
@@ -211,6 +234,11 @@ namespace VocaluxeLib.PartyModes.Tournament
 
         public override bool HandleMouse(SMouseEvent mouseEvent)
         {
+            if (_HandleOverlayMouse(mouseEvent))
+            {
+                return true;
+            }
+
             base.HandleMouse(mouseEvent);
 
             if (mouseEvent.LB && _IsMouseOverCurSelection(mouseEvent))
@@ -244,6 +272,7 @@ namespace VocaluxeLib.PartyModes.Tournament
             _AnimTimer.Start();
             _SetFlyVisible(false);
 
+            _UpdateRowHeight();
             _UpdateBracket();
             _UpdateInfo();
 
@@ -253,6 +282,11 @@ namespace VocaluxeLib.PartyModes.Tournament
             _Buttons[_ButtonNextRound].Visible = !_PartyMode.IsFinished;
 
             _ShowPopup(false);
+
+            if (_ChampionShown)
+            {
+                _ShowTournamentPodium();
+            }
 
             if (_PartyMode.IsFinished)
             {
@@ -266,6 +300,8 @@ namespace VocaluxeLib.PartyModes.Tournament
 
         public override bool UpdateGame()
         {
+            _UpdateOverlays();
+
             if (_AdvanceMatch != null)
             {
                 _UpdateAdvance();
@@ -282,13 +318,6 @@ namespace VocaluxeLib.PartyModes.Tournament
         private static float _EaseInOut(float t)
         {
             return t < 0.5f ? 4f * t * t * t : 1f - (float)Math.Pow(-2f * t + 2f, 3) / 2f;
-        }
-
-        private static float _EaseOutBack(float t)
-        {
-            const float c1 = 1.70158f;
-            const float c3 = c1 + 1f;
-            return 1f + c3 * (float)Math.Pow(t - 1f, 3) + c1 * (float)Math.Pow(t - 1f, 2);
         }
 
         private void _SetFlyVisible(bool visible)
@@ -319,7 +348,9 @@ namespace VocaluxeLib.PartyModes.Tournament
                 _ChampionShown = true;
                 _AnimTimer.Reset();
                 _AnimTimer.Start();
+                _UpdateBracket();
                 _UpdateInfo();
+                _ShowTournamentPodium();
                 return;
             }
 
@@ -344,6 +375,7 @@ namespace VocaluxeLib.PartyModes.Tournament
             _FlyAvatar.MaxRect = new SRectF(row.X + 8f, row.Y + 4f, avatarSize, avatarSize, _FlyZ - 0.1f);
             _FlyAvatar.Texture = CBase.Profiles.GetAvatar(_PartyMode.GameData.ProfileIds[_AdvanceMatch.WinnerPlayer]);
             _FlyName.Text = _GetName(_AdvanceMatch.WinnerPlayer);
+            _FlyName.Font.Height = _GetNameHeight();
             _FlyName.X = row.X + 16f + avatarSize;
             _FlyName.Y = row.Y + (_RowH - _FlyName.Rect.H) / 2;
             _FlyName.W = row.W - avatarSize - 24f;
@@ -356,7 +388,7 @@ namespace VocaluxeLib.PartyModes.Tournament
             float scale;
             if (time < _ChampionPopDuration)
             {
-                scale = 0.3f + 0.7f * _EaseOutBack(time / _ChampionPopDuration);
+                scale = 0.3f + 0.7f * CPartyEasing.EaseOutBack(time / _ChampionPopDuration);
             }
             else
             {
@@ -405,7 +437,7 @@ namespace VocaluxeLib.PartyModes.Tournament
 
             if (_Buttons[_ButtonNextRound].Selected && _Buttons[_ButtonNextRound].Visible)
             {
-                _PartyMode.Next();
+                _StartMatch();
             }
 
             if (_Buttons[_ButtonBack].Selected && _Buttons[_ButtonBack].Visible)
@@ -426,6 +458,58 @@ namespace VocaluxeLib.PartyModes.Tournament
             }
         }
 
+        private void _StartMatch()
+        {
+            var match = _PartyMode.CurrentMatch;
+            if (match == null)
+            {
+                return;
+            }
+
+            var profileIds = new Guid[] { _PartyMode.GameData.ProfileIds[match.Player1], _PartyMode.GameData.ProfileIds[match.Player2] };
+            _ShowDuelStage(profileIds, _GetRoundName(match.Round), "TR_SCREENMAIN_VERSUS", _PartyMode.Next);
+        }
+
+        private void _ShowTournamentPodium()
+        {
+            var final = _PartyMode.FinalMatch;
+            var places = new List<CPodiumPlace>
+            {
+                _CreatePodiumPlace(new int[] { final.WinnerPlayer }),
+                _CreatePodiumPlace(new int[] { _GetLoser(final) })
+            };
+            if (_PartyMode.NumRounds > 1)
+            {
+                places.Add(_CreatePodiumPlace(_PartyMode.GameData.Rounds[_PartyMode.NumRounds - 2].Where(match => !match.Bye).Select(_GetLoser)));
+            }
+
+            _ShowPodium(places, "TR_SCREENMAIN_CHAMPION", _PodiumDelay);
+        }
+
+        private static int _GetLoser(CTournamentMatch match)
+        {
+            return match.Winner == 0 ? match.Player2 : match.Player1;
+        }
+
+        private CPodiumPlace _CreatePodiumPlace(IEnumerable<int> players)
+        {
+            var place = new CPodiumPlace();
+            var names = new List<string>();
+            foreach (var player in players.Where(player => player >= 0))
+            {
+                place.ProfileIds.Add(_PartyMode.GameData.ProfileIds[player]);
+                names.Add(_GetName(player));
+            }
+
+            place.Name = string.Join(" & ", names);
+            return place;
+        }
+
+        private bool _IsOnChampionPath(CTournamentMatch match)
+        {
+            return _ChampionShown && match.Played && match.WinnerPlayer == _PartyMode.FinalMatch.WinnerPlayer;
+        }
+
         private void _EndParty()
         {
             CBase.Graphics.FadeTo(EScreen.Party);
@@ -442,7 +526,12 @@ namespace VocaluxeLib.PartyModes.Tournament
 
             if (_ExitPopupVisible)
             {
+                _LimitSelection(_Buttons[_ButtonPopupYes], _Buttons[_ButtonPopupNo]);
                 _SelectElement(_Buttons[_ButtonPopupNo]);
+            }
+            else
+            {
+                _ClearSelectionLimit();
             }
         }
 
@@ -488,6 +577,23 @@ namespace VocaluxeLib.PartyModes.Tournament
         private float _GetBoxWidth()
         {
             return Math.Min(_GetColumnWidth() - _ColumnGap, _MaxBoxW);
+        }
+
+        private void _UpdateRowHeight()
+        {
+            var perSide = Math.Max(1, _PartyMode.GameData.Rounds[0].Length / 2);
+            var rowH = ((_AreaBottom - _AreaTop) / perSide - _BoxGap - 2 * _BoxPadding) / CPartyModeTournament.NumPlayerAtOnce;
+            _RowH = Math.Max(_MinRowH, Math.Min(_MaxRowH, rowH));
+        }
+
+        private float _GetNameHeight()
+        {
+            return _NameHeight * (_IsStacked() ? 1f : Math.Min(1.4f, _RowH / _MinRowH));
+        }
+
+        private bool _IsStacked()
+        {
+            return _GetBoxWidth() < _StackedBoxW && _RowH >= 1.3f * _MinRowH;
         }
 
         private float _GetBoxHeight()
@@ -538,6 +644,14 @@ namespace VocaluxeLib.PartyModes.Tournament
                 }
             }
 
+            foreach (var match in _PartyMode.GameData.Rounds.SelectMany(round => round))
+            {
+                if (match.Round < _PartyMode.NumRounds - 1 && _IsOnChampionPath(match))
+                {
+                    _AddChampionPath(match);
+                }
+            }
+
             for (var i = boxNr; i < _MatchBoxes.Count; i++)
             {
                 _SetMatchBoxVisible(_MatchBoxes[i], false);
@@ -566,6 +680,9 @@ namespace VocaluxeLib.PartyModes.Tournament
             var final = _GetBoxRect(_PartyMode.NumRounds - 1, 0);
             _Texts[_TextChampionLabel].X = final.X + final.W / 2;
             _Texts[_TextChampion].X = final.X + final.W / 2;
+            _Trophy.X = final.X + (final.W - _TrophySize) / 2;
+            _Trophy.Y = _Texts[_TextChampionLabel].Y - _TrophySize - _TrophySpace;
+            _Trophy.Alpha = _ChampionShown ? 1f : _TrophyAlpha;
         }
 
         private void _SetMatchBoxVisible(CMatchBox matchBox, bool visible)
@@ -587,9 +704,12 @@ namespace VocaluxeLib.PartyModes.Tournament
 
             matchBox.Box.MaxRect = rect;
             matchBox.Active.MaxRect = new SRectF(rect.X - _ActiveBorder, rect.Y - _ActiveBorder, rect.W + 2 * _ActiveBorder, rect.H + 2 * _ActiveBorder, _Statics[_StaticMatchActive].Rect.Z);
-            matchBox.Active.Visible = isCurrent;
+            var onPath = _IsOnChampionPath(match);
+            matchBox.Active.Visible = isCurrent || onPath;
+            matchBox.Active.Color = onPath ? _PathColor : _Statics[_StaticMatchActive].Color;
 
             var avatarSize = _RowH - 8f;
+            var stacked = _IsStacked();
             var showScore = (match.Played && !match.Bye) || (_PartyMode.GameData.IsRematch && isCurrent);
             for (var p = 0; p < CPartyModeTournament.NumPlayerAtOnce; p++)
             {
@@ -608,12 +728,23 @@ namespace VocaluxeLib.PartyModes.Tournament
 
                 var name = matchBox.Names[p];
                 name.X = rect.X + 16f + avatarSize;
-                name.Y = rowY + (_RowH - name.Rect.H) / 2;
-                name.W = rect.W - avatarSize - 24f - (showScore ? _ScoreW : 0f);
+                name.Font.Height = _GetNameHeight();
 
                 var score = matchBox.Scores[p];
                 score.X = rect.X + rect.W - 10f;
-                score.Y = name.Y;
+                score.Font.Height = name.Font.Height;
+                if (stacked && showScore)
+                {
+                    name.Y = rowY + 2f;
+                    name.W = rect.W - avatarSize - 24f;
+                    score.Y = rowY + _RowH - score.Font.Height - 6f;
+                }
+                else
+                {
+                    name.Y = rowY + (_RowH - name.Font.Height) / 2;
+                    name.W = rect.W - avatarSize - 24f - (showScore ? _ScoreW * name.Font.Height / _NameHeight : 0f);
+                    score.Y = name.Y;
+                }
 
                 if (player >= 0)
                 {
@@ -643,7 +774,7 @@ namespace VocaluxeLib.PartyModes.Tournament
             }
         }
 
-        private void _AddLine(float x1, float y1, float x2, float y2)
+        private void _AddLine(float x1, float y1, float x2, float y2, bool onPath = false)
         {
             if (_NumLinesUsed >= _Lines.Count)
             {
@@ -651,14 +782,16 @@ namespace VocaluxeLib.PartyModes.Tournament
             }
 
             var line = _Lines[_NumLinesUsed++];
-            var z = _Statics[_StaticBracketLine].Rect.Z;
+            var z = _Statics[_StaticBracketLine].Rect.Z - (onPath ? _PathZ : 0f);
+            var thickness = onPath ? _PathThickness : _LineThickness;
+            line.Color = onPath ? _PathColor : _Statics[_StaticBracketLine].Color;
             if (Math.Abs(y1 - y2) < 0.5f)
             {
-                line.MaxRect = new SRectF(Math.Min(x1, x2), y1 - _LineThickness / 2, Math.Abs(x2 - x1), _LineThickness, z);
+                line.MaxRect = new SRectF(Math.Min(x1, x2), y1 - thickness / 2, Math.Abs(x2 - x1), thickness, z);
             }
             else
             {
-                line.MaxRect = new SRectF(x1 - _LineThickness / 2, Math.Min(y1, y2), _LineThickness, Math.Abs(y2 - y1), z);
+                line.MaxRect = new SRectF(x1 - thickness / 2, Math.Min(y1, y2) - thickness / 2, thickness, Math.Abs(y2 - y1) + thickness, z);
             }
 
             line.Visible = true;
@@ -689,6 +822,28 @@ namespace VocaluxeLib.PartyModes.Tournament
                 _AddLine(middleX, boxCenterY, middleX, sibling.Y + sibling.H / 2);
                 _AddLine(middleX, targetCenterY, targetEdge, targetCenterY);
             }
+        }
+
+        private void _AddChampionPath(CTournamentMatch match)
+        {
+            var box = _GetBoxRect(match.Round, match.Index);
+            var target = _GetBoxRect(match.Round + 1, match.Index / 2);
+            var leftSide = _GetColumn(match.Round, match.Index) < _PartyMode.NumRounds - 1;
+            var boxEdge = leftSide ? box.X + box.W : box.X;
+            var targetEdge = leftSide ? target.X : target.X + target.W;
+            var boxCenterY = box.Y + box.H / 2;
+            var targetCenterY = target.Y + target.H / 2;
+
+            if (Math.Abs(boxCenterY - targetCenterY) < 0.5f)
+            {
+                _AddLine(boxEdge, boxCenterY, targetEdge, boxCenterY, true);
+                return;
+            }
+
+            var middleX = (boxEdge + targetEdge) / 2;
+            _AddLine(boxEdge, boxCenterY, middleX, boxCenterY, true);
+            _AddLine(middleX, boxCenterY, middleX, targetCenterY, true);
+            _AddLine(middleX, targetCenterY, targetEdge, targetCenterY, true);
         }
 
         private void _UpdateInfo()

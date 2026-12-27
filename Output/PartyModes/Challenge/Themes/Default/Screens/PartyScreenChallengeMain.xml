@@ -2,7 +2,7 @@
 <Screen>
   <Informations>
     <ScreenName>PartyScreenChallengeMain</ScreenName>
-    <ScreenVersion>2</ScreenVersion>
+    <ScreenVersion>3</ScreenVersion>
   </Informations>
   <Backgrounds>
     <Background Name="Background1">
@@ -33,7 +33,7 @@
         <Y>0</Y>
         <W>1920</W>
         <H>1080</H>
-        <Z>-1</Z>
+        <Z>-2</Z>
       </Rect>
     </Static>
     <Static Name="StaticNextPlayer">
@@ -58,8 +58,24 @@
       <Rect>
         <X>30</X>
         <Y>185</Y>
-        <W>900</W>
+        <W>780</W>
         <H>552</H>
+        <Z>0.8</Z>
+      </Rect>
+    </Static>
+    <Static Name="StaticDuelPanel">
+      <Skin />
+      <Color>
+        <R>0.1</R>
+        <G>0.09</G>
+        <B>0.25</B>
+        <A>0.75</A>
+      </Color>
+      <Rect>
+        <X>830</X>
+        <Y>185</Y>
+        <W>540</W>
+        <H>690</H>
         <Z>0.8</Z>
       </Rect>
     </Static>
@@ -72,9 +88,9 @@
         <A>0.75</A>
       </Color>
       <Rect>
-        <X>950</X>
+        <X>1390</X>
         <Y>185</Y>
-        <W>945</W>
+        <W>500</W>
         <H>552</H>
         <Z>0.8</Z>
       </Rect>
@@ -90,7 +106,7 @@
       <Rect>
         <X>40</X>
         <Y>0</Y>
-        <W>880</W>
+        <W>760</W>
         <H>46</H>
         <Z>0.6</Z>
       </Rect>
@@ -99,7 +115,7 @@
       <Skin />
       <Color Name="Visible" />
       <Rect>
-        <X>105</X>
+        <X>100</X>
         <Y>0</Y>
         <W>38</W>
         <H>38</H>
@@ -123,11 +139,11 @@
       <Text>TR_SCREENMAIN_TITLE</Text>
     </Text>
     <Text Name="TextPosition">
-      <X>90</X>
-      <Y>202.5</Y>
+      <X>88</X>
+      <Y>205</Y>
       <Z>0</Z>
-      <H>40.5</H>
-      <MaxW>0</MaxW>
+      <H>34</H>
+      <MaxW>54</MaxW>
       <Color Name="TextColor" />
       <SelColor Name="TextSelColor" />
       <Align>Right</Align>
@@ -137,11 +153,11 @@
       <Text>TR_SCREENMAIN_TABLE_POS</Text>
     </Text>
     <Text Name="TextPlayerName">
-      <X>152</X>
-      <Y>202.5</Y>
+      <X>148</X>
+      <Y>205</Y>
       <Z>0</Z>
-      <H>40.5</H>
-      <MaxW>200</MaxW>
+      <H>34</H>
+      <MaxW>175</MaxW>
       <Color Name="TextColor" />
       <SelColor Name="TextSelColor" />
       <Align>Left</Align>
@@ -151,11 +167,11 @@
       <Text>TR_SCREENMAIN_TABLE_PLAYERNAME</Text>
     </Text>
     <Text Name="TextNumPlayed">
-      <X>420</X>
-      <Y>202.5</Y>
+      <X>415</X>
+      <Y>205</Y>
       <Z>0</Z>
-      <H>40.5</H>
-      <MaxW>0</MaxW>
+      <H>34</H>
+      <MaxW>90</MaxW>
       <Color Name="TextColor" />
       <SelColor Name="TextSelColor" />
       <Align>Right</Align>
@@ -165,11 +181,11 @@
       <Text>TR_SCREENMAIN_TABLE_NUMPLAYED</Text>
     </Text>
     <Text Name="TextWon">
-      <X>540</X>
-      <Y>202.5</Y>
+      <X>530</X>
+      <Y>205</Y>
       <Z>0</Z>
-      <H>40.5</H>
-      <MaxW>0</MaxW>
+      <H>34</H>
+      <MaxW>107</MaxW>
       <Color Name="TextColor" />
       <SelColor Name="TextSelColor" />
       <Align>Right</Align>
@@ -179,11 +195,11 @@
       <Text>TR_SCREENMAIN_TABLE_WON</Text>
     </Text>
     <Text Name="TextSingPoints">
-      <X>765</X>
-      <Y>202.5</Y>
+      <X>698</X>
+      <Y>205</Y>
       <Z>0</Z>
-      <H>40.5</H>
-      <MaxW>0</MaxW>
+      <H>34</H>
+      <MaxW>160</MaxW>
       <Color Name="TextColor" />
       <SelColor Name="TextSelColor" />
       <Align>Right</Align>
@@ -193,11 +209,11 @@
       <Text>TR_SCREENMAIN_TABLE_SINGPOINTS</Text>
     </Text>
     <Text Name="TextGamePoints">
-      <X>915</X>
-      <Y>202.5</Y>
+      <X>795</X>
+      <Y>205</Y>
       <Z>0</Z>
-      <H>40.5</H>
-      <MaxW>0</MaxW>
+      <H>34</H>
+      <MaxW>90</MaxW>
       <Color Name="TextColor" />
       <SelColor Name="TextSelColor" />
       <Align>Right</Align>
@@ -210,7 +226,7 @@
       <X>0</X>
       <Y>0</Y>
       <Z>0</Z>
-      <H>40.5</H>
+      <H>40</H>
       <MaxW>150</MaxW>
       <Color Name="TextColor" />
       <SelColor Name="TextSelColor" />
@@ -235,10 +251,10 @@
       <Text>TR_SCREENMAIN_POPUP_REALLYEXIT</Text>
     </Text>
     <Text Name="TextRoundNumber">
-      <X>1010</X>
-      <Y>202.5</Y>
+      <X>1435</X>
+      <Y>205</Y>
       <Z>0</Z>
-      <H>40.5</H>
+      <H>32</H>
       <MaxW>0</MaxW>
       <Color Name="TextColor" />
       <SelColor Name="TextSelColor" />
@@ -252,7 +268,7 @@
       <X>0</X>
       <Y>0</Y>
       <Z>0</Z>
-      <H>40.5</H>
+      <H>32</H>
       <MaxW>0</MaxW>
       <Color Name="TextColor" />
       <SelColor Name="TextSelColor" />
@@ -266,7 +282,7 @@
       <X>0</X>
       <Y>0</Y>
       <Z>0</Z>
-      <H>40.5</H>
+      <H>32</H>
       <MaxW>0</MaxW>
       <Color Name="TextColor" />
       <SelColor Name="TextSelColor" />
@@ -296,11 +312,11 @@
       <Text />
     </Text>
     <Text Name="TextFinishMessage">
-      <X>960</X>
-      <Y>760</Y>
+      <X>1100</X>
+      <Y>203</Y>
       <Z>0</Z>
-      <H>44</H>
-      <MaxW>0</MaxW>
+      <H>36</H>
+      <MaxW>510</MaxW>
       <Color Name="TextColor" />
       <SelColor Name="TextSelColor" />
       <Align>Center</Align>
@@ -310,11 +326,11 @@
       <Text>TR_SCREENMAIN_FINISH</Text>
     </Text>
     <Text Name="TextFinishPlayerWin">
-      <X>960</X>
-      <Y>808</Y>
+      <X>1100</X>
+      <Y>790</Y>
       <Z>0</Z>
-      <H>56</H>
-      <MaxW>1100</MaxW>
+      <H>60</H>
+      <MaxW>510</MaxW>
       <Color>
         <R>1</R>
         <G>0.8</G>
@@ -329,11 +345,11 @@
       <Text />
     </Text>
     <Text Name="TextNextPlayerMessage">
-      <X>960</X>
-      <Y>772.5</Y>
+      <X>1100</X>
+      <Y>203</Y>
       <Z>0</Z>
-      <H>40.5</H>
-      <MaxW>0</MaxW>
+      <H>36</H>
+      <MaxW>510</MaxW>
       <Color Name="TextColor" />
       <SelColor Name="TextSelColor" />
       <Align>Center</Align>
@@ -523,7 +539,7 @@
       <Skin>ScrollDown</Skin>
       <SkinSelected>ScrollDown</SkinSelected>
       <Rect>
-        <X>459</X>
+        <X>399</X>
         <Y>742.5</Y>
         <W>42</W>
         <H>22.5</H>
@@ -550,7 +566,7 @@
       <Skin>ScrollUp</Skin>
       <SkinSelected>ScrollUp</SkinSelected>
       <Rect>
-        <X>459</X>
+        <X>399</X>
         <Y>158</Y>
         <W>42</W>
         <H>22.5</H>
@@ -577,7 +593,7 @@
       <Skin>ScrollDown</Skin>
       <SkinSelected>ScrollDown</SkinSelected>
       <Rect>
-        <X>1401.5</X>
+        <X>1619</X>
         <Y>742.5</Y>
         <W>42</W>
         <H>22.5</H>
@@ -604,7 +620,7 @@
       <Skin>ScrollUp</Skin>
       <SkinSelected>ScrollUp</SkinSelected>
       <Rect>
-        <X>1401.5</X>
+        <X>1619</X>
         <Y>158</Y>
         <W>42</W>
         <H>22.5</H>
@@ -639,10 +655,10 @@
     <ParticleEffect Name="ParticleEffectWinner">
       <Skin>Star</Skin>
       <Rect>
-        <X>560</X>
-        <Y>780</Y>
-        <W>800</W>
-        <H>260</H>
+        <X>840</X>
+        <Y>260</Y>
+        <W>520</W>
+        <H>560</H>
         <Z>-1</Z>
       </Rect>
       <Color>

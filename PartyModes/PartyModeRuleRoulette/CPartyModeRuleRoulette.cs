@@ -730,6 +730,7 @@ namespace VocaluxeLib.PartyModes.RuleRoulette
             _ScreenSongOptions.Selection.SelectNextRandomSong = !freeChoice;
             _ScreenSongOptions.Sorting.IgnoreArticles = CBase.Config.GetIgnoreArticles();
             _ScreenSongOptions.Sorting.DuetOptions = duel.Rule == ERule.DuetOnly ? EDuetOptions.Duets : EDuetOptions.All;
+            _ScreenSongOptions.Selection.SongIndex = -1;
 
             switch (GameData.SongSource)
             {
@@ -738,7 +739,6 @@ namespace VocaluxeLib.PartyModes.RuleRoulette
                     _ScreenSongOptions.Sorting.Tabs = EOffOn.TR_CONFIG_OFF;
                     _ScreenSongOptions.Sorting.FilterPlaylistId = -1;
 
-                    _ScreenSongOptions.Selection.SongIndex = -1;
                     _ScreenSongOptions.Selection.CategoryIndex = -1;
                     _ScreenSongOptions.Selection.CategoryChangeAllowed = true;
                     break;

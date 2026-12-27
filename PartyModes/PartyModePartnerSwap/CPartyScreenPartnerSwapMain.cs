@@ -39,7 +39,7 @@ namespace VocaluxeLib.PartyModes.PartnerSwap
     {
         protected override int _ScreenVersion
         {
-            get { return 1; }
+            get { return 2; }
         }
 
         private const string _TextPopupReallyExit = "TextPopupReallyExit";
@@ -82,6 +82,15 @@ namespace VocaluxeLib.PartyModes.PartnerSwap
         private const float _RankDelay = 300f;
         private const float _RankDuration = 700f;
         private const float _PopDuration = 700f;
+        private const float _PodiumDelay = 1600f;
+        private const float _FrameBorder = 6f;
+        private const float _BadgeSize = 84f;
+        private const int _NumFlyingHearts = 18;
+        private const float _FlyDelay = 500f;
+        private const float _FlyDuration = 1800f;
+        private const float _FlyHeight = 260f;
+        private const float _FlyWidth = 520f;
+        private const float _FlySize = 46f;
 
         private readonly string[] _RankColors = new string[] { "Top1Color", "Top2Color", "Top3Color" };
 
@@ -94,6 +103,12 @@ namespace VocaluxeLib.PartyModes.PartnerSwap
         private float _HarmonyHeight;
         private float _ChampionHeight;
         private SRectF _PairAvatar1Rect;
+        private CStatic[] _PairFrames;
+        private CStatic _Badge;
+        private List<CStatic> _FlyingHearts;
+        private readonly SColorF _BadgeColor = new SColorF(1f, 0.76f, 0.1f, 1f);
+        private readonly SColorF _BadgeTextColor = new SColorF(0.05f, 0.04f, 0.14f, 1f);
+        private readonly SColorF _HeartColor = new SColorF(1f, 0.25f, 0.5f, 1f);
 
         public override void Init()
         {
@@ -152,13 +167,48 @@ namespace VocaluxeLib.PartyModes.PartnerSwap
             _Statics[_StaticBestAvatar2].Aspect = EAspect.Crop;
             _PairAvatar1Rect = _Statics[_StaticPairAvatar1].Rect;
 
+            _CreatePairDecoration();
+
             _LastResultHeight = _Texts[_TextLastResult].Font.Height;
             _HarmonyHeight = _Texts[_TextHarmony].Font.Height;
             _ChampionHeight = _Texts[_TextChampion].Font.Height;
         }
 
+        private void _CreatePairDecoration()
+        {
+            var avatars = new CStatic[] { _Statics[_StaticPairAvatar1], _Statics[_StaticPairAvatar2] };
+            _PairFrames = new CStatic[avatars.Length];
+            for (var i = 0; i < avatars.Length; i++)
+            {
+                var rect = avatars[i].Rect;
+                _PairFrames[i] = new CStatic(PartyModeId, string.Empty, CBase.Themes.GetPlayerColor(i + 1),
+                    new SRectF(rect.X - _FrameBorder, rect.Y - _FrameBorder, rect.W + 2 * _FrameBorder, rect.H + 2 * _FrameBorder, rect.Z + 0.01f));
+                _AddStatic(_PairFrames[i]);
+            }
+
+            var amp = _Texts[_TextAmp];
+            amp.Color = _BadgeTextColor;
+            amp.Font = new CFont("Normal", amp.Font.Style, amp.Font.Height);
+            _Badge = new CStatic(PartyModeId, "PartyCircle", _BadgeColor,
+                new SRectF(amp.X - _BadgeSize / 2, amp.Y + (amp.Font.Height - _BadgeSize) / 2, _BadgeSize, _BadgeSize, amp.Z + 0.05f));
+            _AddStatic(_Badge);
+
+            _FlyingHearts = new List<CStatic>();
+            for (var i = 0; i < _NumFlyingHearts; i++)
+            {
+                var heart = new CStatic(PartyModeId, "Heart", _HeartColor, new SRectF()) { Visible = false };
+                _AddStatic(heart);
+                _FlyingHearts.Add(heart);
+            }
+        }
+
         public override bool HandleInput(SKeyEvent keyEvent)
         {
+            if (_HandleOverlayInput(keyEvent))
+            {
+                return true;
+            }
+
             base.HandleInput(keyEvent);
 
             if (!keyEvent.KeyPressed)
@@ -181,6 +231,11 @@ namespace VocaluxeLib.PartyModes.PartnerSwap
 
         public override bool HandleMouse(SMouseEvent mouseEvent)
         {
+            if (_HandleOverlayMouse(mouseEvent))
+            {
+                return true;
+            }
+
             base.HandleMouse(mouseEvent);
 
             if (mouseEvent.LB && _IsMouseOverCurSelection(mouseEvent))
@@ -221,6 +276,7 @@ namespace VocaluxeLib.PartyModes.PartnerSwap
 
             if (_PartyMode.IsFinished)
             {
+                _ShowRankingPodium();
                 _SelectElement(_Buttons[_ButtonExit]);
             }
             else
@@ -231,6 +287,8 @@ namespace VocaluxeLib.PartyModes.PartnerSwap
 
         public override bool UpdateGame()
         {
+            _UpdateOverlays();
+
             _UpdateAnimations();
             return true;
         }
@@ -274,7 +332,7 @@ namespace VocaluxeLib.PartyModes.PartnerSwap
 
             if (_Buttons[_ButtonNextRound].Selected && _Buttons[_ButtonNextRound].Visible)
             {
-                _PartyMode.Next();
+                _StartSong();
             }
 
             if (_Buttons[_ButtonBack].Selected && _Buttons[_ButtonBack].Visible)
@@ -295,6 +353,48 @@ namespace VocaluxeLib.PartyModes.PartnerSwap
             }
         }
 
+        private void _StartSong()
+        {
+            var pair = _PartyMode.CurrentPair;
+            var profileIds = new Guid[] { pair.Players[0].ProfileId, pair.Players[1].ProfileId };
+            _ShowDuelStage(profileIds, _Texts[_TextPass].Text, "&", _PartyMode.Next);
+        }
+
+        private void _ShowRankingPodium()
+        {
+            var places = new List<CPodiumPlace>();
+            foreach (var player in _PartyMode.GetRanking())
+            {
+                var place = new CPodiumPlace { Name = _GetName(player), Info = "Ø " + player.Average.ToString("N0") };
+                place.ProfileIds.Add(player.ProfileId);
+                places.Add(place);
+            }
+
+            _ShowPodium(places, "TR_SCREENMAIN_CHAMPION", _PodiumDelay);
+        }
+
+        private void _UpdateFlyingHearts(float time)
+        {
+            var harmony = _Texts[_TextHarmony];
+            var active = harmony.Visible && _ShowNewResult;
+            for (var i = 0; i < _FlyingHearts.Count; i++)
+            {
+                var progress = CPartyEasing.Progress(time, _FlyDelay + i * 70f, _FlyDuration);
+                _FlyingHearts[i].Visible = active && progress > 0f && progress < 1f;
+                if (!_FlyingHearts[i].Visible)
+                {
+                    continue;
+                }
+
+                var position = i * 7 % _FlyingHearts.Count / (float)(_FlyingHearts.Count - 1) - 0.5f;
+                var size = _FlySize * (0.6f + 0.2f * (i % 3)) * Math.Min(1f, progress * 5f);
+                var x = harmony.X + position * _FlyWidth + 18f * (float)Math.Sin(progress * 7f + i);
+                var y = harmony.Y - _FlyHeight * CPartyEasing.EaseOut(progress);
+                _FlyingHearts[i].MaxRect = new SRectF(x - size / 2, y - size / 2, size, size, harmony.Z - 0.5f);
+                _FlyingHearts[i].Alpha = 1f - progress * progress;
+            }
+        }
+
         private void _EndParty()
         {
             CBase.Graphics.FadeTo(EScreen.Party);
@@ -311,20 +411,18 @@ namespace VocaluxeLib.PartyModes.PartnerSwap
 
             if (_ExitPopupVisible)
             {
+                _LimitSelection(_Buttons[_ButtonPopupYes], _Buttons[_ButtonPopupNo]);
                 _SelectElement(_Buttons[_ButtonPopupNo]);
+            }
+            else
+            {
+                _ClearSelectionLimit();
             }
         }
 
         private static float _EaseInOut(float t)
         {
             return t < 0.5f ? 4f * t * t * t : 1f - (float)Math.Pow(-2f * t + 2f, 3) / 2f;
-        }
-
-        private static float _EaseOutBack(float t)
-        {
-            const float c1 = 1.70158f;
-            const float c3 = c1 + 1f;
-            return 1f + c3 * (float)Math.Pow(t - 1f, 3) + c1 * (float)Math.Pow(t - 1f, 2);
         }
 
         private string _GetName(CSwapPlayer player)
@@ -401,6 +499,12 @@ namespace VocaluxeLib.PartyModes.PartnerSwap
             var showPair = !finished && pair != null;
 
             _Statics[_StaticPairAvatar2].Visible = showPair;
+            foreach (var frame in _PairFrames)
+            {
+                frame.Visible = showPair;
+            }
+
+            _Badge.Visible = showPair;
             _Texts[_TextPairName1].Visible = showPair;
             _Texts[_TextPairName2].Visible = showPair;
             _Texts[_TextAmp].Visible = showPair;
@@ -503,16 +607,17 @@ namespace VocaluxeLib.PartyModes.PartnerSwap
                 _PlaceRow(row, oldY + (newY - oldY) * rankProgress);
             }
 
-            var popScale = _ShowNewResult && time < _PopDuration ? 0.3f + 0.7f * _EaseOutBack(time / _PopDuration) : 1f;
+            var popScale = _ShowNewResult && time < _PopDuration ? 0.3f + 0.7f * CPartyEasing.EaseOutBack(time / _PopDuration) : 1f;
             _Texts[_TextLastResult].Font.Height = _LastResultHeight * popScale;
             _Texts[_TextHarmony].Font.Height = _HarmonyHeight * popScale;
+            _UpdateFlyingHearts(time);
 
             if (_PartyMode.IsFinished)
             {
                 float scale;
                 if (time < _PopDuration)
                 {
-                    scale = 0.3f + 0.7f * _EaseOutBack(time / _PopDuration);
+                    scale = 0.3f + 0.7f * CPartyEasing.EaseOutBack(time / _PopDuration);
                 }
                 else
                 {

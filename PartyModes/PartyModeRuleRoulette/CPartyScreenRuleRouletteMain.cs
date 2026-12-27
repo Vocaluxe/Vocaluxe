@@ -27,6 +27,9 @@ namespace VocaluxeLib.PartyModes.RuleRoulette
         public CStatic Active;
         public CStatic Box;
         public CText Name;
+        public CStatic Icon;
+        public CStatic Segment;
+        public CStatic SegmentIcon;
     }
 
     class CTableRow
@@ -42,7 +45,7 @@ namespace VocaluxeLib.PartyModes.RuleRoulette
     {
         protected override int _ScreenVersion
         {
-            get { return 1; }
+            get { return 2; }
         }
 
         private const string _TextPopupReallyExit = "TextPopupReallyExit";
@@ -78,18 +81,37 @@ namespace VocaluxeLib.PartyModes.RuleRoulette
 
         private const string _ParticleEffectChampion = "ParticleEffectChampion";
 
-        private const float _WheelCenterX = 1240f;
-        private const float _WheelCenterY = 530f;
-        private const float _WheelRadiusX = 545f;
-        private const float _WheelRadiusY = 320f;
+        private const float _AreaCenterX = 1240f;
+        private const float _WheelCenterX = 905f;
+        private const float _WheelCenterY = 555f;
+        private const float _WheelRadius = 300f;
+        private const float _WheelRimW = 12f;
+        private const float _WheelIconRadius = 0.7f;
+        private const float _WheelMaxIcon = 96f;
+        private const float _WheelHubSize = 120f;
+        private const float _WheelPointerSize = 64f;
+        private const float _WheelZ = 0.45f;
+        private const float _ListX = 1262f;
+        private const float _ListY = 490f;
+        private const float _ListH = 390f;
+        private const float _ListBoxW = 295f;
+        private const float _ListSpace = 6f;
+        private const float _ListMaxStep = 78f;
+        private const float _CardW = 1220f;
+        private const float _CardY = 485f;
+        private const float _CardH = 390f;
+        private const float _CardIconSize = 150f;
+        private const float _CardIconY = 505f;
+        private const float _PodiumDelay = 1200f;
         private const float _ActiveBorder = 4f;
         private const float _UsedAlpha = 0.35f;
         private const float _FirstRowY = 255f;
         private const float _RowStep = 52f;
         private const float _PopDuration = 700f;
-        private const int _SpinRounds = 3;
-        private const float _SpinMinStep = 50f;
-        private const float _SpinMaxStep = 420f;
+        private const int _SpinRounds = 5;
+        private const float _SpinDuration = 5000f;
+        private const float _SpinResultDelay = 900f;
+        private const float _SpinMaxOffset = 0.7f;
 
         private readonly string[] _RankColors = new string[] { "Top1Color", "Top2Color", "Top3Color" };
 
@@ -98,7 +120,15 @@ namespace VocaluxeLib.PartyModes.RuleRoulette
         private List<CTableRow> _Rows;
         private readonly Stopwatch _AnimTimer = new Stopwatch();
         private readonly Stopwatch _SpinTimer = new Stopwatch();
-        private List<float> _SpinSteps;
+        private CStatic _WheelRim;
+        private CStatic _WheelHub;
+        private CStatic _WheelPointer;
+        private CStatic _RuleCard;
+        private CStatic _RuleCardIcon;
+        private float _WheelAngle;
+        private float _SpinStartAngle;
+        private float _SpinDistance;
+        private bool _ShowRuleCard;
         private int _SpinTarget = -1;
         private bool _Spinning;
         private int _LastSeenDuels = -1;
@@ -106,6 +136,11 @@ namespace VocaluxeLib.PartyModes.RuleRoulette
         private float _LastResultHeight;
         private float _ChampionHeight;
         private SRectF _Avatar1Rect;
+        private float _Avatar2X;
+        private float _Name1X;
+        private float _Name2X;
+        private float _VersusX;
+        private float _DuelX;
 
         public override void Init()
         {
@@ -137,8 +172,17 @@ namespace VocaluxeLib.PartyModes.RuleRoulette
                 _AddStatic(card.Active);
                 _AddStatic(card.Box);
                 _AddText(card.Name);
+                card.Icon = new CStatic(PartyModeId, string.Empty, new SColorF(1f, 1f, 1f, 1f), new SRectF());
+                card.Segment = new CStatic(PartyModeId, string.Empty, new SColorF(1f, 1f, 1f, 1f),
+                    new SRectF(_WheelCenterX - _WheelRadius, _WheelCenterY - _WheelRadius, 2 * _WheelRadius, 2 * _WheelRadius, _WheelZ));
+                card.SegmentIcon = new CStatic(PartyModeId, string.Empty, new SColorF(1f, 1f, 1f, 1f), new SRectF());
+                _AddStatic(card.Icon);
+                _AddStatic(card.Segment);
+                _AddStatic(card.SegmentIcon);
                 _Cards.Add(card);
             }
+
+            _CreateWheel();
 
             _Rows = new List<CTableRow>();
             for (var i = 0; i < _PartyMode.MaxPlayers; i++)
@@ -178,13 +222,42 @@ namespace VocaluxeLib.PartyModes.RuleRoulette
             _Statics[_StaticAvatar1].Aspect = EAspect.Crop;
             _Statics[_StaticAvatar2].Aspect = EAspect.Crop;
             _Avatar1Rect = _Statics[_StaticAvatar1].Rect;
+            _Avatar2X = _Statics[_StaticAvatar2].X;
+            _Name1X = _Texts[_TextName1].X;
+            _Name2X = _Texts[_TextName2].X;
+            _VersusX = _Texts[_TextVersus].X;
+            _DuelX = _Texts[_TextDuel].X;
 
             _LastResultHeight = _Texts[_TextLastResult].Font.Height;
             _ChampionHeight = _Texts[_TextChampion].Font.Height;
         }
 
+        private void _CreateWheel()
+        {
+            var white = new SColorF(1f, 1f, 1f, 1f);
+            const float rim = _WheelRadius + _WheelRimW;
+            _WheelRim = new CStatic(PartyModeId, "PartyCircle", white, new SRectF(_WheelCenterX - rim, _WheelCenterY - rim, 2 * rim, 2 * rim, _WheelZ + 0.05f));
+            _WheelHub = new CStatic(PartyModeId, "WheelHub", white,
+                new SRectF(_WheelCenterX - _WheelHubSize / 2, _WheelCenterY - _WheelHubSize / 2, _WheelHubSize, _WheelHubSize, _WheelZ - 0.15f));
+            _WheelPointer = new CStatic(PartyModeId, "WheelPointer", white,
+                new SRectF(_WheelCenterX - _WheelPointerSize / 2, _WheelCenterY - rim - _WheelPointerSize / 2, _WheelPointerSize, _WheelPointerSize, _WheelZ - 0.2f));
+            _RuleCard = new CStatic(PartyModeId, string.Empty, white, new SRectF(_AreaCenterX - _CardW / 2, _CardY, _CardW, _CardH, 0.2f));
+            _RuleCardIcon = new CStatic(PartyModeId, string.Empty, white,
+                new SRectF(_AreaCenterX - _CardIconSize / 2, _CardIconY, _CardIconSize, _CardIconSize, 0.1f));
+            _AddStatic(_WheelRim);
+            _AddStatic(_WheelHub);
+            _AddStatic(_WheelPointer);
+            _AddStatic(_RuleCard);
+            _AddStatic(_RuleCardIcon);
+        }
+
         public override bool HandleInput(SKeyEvent keyEvent)
         {
+            if (_HandleOverlayInput(keyEvent))
+            {
+                return true;
+            }
+
             base.HandleInput(keyEvent);
 
             if (!keyEvent.KeyPressed)
@@ -207,6 +280,11 @@ namespace VocaluxeLib.PartyModes.RuleRoulette
 
         public override bool HandleMouse(SMouseEvent mouseEvent)
         {
+            if (_HandleOverlayMouse(mouseEvent))
+            {
+                return true;
+            }
+
             base.HandleMouse(mouseEvent);
 
             if (mouseEvent.LB && _IsMouseOverCurSelection(mouseEvent))
@@ -231,7 +309,12 @@ namespace VocaluxeLib.PartyModes.RuleRoulette
             _Spinning = false;
             _SpinTarget = _PartyMode.GameData.RuleChosen && _PartyMode.CurrentDuel != null ? _PartyMode.GameData.Wheel.IndexOf(_PartyMode.CurrentDuel.Rule) : -1;
 
+            _ShowRuleCard = _SpinTarget >= 0;
+            _WheelAngle = _ShowRuleCard ? _NormalizeAngle(-_SpinTarget * _GetSegmentAngle()) : 0f;
+
             _LayoutCards();
+            _UpdateVisibility();
+            _UpdateWheel();
             _UpdateTable();
             _UpdateCenter();
             _UpdateCards(_SpinTarget);
@@ -242,10 +325,17 @@ namespace VocaluxeLib.PartyModes.RuleRoulette
             _UpdateAnimations();
 
             _ShowPopup(false);
+
+            if (_PartyMode.IsFinished)
+            {
+                _ShowRankingPodium();
+            }
         }
 
         public override bool UpdateGame()
         {
+            _UpdateOverlays();
+
             if (_Spinning)
             {
                 _UpdateSpin();
@@ -306,7 +396,7 @@ namespace VocaluxeLib.PartyModes.RuleRoulette
             {
                 if (_PartyMode.GameData.RuleChosen)
                 {
-                    _PartyMode.Next();
+                    _StartDuel();
                 }
                 else
                 {
@@ -348,7 +438,12 @@ namespace VocaluxeLib.PartyModes.RuleRoulette
 
             if (_ExitPopupVisible)
             {
+                _LimitSelection(_Buttons[_ButtonPopupYes], _Buttons[_ButtonPopupNo]);
                 _SelectElement(_Buttons[_ButtonPopupNo]);
+            }
+            else
+            {
+                _ClearSelectionLimit();
             }
         }
 
@@ -370,13 +465,6 @@ namespace VocaluxeLib.PartyModes.RuleRoulette
             }
         }
 
-        private static float _EaseOutBack(float t)
-        {
-            const float c1 = 1.70158f;
-            const float c3 = c1 + 1f;
-            return 1f + c3 * (float)Math.Pow(t - 1f, 3) + c1 * (float)Math.Pow(t - 1f, 2);
-        }
-
         private string _GetName(CRoulettePlayer player)
         {
             return CBase.Profiles.GetPlayerName(player.ProfileId);
@@ -390,28 +478,107 @@ namespace VocaluxeLib.PartyModes.RuleRoulette
         private void _LayoutCards()
         {
             var wheel = _PartyMode.GameData.Wheel;
-            var box = _Statics[_StaticCardBox].Rect;
+            var rowsPerColumn = (int)Math.Ceiling(wheel.Count / 2f);
+            var step = Math.Min(_ListMaxStep, _ListH / Math.Max(1, rowsPerColumn));
             for (var i = 0; i < _Cards.Count; i++)
             {
                 var card = _Cards[i];
-                var visible = !_PartyMode.IsFinished && i < wheel.Count;
-                card.Box.Visible = visible;
-                card.Name.Visible = visible;
-                card.Active.Visible = false;
-                if (!visible)
+                if (i >= wheel.Count)
                 {
                     continue;
                 }
 
-                var angle = 2 * Math.PI * i / wheel.Count - Math.PI / 2;
-                var centerX = _WheelCenterX + _WheelRadiusX * (float)Math.Cos(angle);
-                var centerY = _WheelCenterY + _WheelRadiusY * (float)Math.Sin(angle);
-                card.Box.MaxRect = new SRectF(centerX - box.W / 2, centerY - box.H / 2, box.W, box.H, box.Z);
-                card.Active.MaxRect = new SRectF(centerX - box.W / 2 - _ActiveBorder, centerY - box.H / 2 - _ActiveBorder, box.W + 2 * _ActiveBorder,
-                    box.H + 2 * _ActiveBorder, _Statics[_StaticCardActive].Rect.Z);
-                card.Name.X = centerX;
-                card.Name.Y = centerY - card.Name.H / 2;
+                var texture = CBase.Themes.GetSkinTexture("Rule" + wheel[i], PartyModeId);
+                var box = new SRectF(_ListX + i / rowsPerColumn * (_ListBoxW + _ListSpace), _ListY + i % rowsPerColumn * step, _ListBoxW, step - _ListSpace,
+                    _Statics[_StaticCardBox].Rect.Z);
+                var iconSize = box.H - 2 * _ListSpace;
+                card.Box.MaxRect = box;
+                card.Active.MaxRect = new SRectF(box.X - _ActiveBorder, box.Y - _ActiveBorder, box.W + 2 * _ActiveBorder, box.H + 2 * _ActiveBorder,
+                    _Statics[_StaticCardActive].Rect.Z);
+                card.Icon.MaxRect = new SRectF(box.X + _ListSpace, box.Y + _ListSpace, iconSize, iconSize, box.Z - 0.1f);
+                card.Icon.Texture = texture;
+                card.Name.X = box.X + (box.W + iconSize + _ListSpace) / 2;
+                card.Name.Y = box.Y + (box.H - card.Name.H) / 2;
+                card.Name.W = box.W - iconSize - 4 * _ListSpace;
                 card.Name.Text = CPartyModeRuleRoulette.GetRuleKey(wheel[i]);
+                card.Segment.Texture = CBase.Themes.GetSkinTexture("Wheel" + wheel.Count, PartyModeId);
+                card.SegmentIcon.Texture = texture;
+            }
+        }
+
+        private void _UpdateVisibility()
+        {
+            var showWheel = !_PartyMode.IsFinished && !_ShowRuleCard;
+            for (var i = 0; i < _Cards.Count; i++)
+            {
+                var card = _Cards[i];
+                var visible = showWheel && i < _PartyMode.GameData.Wheel.Count;
+                card.Box.Visible = visible;
+                card.Name.Visible = visible;
+                card.Icon.Visible = visible;
+                card.Segment.Visible = visible;
+                card.SegmentIcon.Visible = visible;
+                if (!visible)
+                {
+                    card.Active.Visible = false;
+                }
+            }
+
+            _WheelRim.Visible = showWheel;
+            _WheelHub.Visible = showWheel;
+            _WheelPointer.Visible = showWheel;
+        }
+
+        private float _GetSegmentAngle()
+        {
+            return 360f / Math.Max(1, _PartyMode.GameData.Wheel.Count);
+        }
+
+        private static float _NormalizeAngle(float angle)
+        {
+            return (angle % 360f + 360f) % 360f;
+        }
+
+        private void _UpdateWheel()
+        {
+            var count = _PartyMode.GameData.Wheel.Count;
+            var segmentAngle = _GetSegmentAngle();
+            var iconRadius = _WheelRadius * _WheelIconRadius;
+            var iconSize = Math.Min(_WheelMaxIcon, 2 * iconRadius * (float)Math.Sin(Math.PI / Math.Max(2, count)) * 0.62f);
+            for (var i = 0; i < _Cards.Count && i < count; i++)
+            {
+                var angle = _NormalizeAngle(_WheelAngle + i * segmentAngle);
+                var radians = angle * Math.PI / 180;
+                var x = _WheelCenterX + iconRadius * (float)Math.Sin(radians);
+                var y = _WheelCenterY - iconRadius * (float)Math.Cos(radians);
+                _Cards[i].Segment.Rotation = angle;
+                _Cards[i].SegmentIcon.MaxRect = new SRectF(x - iconSize / 2, y - iconSize / 2, iconSize, iconSize, _WheelZ - 0.1f);
+                _Cards[i].SegmentIcon.Rotation = angle;
+            }
+        }
+
+        private static SColorF _GetSegmentColor(int index, int count)
+        {
+            var hue = 6f * index / count;
+            var part = hue - (float)Math.Floor(hue);
+            const float high = 0.77f;
+            const float low = 0.27f;
+            var rising = low + (high - low) * part;
+            var falling = high - (high - low) * part;
+            switch ((int)hue)
+            {
+                case 0:
+                    return new SColorF(high, rising, low, 1f);
+                case 1:
+                    return new SColorF(falling, high, low, 1f);
+                case 2:
+                    return new SColorF(low, high, rising, 1f);
+                case 3:
+                    return new SColorF(low, falling, high, 1f);
+                case 4:
+                    return new SColorF(rising, low, high, 1f);
+                default:
+                    return new SColorF(high, low, falling, 1f);
             }
         }
 
@@ -433,7 +600,14 @@ namespace VocaluxeLib.PartyModes.RuleRoulette
                 card.Box.Color = new SColorF(boxColor.R, boxColor.G, boxColor.B, boxColor.A * alpha);
                 var nameColor = isResult ? _Texts[_TextCardNameResult].Color : _Texts[_TextCardName].Color;
                 card.Name.Color = new SColorF(nameColor.R, nameColor.G, nameColor.B, nameColor.A * alpha);
+                card.Icon.Alpha = alpha;
                 card.Active.Visible = i == highlight;
+
+                var segmentColor = _GetSegmentColor(i, wheel.Count);
+                card.Segment.Color = used
+                                         ? new SColorF(0.3f, 0.29f, 0.38f, 1f)
+                                         : new SColorF(segmentColor.R, segmentColor.G, segmentColor.B, 1f);
+                card.SegmentIcon.Alpha = used ? _UsedAlpha : 1f;
             }
         }
 
@@ -447,17 +621,10 @@ namespace VocaluxeLib.PartyModes.RuleRoulette
             }
 
             _SpinTarget = target;
-            var count = _PartyMode.GameData.Wheel.Count;
-            var steps = _SpinRounds * count + target;
-            _SpinSteps = new List<float>();
-            var time = 0f;
-            for (var i = 0; i < steps; i++)
-            {
-                var progress = (float)i / steps;
-                time += _SpinMinStep + (_SpinMaxStep - _SpinMinStep) * progress * progress;
-                _SpinSteps.Add(time);
-            }
-
+            var segmentAngle = _GetSegmentAngle();
+            var offset = ((float)CBase.Game.GetRandomDouble() - 0.5f) * segmentAngle * _SpinMaxOffset;
+            _SpinStartAngle = _WheelAngle;
+            _SpinDistance = _SpinRounds * 360f + _NormalizeAngle(offset - target * segmentAngle - _WheelAngle);
             _Spinning = true;
             _SpinTimer.Reset();
             _SpinTimer.Start();
@@ -470,25 +637,54 @@ namespace VocaluxeLib.PartyModes.RuleRoulette
         private void _UpdateSpin()
         {
             var elapsed = _SpinTimer.ElapsedMilliseconds;
-            var step = 0;
-            while (step < _SpinSteps.Count && _SpinSteps[step] <= elapsed)
-            {
-                step++;
-            }
+            _WheelAngle = _NormalizeAngle(_SpinStartAngle + _SpinDistance * CPartyEasing.EaseOut(CPartyEasing.Progress(elapsed, 0f, _SpinDuration)));
+            _UpdateWheel();
 
-            var count = _PartyMode.GameData.Wheel.Count;
-            if (step >= _SpinSteps.Count && elapsed >= _SpinSteps[_SpinSteps.Count - 1] + 300f)
+            if (elapsed >= _SpinDuration + _SpinResultDelay)
             {
                 _Spinning = false;
-                _UpdateCards(_SpinTarget);
+                _ShowRuleCard = true;
+                _UpdateVisibility();
                 _UpdateCenter();
                 _UpdateButtons();
                 _AnimTimer.Reset();
                 _AnimTimer.Start();
+                _UpdateAnimations();
                 return;
             }
 
-            _UpdateCards(step % count);
+            var segmentAngle = _GetSegmentAngle();
+            _UpdateCards((int)(_NormalizeAngle(segmentAngle / 2 - _WheelAngle) / segmentAngle) % _PartyMode.GameData.Wheel.Count);
+        }
+
+        private void _StartDuel()
+        {
+            var duel = _PartyMode.CurrentDuel;
+            var profileIds = new Guid[] { duel.Players[0].ProfileId, duel.Players[1].ProfileId };
+            _ShowDuelStage(profileIds, CPartyModeRuleRoulette.GetRuleKey(duel.Rule), duel.Rule == ERule.Teamwork ? "&" : "TR_SCREENMAIN_VERSUS", _PartyMode.Next);
+        }
+
+        private void _ShowRankingPodium()
+        {
+            var places = new List<CPodiumPlace>();
+            foreach (var player in _PartyMode.GetRanking())
+            {
+                var place = new CPodiumPlace { Name = _GetName(player), Info = player.TablePoints.ToString() };
+                place.ProfileIds.Add(player.ProfileId);
+                places.Add(place);
+            }
+
+            _ShowPodium(places, "TR_SCREENMAIN_CHAMPION", _PodiumDelay);
+        }
+
+        private void _MoveDuel(float offset)
+        {
+            _Statics[_StaticAvatar1].X = _Avatar1Rect.X + offset;
+            _Statics[_StaticAvatar2].X = _Avatar2X + offset;
+            _Texts[_TextName1].X = _Name1X + offset;
+            _Texts[_TextName2].X = _Name2X + offset;
+            _Texts[_TextVersus].X = _VersusX + offset;
+            _Texts[_TextDuel].X = _DuelX + offset;
         }
 
         private void _UpdateTable()
@@ -538,12 +734,15 @@ namespace VocaluxeLib.PartyModes.RuleRoulette
             _Texts[_TextName2].Visible = showDuel;
             _Texts[_TextVersus].Visible = showDuel;
             _Texts[_TextDuel].Visible = showDuel;
+            _RuleCard.Visible = showRule;
+            _RuleCardIcon.Visible = showRule;
             _Texts[_TextRuleTitle].Visible = showRule;
             _Texts[_TextRuleDescription].Visible = showRule;
             _Texts[_TextRuleInfo].Visible = false;
             _Texts[_TextLastResult].Visible = !finished && _PartyMode.GameData.LastDuel != null && !showRule && !_Spinning;
 
             _Statics[_StaticAvatar1].MaxRect = _Avatar1Rect;
+            _MoveDuel(showRule ? _AreaCenterX - _DuelX : 0f);
             _Statics[_StaticAvatar1].Visible = showDuel || finished;
 
             if (showDuel)
@@ -558,6 +757,9 @@ namespace VocaluxeLib.PartyModes.RuleRoulette
             if (showRule)
             {
                 var key = CPartyModeRuleRoulette.GetRuleKey(duel.Rule);
+                var color = _GetSegmentColor(_PartyMode.GameData.Wheel.IndexOf(duel.Rule), _PartyMode.GameData.Wheel.Count);
+                _RuleCard.Color = new SColorF(color.R * 0.65f, color.G * 0.65f, color.B * 0.65f, 0.95f);
+                _RuleCardIcon.Texture = CBase.Themes.GetSkinTexture("Rule" + duel.Rule, PartyModeId);
                 _Texts[_TextRuleTitle].Text = key;
                 _Texts[_TextRuleDescription].Text = key + "_DESC";
                 if (duel.Rule == ERule.TargetScore)
@@ -594,7 +796,7 @@ namespace VocaluxeLib.PartyModes.RuleRoulette
                 var champion = _PartyMode.GetRanking()[0];
                 _Texts[_TextChampion].Text = _GetName(champion);
                 _Statics[_StaticAvatar1].Texture = CBase.Profiles.GetAvatar(champion.ProfileId);
-                _Statics[_StaticAvatar1].X = _WheelCenterX - _Avatar1Rect.W / 2;
+                _Statics[_StaticAvatar1].X = _AreaCenterX - _Avatar1Rect.W / 2;
                 _Statics[_StaticAvatar1].Y = _Avatar1Rect.Y + 80f;
             }
         }
@@ -607,9 +809,21 @@ namespace VocaluxeLib.PartyModes.RuleRoulette
         private void _UpdateAnimations()
         {
             var time = _AnimTimer.ElapsedMilliseconds;
-            var pop = time < _PopDuration ? 0.3f + 0.7f * _EaseOutBack(time / _PopDuration) : 1f;
+            var pop = time < _PopDuration ? 0.3f + 0.7f * CPartyEasing.EaseOutBack(time / _PopDuration) : 1f;
 
             _Texts[_TextLastResult].Font.Height = _LastResultHeight * (_ShowNewResult ? pop : 1f);
+
+            if (_RuleCard.Visible)
+            {
+                var width = _CardW * pop;
+                var height = _CardH * pop;
+                _RuleCard.MaxRect = new SRectF(_AreaCenterX - width / 2, _CardY + (_CardH - height) / 2, width, height, _RuleCard.Z);
+                var alpha = CPartyEasing.Progress(time, _PopDuration * 0.5f, _PopDuration * 0.5f);
+                _RuleCardIcon.Alpha = alpha;
+                _Texts[_TextRuleTitle].Alpha = alpha;
+                _Texts[_TextRuleDescription].Alpha = alpha;
+                _Texts[_TextRuleInfo].Alpha = alpha;
+            }
 
             if (_PartyMode.IsFinished)
             {

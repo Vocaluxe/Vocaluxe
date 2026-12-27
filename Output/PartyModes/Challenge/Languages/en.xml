@@ -30,6 +30,7 @@
   <string name="TR_SCREENMAIN_TABLE_SINGPOINTS">Sing Points</string>
   <string name="TR_SCREENMAIN_TABLE_GAMEPOINTS">Score</string>
   <string name="TR_SCREENMAIN_POPUP_REALLYEXIT">Do you really want to exit?</string>
+  <string name="TR_SCREENMAIN_VERSUS">vs.</string>
   <string name="TR_SCREENMAIN_NEXT_PLAYER">Player of next round:</string>
   <string name="TR_SCREENMAIN_FINISH">All rounds were sung! And the winner is...</string>
 </resources>
