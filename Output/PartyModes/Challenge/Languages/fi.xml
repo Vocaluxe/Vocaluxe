@@ -30,6 +30,7 @@
   <string name="TR_SCREENMAIN_TABLE_SINGPOINTS">Laulupisteet</string>
   <string name="TR_SCREENMAIN_TABLE_GAMEPOINTS">Pisteet</string>
   <string name="TR_SCREENMAIN_POPUP_REALLYEXIT">Haluatko varmasti poistua?</string>
+  <string name="TR_SCREENMAIN_VERSUS">vs.</string>
   <string name="TR_SCREENMAIN_NEXT_PLAYER">Seuraavan kierroksen pelaaja:</string>
   <string name="TR_SCREENMAIN_FINISH">Kierrokset on laulettu! Ja voittaja on...</string>
 </resources>
