@@ -496,14 +496,20 @@ namespace VocaluxeLib.Menu.SongMenu
 
             if (CBase.Songs.IsInCategory())
             {
-                SetSelectedSong(_SelectionNr < 0 ? 0 : _SelectionNr);
+                SetSelectedSong(_SelectionNr < 0 || _SelectionNr >= CBase.Songs.GetNumSongsVisible() ? 0 : _SelectionNr);
             }
             else
             {
-                SetSelectedCategory(_SelectionNr < 0 ? 0 : _SelectionNr);
+                SetSelectedCategory(_SelectionNr < 0 || _SelectionNr >= CBase.Songs.GetNumCategories() ? 0 : _SelectionNr);
             }
 
             _PreviewSelectedSong();
+            if (_PreviewNr < 0)
+            {
+                _UpdatePreview();
+                _UpdateExpandedRow();
+            }
+
             _UpdateListIfRequired();
         }
 

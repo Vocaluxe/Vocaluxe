@@ -427,6 +427,10 @@ namespace Vocaluxe.Screens
                                     _HandlePartySongSelection(_SongMenu.GetPreviewSongNr());
                                 }
                             }
+                            else if (_Sso.Selection.PartyMode && !_Sso.Selection.RandomOnly)
+                            {
+                                _HandlePartySongSelection(_SongMenu.GetPreviewSongNr());
+                            }
 
                             if (CSongs.NumSongsVisible > 0 && !_Sso.Selection.PartyMode)
                             {
@@ -931,10 +935,19 @@ namespace Vocaluxe.Screens
                     }
                 }
 
-                if (_SongMenu.GetPreviewSongNr() != -1 && !_Sso.Selection.PartyMode && _SongMenu.IsMouseOverSelectedSong(mouseEvent))
+                if (_SongMenu.GetPreviewSongNr() != -1 && _SongMenu.IsMouseOverSelectedSong(mouseEvent))
                 {
-                    _ToggleSongOptions(ESongOptionsView.Song);
-                    return true;
+                    if (!_Sso.Selection.PartyMode)
+                    {
+                        _ToggleSongOptions(ESongOptionsView.Song);
+                        return true;
+                    }
+
+                    if (!_Sso.Selection.RandomOnly)
+                    {
+                        _HandlePartySongSelection(_SongMenu.GetPreviewSongNr());
+                        return true;
+                    }
                 }
             }
 
@@ -969,7 +982,7 @@ namespace Vocaluxe.Screens
         {
             if (CSongs.IsInCategory)
             {
-                if (!_Sso.Selection.PartyMode)
+                if (!_Sso.Selection.PartyMode && _SongMenu.GetPreviewSongNr() != -1)
                 {
                     _ToggleSongOptions(ESongOptionsView.Song);
                 }
@@ -1180,7 +1193,8 @@ namespace Vocaluxe.Screens
             }
 
             _InfoSongId = song.Id;
-            var scores = CDataBase.LoadScore(song.Id, EGameMode.TR_GAMEMODE_NORMAL, EHighscoreStyle.TR_CONFIG_HIGHSCORE_LIST_BEST);
+            var gameMode = song.IsDuet ? EGameMode.TR_GAMEMODE_DUET : EGameMode.TR_GAMEMODE_NORMAL;
+            var scores = CDataBase.LoadScore(song.Id, gameMode, EHighscoreStyle.TR_CONFIG_HIGHSCORE_LIST_BEST);
             if (scores == null || scores.Count == 0)
             {
                 _Texts[_TextInfoHighscoreValue].Text = "-";
@@ -1384,6 +1398,7 @@ namespace Vocaluxe.Screens
             _Sso.Sorting.SongSorting = CSongs.Sorter.SongSorting;
 
             _SongMenu.Update(_Sso);
+            _SongMenu.OnHide();
             _SongMenu.OnShow();
 
             _ShowInfoText(CBase.Language.Translate("TR_SCREENSONG_SORTING").Replace("%s", CBase.Language.Translate(_Sso.Sorting.SongSorting.ToString())));
@@ -1420,6 +1435,7 @@ namespace Vocaluxe.Screens
             CConfig.Config.Game.Tabs = CSongs.Categorizer.Tabs;
             _Sso.Sorting.Tabs = CSongs.Categorizer.Tabs;
             _SongMenu.Update(_Sso);
+            _SongMenu.OnHide();
             _SongMenu.OnShow();
         }
 
@@ -1836,6 +1852,7 @@ namespace Vocaluxe.Screens
 
             CSongs.Sort(_Sso.Sorting.SongSorting, _Sso.Sorting.Tabs, _Sso.Sorting.IgnoreArticles, _Sso.Sorting.SearchString, _Sso.Sorting.DuetOptions,
                 _Sso.Sorting.FilterPlaylistId);
+            _SongMenu.OnHide();
             _SongMenu.OnShow();
         }
 
