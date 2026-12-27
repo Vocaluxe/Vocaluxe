@@ -26,6 +26,7 @@ namespace VocaluxeLib.PartyModes.RuleRoulette
     {
         public ERule Rule;
         public CStatic Highlight;
+        public CStatic Bar;
         public CText Name;
         public CText Description;
         public CText State;
@@ -59,6 +60,9 @@ namespace VocaluxeLib.PartyModes.RuleRoulette
         private const int _RowsPerColumn = 10;
         private const float _StateWidth = 190f;
         private const float _ArrowSpace = 6f;
+        private const float _PanelSpace = 8f;
+        private const float _PanelZ = 0.8f;
+        private const float _BarW = 6f;
 
         private readonly float[] _ColumnX = new float[] { 50f, 980f };
 
@@ -79,6 +83,15 @@ namespace VocaluxeLib.PartyModes.RuleRoulette
         {
             base.LoadTheme(xmlPath);
 
+            SColorF color;
+            var hasColor = CBase.Themes.GetColor("PartyModeColor", PartyModeId, out color);
+            foreach (var columnX in _ColumnX)
+            {
+                var rowRect = _Statics[_StaticRowHighlight].Rect;
+                _AddStatic(new CStatic(PartyModeId, string.Empty, CPartySettingsPanel.PanelColor,
+                    new SRectF(columnX, _FirstRowY - _PanelSpace, rowRect.W, (_RowsPerColumn - 1) * _RowStep + rowRect.H + 2 * _PanelSpace, _PanelZ)));
+            }
+
             _Rows = new List<CRuleRow>();
             var rules = Enum.GetValues(typeof(ERule)).Cast<ERule>().ToList();
             for (var i = 0; i < rules.Count; i++)
@@ -98,6 +111,12 @@ namespace VocaluxeLib.PartyModes.RuleRoulette
 
                 var highlight = _Statics[_StaticRowHighlight].Rect;
                 row.Highlight.MaxRect = new SRectF(x, y, highlight.W, highlight.H, highlight.Z);
+                row.Bar = new CStatic(PartyModeId, string.Empty, color, new SRectF(x, y, _BarW, highlight.H, highlight.Z - 0.05f));
+                if (hasColor)
+                {
+                    row.Highlight = new CStatic(PartyModeId, string.Empty, CPartySettingsPanel.GetActiveColor(color), row.Highlight.MaxRect);
+                }
+
                 row.Name.X = x + 16f;
                 row.Name.Y = y + 3f;
                 row.Description.X = x + 16f;
@@ -114,6 +133,7 @@ namespace VocaluxeLib.PartyModes.RuleRoulette
                 row.Description.Text = CPartyModeRuleRoulette.GetRuleKey(row.Rule) + "_DESC";
 
                 _AddStatic(row.Highlight);
+                _AddStatic(row.Bar);
                 _AddText(row.Name);
                 _AddText(row.Description);
                 _AddText(row.State);
@@ -330,6 +350,7 @@ namespace VocaluxeLib.PartyModes.RuleRoulette
             {
                 var row = _Rows[r];
                 row.Highlight.Visible = r == _SelectedRow && !_OnButtons;
+                row.Bar.Visible = row.Highlight.Visible;
                 var arrowColor = r == _SelectedRow && !_OnButtons ? _Statics[_StaticArrowRight].Color : _Statics[_StaticArrowLeft].Color;
                 row.ArrowLeft.Color = arrowColor;
                 row.ArrowRight.Color = arrowColor;

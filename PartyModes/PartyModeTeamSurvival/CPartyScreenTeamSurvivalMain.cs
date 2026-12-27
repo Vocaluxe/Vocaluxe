@@ -28,6 +28,7 @@ namespace VocaluxeLib.PartyModes.TeamSurvival
         public CStatic Active;
         public CStatic Box;
         public CStatic Avatar;
+        public CStatic Gray;
         public CText Name;
         public CStatic[] Hearts;
         public SRectF[] HeartRects;
@@ -37,7 +38,7 @@ namespace VocaluxeLib.PartyModes.TeamSurvival
     {
         protected override int _ScreenVersion
         {
-            get { return 1; }
+            get { return 2; }
         }
 
         private const string _TextPopupReallyExit = "TextPopupReallyExit";
@@ -71,20 +72,26 @@ namespace VocaluxeLib.PartyModes.TeamSurvival
         private const string _ParticleEffectChampion = "ParticleEffectChampion";
 
         private const float _CardFirstY = 265f;
-        private const float _CardStep = 76f;
+        private const float _CardAreaH = 635f;
+        private const float _CardMaxStep = 127f;
+        private const float _CardSpace = 9f;
+        private const float _StackedMinStep = 100f;
+        private const float _BigHeartSize = 44f;
+        private const float _BigNameScale = 1.35f;
         private const float _ActiveBorder = 4f;
         private const float _HeartSize = 32f;
         private const float _HeartSpace = 6f;
         private const float _LostHeartAlpha = 0.18f;
-        private const float _OutAlpha = 0.35f;
         private const float _SurvivorSize = 110f;
         private const float _SurvivorY = 470f;
         private const float _SurvivorSpace = 16f;
 
-        private const float _HeartLossDelay = 400f;
-        private const float _HeartLossDuration = 800f;
+        private const float _HeartLossDelay = 900f;
+        private const float _HeartLossDuration = 900f;
+        private const float _PodiumDelay = 2600f;
         private const float _ChampionPopDuration = 700f;
 
+        private readonly SColorF _OutColor = new SColorF(0.5f, 0.5f, 0.53f, 0.7f);
         private readonly float[] _CardX = new float[] { 60f, 1340f };
 
         private bool _ExitPopupVisible;
@@ -95,6 +102,8 @@ namespace VocaluxeLib.PartyModes.TeamSurvival
         private int _LostHeart;
         private bool _LosingCardOut;
         private float _ChampionHeight;
+        private float _CardNameHeight;
+        private CStatic[] _HeartHalves;
 
         public override void Init()
         {
@@ -134,6 +143,8 @@ namespace VocaluxeLib.PartyModes.TeamSurvival
                 _AddStatic(card.Active);
                 _AddStatic(card.Box);
                 _AddStatic(card.Avatar);
+                card.Gray = new CStatic(PartyModeId, string.Empty, new SColorF(0.4f, 0.4f, 0.43f, 0.6f), new SRectF());
+                _AddStatic(card.Gray);
                 _AddText(card.Name);
                 for (var h = 0; h < CPartyModeTeamSurvival.MaxHearts; h++)
                 {
@@ -162,10 +173,26 @@ namespace VocaluxeLib.PartyModes.TeamSurvival
             _Statics[_StaticDuelAvatar2].Aspect = EAspect.Crop;
 
             _ChampionHeight = _Texts[_TextChampion].Font.Height;
+            _CardNameHeight = _Texts[_TextCardName].Font.Height;
+
+            _HeartHalves = new CStatic[]
+            {
+                new CStatic(PartyModeId, "HeartLeft", _Statics[_StaticHeart].Color, new SRectF()), new CStatic(PartyModeId, "HeartRight", _Statics[_StaticHeart].Color, new SRectF())
+            };
+            foreach (var half in _HeartHalves)
+            {
+                half.Visible = false;
+                _AddStatic(half);
+            }
         }
 
         public override bool HandleInput(SKeyEvent keyEvent)
         {
+            if (_HandleOverlayInput(keyEvent))
+            {
+                return true;
+            }
+
             base.HandleInput(keyEvent);
 
             if (!keyEvent.KeyPressed)
@@ -188,6 +215,11 @@ namespace VocaluxeLib.PartyModes.TeamSurvival
 
         public override bool HandleMouse(SMouseEvent mouseEvent)
         {
+            if (_HandleOverlayMouse(mouseEvent))
+            {
+                return true;
+            }
+
             base.HandleMouse(mouseEvent);
 
             if (mouseEvent.LB && _IsMouseOverCurSelection(mouseEvent))
@@ -223,6 +255,11 @@ namespace VocaluxeLib.PartyModes.TeamSurvival
 
             _AnimTimer.Reset();
             _AnimTimer.Start();
+            foreach (var half in _HeartHalves)
+            {
+                half.Visible = false;
+            }
+
             _UpdateHeartLoss();
 
             var started = _PartyMode.GameData.NumDuelsPlayed > 0;
@@ -234,6 +271,7 @@ namespace VocaluxeLib.PartyModes.TeamSurvival
 
             if (_PartyMode.IsFinished)
             {
+                _ShowTeamPodium();
                 _SelectElement(_Buttons[_ButtonExit]);
             }
             else
@@ -244,6 +282,8 @@ namespace VocaluxeLib.PartyModes.TeamSurvival
 
         public override bool UpdateGame()
         {
+            _UpdateOverlays();
+
             _UpdateHeartLoss();
 
             if (_PartyMode.IsFinished)
@@ -293,7 +333,7 @@ namespace VocaluxeLib.PartyModes.TeamSurvival
 
             if (_Buttons[_ButtonNextRound].Selected && _Buttons[_ButtonNextRound].Visible)
             {
-                _PartyMode.Next();
+                _StartDuel();
             }
 
             if (_Buttons[_ButtonBack].Selected && _Buttons[_ButtonBack].Visible)
@@ -330,15 +370,13 @@ namespace VocaluxeLib.PartyModes.TeamSurvival
 
             if (_ExitPopupVisible)
             {
+                _LimitSelection(_Buttons[_ButtonPopupYes], _Buttons[_ButtonPopupNo]);
                 _SelectElement(_Buttons[_ButtonPopupNo]);
             }
-        }
-
-        private static float _EaseOutBack(float t)
-        {
-            const float c1 = 1.70158f;
-            const float c3 = c1 + 1f;
-            return 1f + c3 * (float)Math.Pow(t - 1f, 3) + c1 * (float)Math.Pow(t - 1f, 2);
+            else
+            {
+                _ClearSelectionLimit();
+            }
         }
 
         private static SColorF _WithAlpha(SColorF color, float alpha)
@@ -375,26 +413,31 @@ namespace VocaluxeLib.PartyModes.TeamSurvival
                     var card = _Cards[cardNr++];
                     card.Player = players[i];
 
+                    var step = Math.Min(_CardMaxStep, _CardAreaH / players.Count);
+                    var stacked = step >= _StackedMinStep;
                     var boxTemplate = _Statics[_StaticCardBox].Rect;
-                    var box = new SRectF(_CardX[team], _CardFirstY + i * _CardStep, boxTemplate.W, boxTemplate.H, boxTemplate.Z);
+                    var box = new SRectF(_CardX[team], _CardFirstY + i * step, boxTemplate.W, step - _CardSpace, boxTemplate.Z);
                     card.Box.MaxRect = box;
                     card.Active.MaxRect = new SRectF(box.X - _ActiveBorder, box.Y - _ActiveBorder, box.W + 2 * _ActiveBorder, box.H + 2 * _ActiveBorder,
                         _Statics[_StaticCardActive].Rect.Z);
 
-                    var avatarTemplate = _Statics[_StaticCardAvatar].Rect;
-                    card.Avatar.MaxRect = new SRectF(box.X + 6f, box.Y + (box.H - avatarTemplate.H) / 2, avatarTemplate.W, avatarTemplate.H, avatarTemplate.Z);
+                    var avatarSize = box.H - 12f;
+                    card.Avatar.MaxRect = new SRectF(box.X + 6f, box.Y + 6f, avatarSize, avatarSize, _Statics[_StaticCardAvatar].Rect.Z);
                     card.Avatar.Texture = CBase.Profiles.GetAvatar(card.Player.ProfileId);
+                    card.Gray.MaxRect = new SRectF(card.Avatar.X, card.Avatar.Y, avatarSize, avatarSize, card.Avatar.Z - 0.05f);
 
+                    var heartSize = stacked ? _BigHeartSize : _HeartSize;
                     card.Name.Text = CBase.Profiles.GetPlayerName(card.Player.ProfileId);
-                    card.Name.X = box.X + avatarTemplate.W + 18f;
-                    card.Name.Y = box.Y + (box.H - card.Name.H) / 2;
-                    card.Name.W = box.W - avatarTemplate.W - 30f - CPartyModeTeamSurvival.MaxHearts * (_HeartSize + _HeartSpace);
+                    card.Name.Font.Height = _CardNameHeight * (stacked ? _BigNameScale : 1f);
+                    card.Name.X = box.X + avatarSize + 20f;
+                    card.Name.Y = stacked ? box.Y + 8f : box.Y + (box.H - card.Name.Font.Height) / 2;
+                    card.Name.W = box.W - avatarSize - 44f - (stacked ? 0f : CPartyModeTeamSurvival.MaxHearts * (heartSize + _HeartSpace));
 
-                    var heartsX = box.X + box.W - 10f - card.Player.StartHearts * (_HeartSize + _HeartSpace);
+                    var heartsX = stacked ? card.Name.X : box.X + box.W - 10f - card.Player.StartHearts * (heartSize + _HeartSpace);
+                    var heartsY = stacked ? box.Y + box.H - heartSize - 10f : box.Y + (box.H - heartSize) / 2;
                     for (var h = 0; h < card.Hearts.Length; h++)
                     {
-                        card.HeartRects[h] = new SRectF(heartsX + h * (_HeartSize + _HeartSpace), box.Y + (box.H - _HeartSize) / 2, _HeartSize, _HeartSize,
-                            _Statics[_StaticHeart].Rect.Z);
+                        card.HeartRects[h] = new SRectF(heartsX + h * (heartSize + _HeartSpace), heartsY, heartSize, heartSize, _Statics[_StaticHeart].Rect.Z);
                         card.Hearts[h].MaxRect = card.HeartRects[h];
                     }
                 }
@@ -415,6 +458,7 @@ namespace VocaluxeLib.PartyModes.TeamSurvival
                 card.Box.Visible = visible;
                 card.Avatar.Visible = visible;
                 card.Name.Visible = visible;
+                card.Gray.Visible = visible;
                 card.Active.Visible = visible && duel != null && (duel.Players[0] == card.Player || duel.Players[1] == card.Player);
                 for (var h = 0; h < card.Hearts.Length; h++)
                 {
@@ -423,7 +467,7 @@ namespace VocaluxeLib.PartyModes.TeamSurvival
 
                 if (visible)
                 {
-                    _SetCardAlpha(card, card.Player.IsOut ? _OutAlpha : 1f);
+                    _SetCardOut(card, card.Player.IsOut ? 1f : 0f);
                     _SetHeartAlphas(card, card.Player.Hearts);
                 }
             }
@@ -436,11 +480,18 @@ namespace VocaluxeLib.PartyModes.TeamSurvival
             }
         }
 
-        private void _SetCardAlpha(CPlayerCard card, float alpha)
+        private void _SetCardOut(CPlayerCard card, float progress)
         {
-            card.Box.Color = _WithAlpha(_Statics[_StaticCardBox].Color, alpha);
-            card.Avatar.Color = _WithAlpha(_Statics[_StaticCardAvatar].Color, alpha);
-            card.Name.Color = _WithAlpha(_Texts[_TextCardName].Color, alpha);
+            card.Box.Color = _WithAlpha(_Statics[_StaticCardBox].Color, 1f - 0.4f * progress);
+            card.Avatar.Color = _Mix(_Statics[_StaticCardAvatar].Color, _OutColor, progress);
+            card.Name.Color = _Mix(_Texts[_TextCardName].Color, _OutColor, progress);
+            card.Gray.Alpha = progress;
+        }
+
+        private static SColorF _Mix(SColorF from, SColorF to, float progress)
+        {
+            return new SColorF(from.R + (to.R - from.R) * progress, from.G + (to.G - from.G) * progress, from.B + (to.B - from.B) * progress,
+                from.A + (to.A - from.A) * progress);
         }
 
         private void _SetHeartAlphas(CPlayerCard card, int hearts)
@@ -459,24 +510,74 @@ namespace VocaluxeLib.PartyModes.TeamSurvival
                 return;
             }
 
-            var progress = Math.Max(0f, Math.Min(1f, (_AnimTimer.ElapsedMilliseconds - _HeartLossDelay) / _HeartLossDuration));
+            var time = (float)_AnimTimer.ElapsedMilliseconds;
             var heart = _LosingCard.Hearts[_LostHeart];
             var rect = _LosingCard.HeartRects[_LostHeart];
-            var scale = 1f + progress;
-            var size = rect.W * scale;
-            heart.MaxRect = new SRectF(rect.X + (rect.W - size) / 2, rect.Y + (rect.H - size) / 2, size, size, rect.Z);
-            heart.Color = _WithAlpha(_Statics[_StaticHeart].Color, 1f - (1f - _LostHeartAlpha) * progress);
+            var color = _Statics[_StaticHeart].Color;
+            if (time < _HeartLossDelay)
+            {
+                var beat = 1f + 0.5f * CPartyEasing.EaseOut(time / _HeartLossDelay);
+                var shake = 4f * (float)Math.Sin(time / 18f) * time / _HeartLossDelay;
+                var size = rect.W * beat;
+                heart.MaxRect = new SRectF(rect.X + (rect.W - size) / 2 + shake, rect.Y + (rect.H - size) / 2, size, size, rect.Z);
+                heart.Color = color;
+                if (_LosingCardOut)
+                {
+                    _SetCardOut(_LosingCard, 0f);
+                }
+
+                return;
+            }
+
+            var progress = CPartyEasing.Progress(time, _HeartLossDelay, _HeartLossDuration);
+            heart.MaxRect = rect;
+            heart.Color = _WithAlpha(color, _LostHeartAlpha);
+            for (var i = 0; i < _HeartHalves.Length; i++)
+            {
+                var direction = i == 0 ? -1f : 1f;
+                var size = rect.W * 1.5f;
+                var x = rect.X + (rect.W - size) / 2 + direction * 34f * CPartyEasing.EaseOut(progress);
+                var y = rect.Y + (rect.H - size) / 2 + 80f * progress * progress;
+                _HeartHalves[i].Visible = progress < 1f;
+                _HeartHalves[i].MaxRect = new SRectF(x, y, size, size, rect.Z - 0.1f);
+                _HeartHalves[i].Rotation = (direction * 40f * progress + 360f) % 360f;
+                _HeartHalves[i].Color = _WithAlpha(color, 1f - progress * progress);
+            }
 
             if (_LosingCardOut)
             {
-                _SetCardAlpha(_LosingCard, 1f - (1f - _OutAlpha) * progress);
+                _SetCardOut(_LosingCard, progress);
             }
 
             if (progress >= 1f)
             {
-                heart.MaxRect = rect;
                 _LosingCard = null;
             }
+        }
+
+        private void _StartDuel()
+        {
+            var duel = _PartyMode.CurrentDuel;
+            var profileIds = new Guid[] { duel.Players[0].ProfileId, duel.Players[1].ProfileId };
+            _ShowDuelStage(profileIds, _Texts[_TextPass].Text, "TR_SCREENMAIN_VERSUS", _PartyMode.Next);
+        }
+
+        private void _ShowTeamPodium()
+        {
+            var places = new List<CPodiumPlace>();
+            for (var i = 0; i < CPartyModeTeamSurvival.TeamCount; i++)
+            {
+                var team = i == 0 ? _PartyMode.GameData.WinnerTeam : 1 - _PartyMode.GameData.WinnerTeam;
+                var place = new CPodiumPlace { Name = _GetTeamName(team) };
+                foreach (var player in _PartyMode.GetTeam(team))
+                {
+                    place.ProfileIds.Add(player.ProfileId);
+                }
+
+                places.Add(place);
+            }
+
+            _ShowPodium(places, "TR_SCREENMAIN_CHAMPION", _PodiumDelay);
         }
 
         private void _UpdateDuel()
@@ -546,7 +647,7 @@ namespace VocaluxeLib.PartyModes.TeamSurvival
             float scale;
             if (time < _ChampionPopDuration)
             {
-                scale = 0.3f + 0.7f * _EaseOutBack(time / _ChampionPopDuration);
+                scale = 0.3f + 0.7f * CPartyEasing.EaseOutBack(time / _ChampionPopDuration);
             }
             else
             {

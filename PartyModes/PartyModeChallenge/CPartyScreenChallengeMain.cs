@@ -18,6 +18,7 @@
 using System;
 using System.Collections.Generic;
 using System.Diagnostics;
+using System.Linq;
 using VocaluxeLib.Menu;
 
 namespace VocaluxeLib.PartyModes.Challenge
@@ -32,6 +33,7 @@ namespace VocaluxeLib.PartyModes.Challenge
         public CText GamePoints;
         public CStatic Avatar;
         public CStatic Highlight;
+        public CStatic Medal;
     }
 
     class CRoundsTableRow
@@ -48,7 +50,7 @@ namespace VocaluxeLib.PartyModes.Challenge
         // Version number for theme files. Increment it, if you've changed something on the theme files!
         protected override int _ScreenVersion
         {
-            get { return 2; }
+            get { return 3; }
         }
 
         private const string _TextPosition = "TextPosition";
@@ -81,11 +83,20 @@ namespace VocaluxeLib.PartyModes.Challenge
         private const string _StaticNextPlayer = "StaticNextPlayer";
         private const string _StaticTableAvatar = "StaticTableAvatar";
         private const string _StaticTableHighlight = "StaticTableHighlight";
+        private const string _StaticDuelPanel = "StaticDuelPanel";
 
         private const string _ParticleEffectWinner = "ParticleEffectWinner";
 
         private const float _WinnerPopDuration = 700f;
-        private const float _WinnerAvatarY = 885f;
+        private const float _PodiumDelay = 1200f;
+        private const float _DuelHeaderH = 65f;
+        private const float _DuelFooterH = 15f;
+        private const float _DuelGap = 16f;
+        private const float _DuelMaxAvatar = 380f;
+        private const float _VersusSize = 84f;
+        private const float _RowGap = 3f;
+        private const float _MedalH = 44f;
+        private const float _MedalW = 46f;
 
         private readonly Stopwatch _WinnerTimer = new Stopwatch();
         private float _WinnerTextHeight;
@@ -98,6 +109,8 @@ namespace VocaluxeLib.PartyModes.Challenge
 
         private List<CText> _NextPlayerTexts;
         private List<CStatic> _NextPlayerStatics;
+        private CStatic _VersusBadge;
+        private CText _VersusText;
 
         private SRectF _RoundsTableScrollArea;
         private SRectF _PlayerTableScrollArea;
@@ -121,7 +134,7 @@ namespace VocaluxeLib.PartyModes.Challenge
                 _ButtonNextRound, _ButtonBack, _ButtonExit, _ButtonPopupYes, _ButtonPopupNo, _ButtonPlayerScrollDown, _ButtonPlayerScrollUp, _ButtonRoundsScrollDown,
                 _ButtonRoundsScrollUp
             };
-            _ThemeStatics = new string[] { _StaticPopupBG, _StaticNextPlayer, _StaticTableAvatar, _StaticTableHighlight };
+            _ThemeStatics = new string[] { _StaticPopupBG, _StaticNextPlayer, _StaticTableAvatar, _StaticTableHighlight, _StaticDuelPanel };
             _ThemeParticleEffects = new string[] { _ParticleEffectWinner };
         }
 
@@ -143,6 +156,12 @@ namespace VocaluxeLib.PartyModes.Challenge
                 _NextPlayerStatics[_NextPlayerStatics.Count - 1].Aspect = EAspect.Crop;
             }
 
+            var versusZ = _Texts[_TextNextPlayer].Z;
+            _VersusBadge = new CStatic(PartyModeId, "PartyCircle", new SColorF(1f, 0.76f, 0.1f, 1f), new SRectF(0f, 0f, _VersusSize, _VersusSize, versusZ));
+            _VersusText = new CText(0f, 0f, versusZ - 0.1f, _VersusSize / 2, _VersusSize - 12f, EAlignment.Center, EStyle.Bold, "Normal", new SColorF(0.05f, 0.04f, 0.14f, 1f), "TR_SCREENMAIN_VERSUS", PartyModeId);
+            _AddStatic(_VersusBadge);
+            _AddText(_VersusText);
+
             _Statics[_StaticNextPlayer].Visible = false;
             _Statics[_StaticTableAvatar].Visible = false;
             _Statics[_StaticTableHighlight].Visible = false;
@@ -152,6 +171,11 @@ namespace VocaluxeLib.PartyModes.Challenge
 
         public override bool HandleInput(SKeyEvent keyEvent)
         {
+            if (_HandleOverlayInput(keyEvent))
+            {
+                return true;
+            }
+
             base.HandleInput(keyEvent);
 
             if (keyEvent.KeyPressed) { }
@@ -184,7 +208,7 @@ namespace VocaluxeLib.PartyModes.Challenge
                         {
                             if (_Buttons[_ButtonNextRound].Selected)
                             {
-                                _PartyMode.Next();
+                                _StartRound();
                             }
 
                             if (_Buttons[_ButtonBack].Selected && _PartyMode.GameData.CurrentRoundNr == 1)
@@ -239,6 +263,11 @@ namespace VocaluxeLib.PartyModes.Challenge
 
         public override bool HandleMouse(SMouseEvent mouseEvent)
         {
+            if (_HandleOverlayMouse(mouseEvent))
+            {
+                return true;
+            }
+
             base.HandleMouse(mouseEvent);
 
             if (mouseEvent.LB && _IsMouseOverCurSelection(mouseEvent))
@@ -247,7 +276,7 @@ namespace VocaluxeLib.PartyModes.Challenge
                 {
                     if (_Buttons[_ButtonNextRound].Selected)
                     {
-                        _PartyMode.Next();
+                        _StartRound();
                     }
 
                     if (_Buttons[_ButtonBack].Selected && _PartyMode.GameData.CurrentRoundNr == 1)
@@ -376,6 +405,7 @@ namespace VocaluxeLib.PartyModes.Challenge
                 _Texts[_TextFinishPlayerWin].Text = _GetPlayerWinString();
                 _SelectElement(_Buttons[_ButtonExit]);
                 _ShowWinnerAvatars();
+                _ShowResultPodium();
             }
 
             _ParticleEffects[_ParticleEffectWinner].Visible = _Texts[_TextFinishPlayerWin].Visible;
@@ -387,6 +417,8 @@ namespace VocaluxeLib.PartyModes.Challenge
 
         public override bool UpdateGame()
         {
+            _UpdateOverlays();
+
             if (_Texts[_TextFinishPlayerWin].Visible)
             {
                 _UpdateWinnerAnimation();
@@ -395,20 +427,13 @@ namespace VocaluxeLib.PartyModes.Challenge
             return true;
         }
 
-        private static float _EaseOutBack(float t)
-        {
-            const float c1 = 1.70158f;
-            const float c3 = c1 + 1f;
-            return 1f + c3 * (float)Math.Pow(t - 1f, 3) + c1 * (float)Math.Pow(t - 1f, 2);
-        }
-
         private void _UpdateWinnerAnimation()
         {
             var time = _WinnerTimer.ElapsedMilliseconds;
             float scale;
             if (time < _WinnerPopDuration)
             {
-                scale = 0.3f + 0.7f * _EaseOutBack(time / _WinnerPopDuration);
+                scale = 0.3f + 0.7f * CPartyEasing.EaseOutBack(time / _WinnerPopDuration);
             }
             else
             {
@@ -429,24 +454,40 @@ namespace VocaluxeLib.PartyModes.Challenge
                 }
             }
 
-            const float gap = 20f;
-            var size = _Statics[_StaticNextPlayer].Rect.W;
-            var x = (CBase.Settings.GetRenderW() - winners.Count * size - (winners.Count - 1) * gap) / 2;
-            for (var i = 0; i < _NextPlayerStatics.Count; i++)
+            _LayoutPlayers(winners.Count);
+            for (var i = 0; i < winners.Count; i++)
             {
-                var visible = i < winners.Count;
-                _NextPlayerStatics[i].Visible = visible;
-                _NextPlayerTexts[i].Visible = false;
-                if (!visible)
-                {
-                    continue;
-                }
-
                 _NextPlayerStatics[i].Texture = CBase.Profiles.GetAvatar(winners[i]);
-                _NextPlayerStatics[i].X = x;
-                _NextPlayerStatics[i].Y = _WinnerAvatarY;
-                x += size + gap;
+                _NextPlayerTexts[i].Visible = false;
             }
+
+            _VersusBadge.Visible = false;
+            _VersusText.Visible = false;
+        }
+
+        private void _StartRound()
+        {
+            var players = _PartyMode.GameData.Rounds[_PartyMode.GameData.CurrentRoundNr - 1].Players;
+            var profileIds = players.Take(_PartyMode.GameData.NumPlayerAtOnce).Select(player => _PartyMode.GameData.ProfileIds[player]).ToList();
+            var title = _PartyMode.GameData.CurrentRoundNr + " / " + _PartyMode.GameData.Rounds.Count;
+            _ShowDuelStage(profileIds, title, "TR_SCREENMAIN_VERSUS", _PartyMode.Next);
+        }
+
+        private void _ShowResultPodium()
+        {
+            var places = new List<CPodiumPlace>();
+            foreach (var group in _PartyMode.GameData.ResultTable.GroupBy(row => row.Position).OrderBy(group => group.Key))
+            {
+                var place = new CPodiumPlace
+                {
+                    Name = string.Join(", ", group.Select(row => CBase.Profiles.GetPlayerName(row.PlayerId))),
+                    Info = group.First().NumGamePoints.ToString()
+                };
+                place.ProfileIds.AddRange(group.Select(row => row.PlayerId));
+                places.Add(place);
+            }
+
+            _ShowPodium(places, "TR_SCREENMAIN_FINISH", _PodiumDelay);
         }
 
         private void _EndParty()
@@ -465,35 +506,68 @@ namespace VocaluxeLib.PartyModes.Challenge
 
             if (_ExitPopupVisible)
             {
+                _LimitSelection(_Buttons[_ButtonPopupYes], _Buttons[_ButtonPopupNo]);
                 _SelectElement(_Buttons[_ButtonPopupNo]);
+            }
+            else
+            {
+                _ClearSelectionLimit();
             }
         }
 
         private void _UpdateNextPlayerPositions()
         {
-            var x = (float)CBase.Settings.GetRenderW() / 2 -
-                    (_PartyMode.GameData.NumPlayerAtOnce * _Statics[_StaticNextPlayer].Rect.W + (_PartyMode.GameData.NumPlayerAtOnce - 1) * 15) / 2;
-            const float staticY = 885;
-            const float textY = 825;
-            for (var i = 0; i < _PartyMode.GameData.NumPlayerAtOnce; i++)
-            {
-                //static
-                _NextPlayerStatics[i].X = x;
-                _NextPlayerStatics[i].Y = staticY;
-                _NextPlayerStatics[i].Visible = true;
-                //text
-                _NextPlayerTexts[i].X = x + _Statics[_StaticNextPlayer].Rect.W / 2;
-                _NextPlayerTexts[i].Y = textY;
-                _NextPlayerTexts[i].Visible = true;
+            _LayoutPlayers(_PartyMode.GameData.NumPlayerAtOnce);
+        }
 
-                x += _Statics[_StaticNextPlayer].Rect.W + 15;
+        private void _LayoutPlayers(int count)
+        {
+            var panel = _Statics[_StaticDuelPanel].Rect;
+            var top = panel.Y + _DuelHeaderH;
+            var areaH = panel.H - _DuelHeaderH - _DuelFooterH;
+            var nameH = _Texts[_TextNextPlayer].Font.Height + _DuelGap;
+            var versus = count == 2;
+            var columns = 1;
+            var size = 0f;
+            for (var c = 1; c <= (versus ? 1 : count); c++)
+            {
+                var r = (int)Math.Ceiling((double)count / c);
+                var s = Math.Min(panel.W / c - _DuelGap, (areaH - (versus ? _VersusSize : 0f)) / r - nameH);
+                if (s > size)
+                {
+                    size = s;
+                    columns = c;
+                }
             }
 
-            for (var i = _PartyMode.GameData.NumPlayerAtOnce; i < _PartyMode.MaxPlayers; i++)
+            size = Math.Min(size, _DuelMaxAvatar);
+            var rows = (int)Math.Ceiling((double)count / columns);
+            var rowH = size + nameH + (versus ? _VersusSize : 0f);
+            var y = top + (areaH - rows * rowH + (versus ? _VersusSize : 0f)) / 2;
+            for (var i = 0; i < _NextPlayerStatics.Count; i++)
             {
-                _NextPlayerStatics[i].Visible = false;
-                _NextPlayerTexts[i].Visible = false;
+                _NextPlayerStatics[i].Visible = i < count;
+                _NextPlayerTexts[i].Visible = i < count;
+                if (i >= count)
+                {
+                    continue;
+                }
+
+                var row = i / columns;
+                var inRow = Math.Min(columns, count - row * columns);
+                var centerX = panel.X + panel.W / 2 + (i % columns - (inRow - 1) / 2f) * (size + _DuelGap);
+                _NextPlayerStatics[i].MaxRect = new SRectF(centerX - size / 2, y + row * rowH, size, size, _Statics[_StaticNextPlayer].Z);
+                _NextPlayerTexts[i].X = centerX;
+                _NextPlayerTexts[i].Y = y + row * rowH + size + 2f;
+                _NextPlayerTexts[i].W = columns == 1 ? panel.W - 2 * _DuelGap : size;
             }
+
+            _VersusBadge.Visible = versus;
+            _VersusText.Visible = versus;
+            _VersusBadge.X = panel.X + (panel.W - _VersusSize) / 2;
+            _VersusBadge.Y = y + size + nameH;
+            _VersusText.X = panel.X + panel.W / 2;
+            _VersusText.Y = _VersusBadge.Y + (_VersusSize - _VersusText.Font.Height) / 2;
         }
 
         private void _UpdateNextPlayerContents()
@@ -592,12 +666,12 @@ namespace VocaluxeLib.PartyModes.Challenge
                         numPlayerInThisRow = _PartyMode.GameData.NumPlayerAtOnce - row * numPlayerInOneRow;
                     }
 
+                    var columnW = (CBase.Settings.GetRenderW() - numberX - 50) / numPlayerInThisRow;
                     for (var column = row * numPlayerInOneRow; column < num; column++)
                     {
                         //Player
-                        var x = numberX + 15 + (CBase.Settings.GetRenderW() - _Texts[_TextRoundNumber].X - 20) / numPlayerInThisRow * (column - row * numPlayerInOneRow) +
-                                (CBase.Settings.GetRenderW() - _Texts[_TextRoundNumber].X - 20) / numPlayerInThisRow / 2;
-                        var maxw = (CBase.Settings.GetRenderW() - _Texts[_TextRoundNumber].X - 20) / numPlayerInThisRow / 2 - 5;
+                        var x = numberX + 20 + columnW * (column - row * numPlayerInOneRow + 0.5f);
+                        var maxw = columnW - 10;
                         roundRow.TextPlayer[column].X = x;
                         roundRow.TextPlayer[column].Y = numberY;
                         roundRow.TextPlayer[column].W = maxw;
@@ -688,7 +762,7 @@ namespace VocaluxeLib.PartyModes.Challenge
             _PlayerTableScrollArea = new SRectF { X = _Texts[_TextPosition].X, Y = _Texts[_TextPosition].Y, W = _Texts[_TextGamePoints].X - _Texts[_TextPosition].X };
 
             _PlayerTable = new List<STableRow>();
-            var delta = _Texts[_TextPosition].Rect.H * 1.2f;
+            var delta = _Statics[_StaticTableHighlight].Rect.H + _RowGap;
 
             float h = 0;
 
@@ -723,6 +797,10 @@ namespace VocaluxeLib.PartyModes.Challenge
                 row.Highlight.Y = row.Name.Y + (row.Name.H - row.Highlight.H) / 2;
                 row.Highlight.Visible = false;
                 _AddStatic(row.Highlight);
+
+                row.Medal = new CStatic(PartyModeId, string.Empty, new SColorF(1f, 1f, 1f, 1f),
+                    new SRectF(row.Pos.X - _MedalW + 6f, row.Name.Y + (row.Name.H - _MedalH) / 2, _MedalW, _MedalH, row.Avatar.Z)) { Visible = false };
+                _AddStatic(row.Medal);
 
                 row.Pos.Visible = false;
                 row.Name.Visible = false;
@@ -772,6 +850,12 @@ namespace VocaluxeLib.PartyModes.Challenge
                     row.Avatar.Texture = CBase.Profiles.GetAvatar(_PartyMode.GameData.ResultTable[i + _PlayerTableOffset].PlayerId);
                     row.Avatar.Visible = true;
                     row.Highlight.Visible = position == 1;
+                    row.Medal.Visible = position <= _RankColors.Length && _PartyMode.GameData.ResultTable[i + _PlayerTableOffset].NumPlayed > 0;
+                    row.Pos.Visible = !row.Medal.Visible;
+                    if (row.Medal.Visible)
+                    {
+                        row.Medal.Texture = CBase.Themes.GetSkinTexture("PartyMedal" + position, PartyModeId);
+                    }
 
                     SColorF rankColor;
                     var color = _Texts[_TextPlayerName].Color;
@@ -793,6 +877,7 @@ namespace VocaluxeLib.PartyModes.Challenge
                     row.GamePoints.Visible = false;
                     row.Avatar.Visible = false;
                     row.Highlight.Visible = false;
+                    row.Medal.Visible = false;
                 }
             }
 

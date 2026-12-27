@@ -95,10 +95,20 @@ namespace VocaluxeLib.PartyModes.TicTacToe
         private EStatus _Status;
 
         private const float _FieldWonDuration = 700f;
+        private const float _LineDelay = 900f;
+        private const float _LineDuration = 600f;
+        private const float _LineThickness = 18f;
+        private const float _LineOverhang = 0.35f;
+        private const float _MarkerScale = 0.8f;
+        private const float _DimmedAlpha = 0.35f;
+        private const float _PodiumDelay = 2800f;
+        private readonly SColorF _WonFieldColor = new SColorF(0.55f, 0.55f, 0.55f, 1f);
         private readonly Stopwatch _AnimTimer = new Stopwatch();
         private readonly List<SRectF> _FieldRects = new List<SRectF>();
         private int _AnimatedField = -1;
         private int _WinningLine = -1;
+        private readonly List<CStatic> _Markers = new List<CStatic>();
+        private CStatic _Line;
 
         public override void Init()
         {
@@ -127,6 +137,7 @@ namespace VocaluxeLib.PartyModes.TicTacToe
 
             _Fields = new List<CButton>();
             _CreateFields();
+            _CreateMarkers();
             _Buttons[_ButtonField].Visible = false;
 
             _Statics[_StaticAvatarT1].Aspect = EAspect.Crop;
@@ -135,6 +146,11 @@ namespace VocaluxeLib.PartyModes.TicTacToe
 
         public override bool HandleInput(SKeyEvent keyEvent)
         {
+            if (_HandleOverlayInput(keyEvent))
+            {
+                return true;
+            }
+
             base.HandleInput(keyEvent);
 
             if (keyEvent.KeyPressed) { }
@@ -267,6 +283,11 @@ namespace VocaluxeLib.PartyModes.TicTacToe
 
         public override bool HandleMouse(SMouseEvent mouseEvent)
         {
+            if (_HandleOverlayMouse(mouseEvent))
+            {
+                return true;
+            }
+
             base.HandleMouse(mouseEvent);
 
             if (mouseEvent.LB && _IsMouseOverCurSelection(mouseEvent))
@@ -432,6 +453,7 @@ namespace VocaluxeLib.PartyModes.TicTacToe
 
             var winner = _GetWinner();
             _WinningLine = winner > 0 ? _GetWinningLine() : -1;
+            _Line.Visible = false;
             _SetJokerLabelsVisible(false);
             if (_PartyMode.GameData.CurrentRoundNr <= _PartyMode.GameData.NumFields && winner == 0)
             {
@@ -482,10 +504,17 @@ namespace VocaluxeLib.PartyModes.TicTacToe
             }
 
             _ShowPopup(false);
+
+            if (winner > 0)
+            {
+                _ShowTeamPodium(winner);
+            }
         }
 
         public override bool UpdateGame()
         {
+            _UpdateOverlays();
+
             _UpdateFieldAnimations();
 
             if (!_Equalizers[_EqualizerTeam[0]].Visible)
@@ -502,13 +531,6 @@ namespace VocaluxeLib.PartyModes.TicTacToe
             return true;
         }
 
-        private static float _EaseOutBack(float t)
-        {
-            const float c1 = 1.70158f;
-            const float c3 = c1 + 1f;
-            return 1f + c3 * (float)Math.Pow(t - 1f, 3) + c1 * (float)Math.Pow(t - 1f, 2);
-        }
-
         private void _SetFieldScale(int field, float scale)
         {
             var rect = _FieldRects[field];
@@ -518,6 +540,7 @@ namespace VocaluxeLib.PartyModes.TicTacToe
             _Fields[field].Y = rect.Y + (rect.H - h) / 2;
             _Fields[field].W = w;
             _Fields[field].H = h;
+            _UpdateMarkerRect(field);
         }
 
         private void _UpdateFieldAnimations()
@@ -527,12 +550,12 @@ namespace VocaluxeLib.PartyModes.TicTacToe
             if (_AnimatedField >= 0 && _AnimatedField < _FieldRects.Count)
             {
                 var progress = Math.Min(1f, time / _FieldWonDuration);
-                _SetFieldScale(_AnimatedField, 1.25f - 0.25f * _EaseOutBack(progress));
+                _SetFieldScale(_AnimatedField, 1.25f - 0.25f * CPartyEasing.EaseOutBack(progress));
 
-                var teamColor = CBase.Themes.GetPlayerColor(_PartyMode.GameData.Rounds[_AnimatedField].Winner);
-                var color = new SColorF(1f + (teamColor.R - 1f) * progress, 1f + (teamColor.G - 1f) * progress, 1f + (teamColor.B - 1f) * progress, teamColor.A);
+                var color = new SColorF(1f + (_WonFieldColor.R - 1f) * progress, 1f + (_WonFieldColor.G - 1f) * progress, 1f + (_WonFieldColor.B - 1f) * progress, 1f);
                 _Fields[_AnimatedField].Color = color;
                 _Fields[_AnimatedField].SelColor = color;
+                _Markers[_AnimatedField].Alpha = progress;
 
                 if (progress >= 1f)
                 {
@@ -553,6 +576,79 @@ namespace VocaluxeLib.PartyModes.TicTacToe
             {
                 _SetFieldScale(_Possibilities[_WinningLine, c], pulse);
             }
+
+            _UpdateWinningLine(CPartyEasing.EaseOut(CPartyEasing.Progress(time, _LineDelay, _LineDuration)));
+        }
+
+        private void _UpdateWinningLine(float progress)
+        {
+            _Line.Visible = progress > 0f;
+            if (!_Line.Visible)
+            {
+                return;
+            }
+
+            var first = _FieldRects[_Possibilities[_WinningLine, 0]];
+            var last = _FieldRects[_Possibilities[_WinningLine, _Possibilities.GetLength(1) - 1]];
+            var dx = last.X - first.X;
+            var dy = last.Y - first.Y;
+            var distance = (float)Math.Sqrt(dx * dx + dy * dy);
+            var overhang = _FieldSize * _LineOverhang;
+            var length = (distance + 2 * overhang) * progress;
+            var center = length / 2 - overhang;
+            var centerX = first.X + first.W / 2 + dx / distance * center;
+            var centerY = first.Y + first.H / 2 + dy / distance * center;
+            _Line.MaxRect = new SRectF(centerX - length / 2, centerY - _LineThickness / 2, length, _LineThickness, first.Z - 0.4f);
+            _Line.Rotation = (float)(Math.Atan2(dy, dx) * 180 / Math.PI + 360) % 360;
+        }
+
+        private void _CreateMarkers()
+        {
+            _Markers.Clear();
+            foreach (var field in _Fields)
+            {
+                var marker = new CStatic(PartyModeId, "FieldX", new SColorF(1f, 1f, 1f, 1f), field.Rect) { Visible = false };
+                _AddStatic(marker);
+                _Markers.Add(marker);
+            }
+
+            _Line = new CStatic(PartyModeId, string.Empty, new SColorF(1f, 0.8f, 0f, 1f), new SRectF()) { Visible = false };
+            _AddStatic(_Line);
+        }
+
+        private void _UpdateMarkerRect(int field)
+        {
+            var rect = _Fields[field].Rect;
+            var size = rect.W * _MarkerScale;
+            _Markers[field].MaxRect = new SRectF(rect.X + (rect.W - size) / 2, rect.Y + (rect.H - size) / 2, size, size, rect.Z - 0.2f);
+        }
+
+        private void _UpdateMarker(int field, int winner)
+        {
+            _Markers[field].Visible = winner > 0;
+            if (winner <= 0)
+            {
+                return;
+            }
+
+            var color = CBase.Themes.GetPlayerColor(winner);
+            _Markers[field].Texture = CBase.Themes.GetSkinTexture(winner == 1 ? "FieldX" : "FieldO", PartyModeId);
+            _Markers[field].Color = new SColorF(color.R, color.G, color.B, 1f);
+            _Markers[field].Alpha = 1f;
+            _UpdateMarkerRect(field);
+        }
+
+        private void _ShowTeamPodium(int winner)
+        {
+            var places = new List<CPodiumPlace> { _CreateTeamPlace(winner), _CreateTeamPlace(3 - winner) };
+            _ShowPodium(places, "TR_SCREENMAIN_WINNER", _PodiumDelay);
+        }
+
+        private CPodiumPlace _CreateTeamPlace(int team)
+        {
+            var place = new CPodiumPlace { Name = CBase.Language.Translate("TR_TEAM", PartyModeId) + " " + team };
+            place.ProfileIds.AddRange(team == 1 ? _PartyMode.GameData.ProfileIdsTeam1 : _PartyMode.GameData.ProfileIdsTeam2);
+            return place;
         }
 
         private void _DimFieldsOutsideWinningLine()
@@ -571,8 +667,9 @@ namespace VocaluxeLib.PartyModes.TicTacToe
                 }
 
                 var color = _Fields[i].Color;
-                _Fields[i].Color = new SColorF(color.R, color.G, color.B, color.A * 0.35f);
+                _Fields[i].Color = new SColorF(color.R, color.G, color.B, color.A * _DimmedAlpha);
                 _Fields[i].SelColor = _Fields[i].Color;
+                _Markers[i].Alpha = _DimmedAlpha;
             }
         }
 
@@ -642,6 +739,11 @@ namespace VocaluxeLib.PartyModes.TicTacToe
 
         private void _UpdateFieldContents()
         {
+            for (var i = 0; i < _Markers.Count; i++)
+            {
+                _Markers[i].Visible = false;
+            }
+
             for (var i = 0; i < _PartyMode.GameData.Rounds.Count; i++)
             {
                 _Fields[i].Selectable = true;
@@ -652,8 +754,9 @@ namespace VocaluxeLib.PartyModes.TicTacToe
                 {
                     _Fields[i].Selectable = false;
                     _Fields[i].Texture = CBase.Songs.GetSongById(_PartyMode.GameData.Rounds[i].SongIds[0]).CoverTextureBig;
-                    _Fields[i].Color = CBase.Themes.GetPlayerColor(_PartyMode.GameData.Rounds[i].Winner);
-                    _Fields[i].SelColor = CBase.Themes.GetPlayerColor(_PartyMode.GameData.Rounds[i].Winner);
+                    _Fields[i].Color = _WonFieldColor;
+                    _Fields[i].SelColor = _WonFieldColor;
+                    _UpdateMarker(i, _PartyMode.GameData.Rounds[i].Winner);
                 }
 
                 if (_Status == EStatus.FieldSelected && _PartyMode.GameData.FieldNr == i)
@@ -662,6 +765,7 @@ namespace VocaluxeLib.PartyModes.TicTacToe
                     _Fields[i].Color = new SColorF(1, 1, 1, 1);
                     _Fields[i].SelColor = new SColorF(1, 1, 1, 1);
                     _Fields[i].Selectable = false;
+                    _Markers[i].Visible = false;
                 }
 
                 if (_Status == EStatus.JokerRetry && _PartyMode.GameData.Rounds[i].Finished)
@@ -887,7 +991,9 @@ namespace VocaluxeLib.PartyModes.TicTacToe
 
         private void _NextRound()
         {
-            _PartyMode.Next();
+            var round = _PartyMode.GameData.Rounds[_PartyMode.GameData.FieldNr];
+            var profileIds = new Guid[] { _PartyMode.GameData.ProfileIdsTeam1[round.SingerTeam1], _PartyMode.GameData.ProfileIdsTeam2[round.SingerTeam2] };
+            _ShowDuelStage(profileIds, "TR_SCREENMAIN_TITLE", "TR_SCREENMAIN_VERSUS", _PartyMode.Next);
         }
 
         private void _EndParty()
@@ -906,7 +1012,12 @@ namespace VocaluxeLib.PartyModes.TicTacToe
 
             if (_ExitPopupVisible)
             {
+                _LimitSelection(_Buttons[_ButtonPopupYes], _Buttons[_ButtonPopupNo]);
                 _SelectElement(_Buttons[_ButtonPopupNo]);
+            }
+            else
+            {
+                _ClearSelectionLimit();
             }
         }
 

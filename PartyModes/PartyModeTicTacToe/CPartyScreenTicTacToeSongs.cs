@@ -16,6 +16,7 @@
 #endregion
 
 using VocaluxeLib.Menu;
+using VocaluxeLib.Songs;
 
 namespace VocaluxeLib.PartyModes.TicTacToe
 {
@@ -68,6 +69,11 @@ namespace VocaluxeLib.PartyModes.TicTacToe
             base._SetAllowedOptions();
 
             AllowedSongModes = new EGameMode[] { EGameMode.TR_GAMEMODE_NORMAL, EGameMode.TR_GAMEMODE_SHORTSONG, EGameMode.TR_GAMEMODE_MEDLEY };
+        }
+
+        protected override bool _IsSongUsable(CSong song)
+        {
+            return song.IsGameModeAvailable(SongMode);
         }
 
         private void _SaveConfig()

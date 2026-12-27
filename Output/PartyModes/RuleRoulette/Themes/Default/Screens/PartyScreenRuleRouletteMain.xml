@@ -2,7 +2,7 @@
 <Screen>
   <Informations>
     <ScreenName>PartyScreenRuleRouletteMain</ScreenName>
-    <ScreenVersion>1</ScreenVersion>
+    <ScreenVersion>2</ScreenVersion>
   </Informations>
   <Backgrounds>
     <Background Name="Background1">
@@ -115,10 +115,10 @@
       <Skin />
       <Color Name="Visible" />
       <Rect>
-        <X>1070</X>
-        <Y>320</Y>
-        <W>140</W>
-        <H>140</H>
+        <X>1335</X>
+        <Y>240</Y>
+        <W>170</W>
+        <H>170</H>
         <Z>0.4</Z>
       </Rect>
     </Static>
@@ -126,10 +126,10 @@
       <Skin />
       <Color Name="Visible" />
       <Rect>
-        <X>1270</X>
-        <Y>320</Y>
-        <W>140</W>
-        <H>140</H>
+        <X>1615</X>
+        <Y>240</Y>
+        <W>170</W>
+        <H>170</H>
         <Z>0.4</Z>
       </Rect>
     </Static>
@@ -266,7 +266,7 @@
       <X>0</X>
       <Y>0</Y>
       <Z>0</Z>
-      <H>24</H>
+      <H>28</H>
       <MaxW>186</MaxW>
       <Color Name="TextColor" />
       <SelColor Name="TextSelColor" />
@@ -280,7 +280,7 @@
       <X>0</X>
       <Y>0</Y>
       <Z>0</Z>
-      <H>24</H>
+      <H>28</H>
       <MaxW>186</MaxW>
       <Color>
         <R>1</R>
@@ -296,10 +296,10 @@
       <Text />
     </Text>
     <Text Name="TextDuel">
-      <X>1240</X>
-      <Y>275</Y>
+      <X>1560</X>
+      <Y>192</Y>
       <Z>0</Z>
-      <H>30</H>
+      <H>32</H>
       <MaxW>500</MaxW>
       <Color>
         <R>0.75</R>
@@ -315,11 +315,11 @@
       <Text />
     </Text>
     <Text Name="TextName1">
-      <X>1140</X>
-      <Y>470</Y>
+      <X>1420</X>
+      <Y>422</Y>
       <Z>0</Z>
-      <H>32</H>
-      <MaxW>190</MaxW>
+      <H>36</H>
+      <MaxW>260</MaxW>
       <Color Name="TextColor" />
       <SelColor Name="TextSelColor" />
       <Align>Center</Align>
@@ -329,11 +329,11 @@
       <Text />
     </Text>
     <Text Name="TextName2">
-      <X>1340</X>
-      <Y>470</Y>
+      <X>1700</X>
+      <Y>422</Y>
       <Z>0</Z>
-      <H>32</H>
-      <MaxW>190</MaxW>
+      <H>36</H>
+      <MaxW>260</MaxW>
       <Color Name="TextColor" />
       <SelColor Name="TextSelColor" />
       <Align>Center</Align>
@@ -343,10 +343,10 @@
       <Text />
     </Text>
     <Text Name="TextVersus">
-      <X>1240</X>
-      <Y>372</Y>
+      <X>1560</X>
+      <Y>302</Y>
       <Z>0</Z>
-      <H>32</H>
+      <H>40</H>
       <MaxW>0</MaxW>
       <Color>
         <R>1</R>
@@ -363,10 +363,10 @@
     </Text>
     <Text Name="TextRuleTitle">
       <X>1240</X>
-      <Y>528</Y>
+      <Y>668</Y>
       <Z>0</Z>
-      <H>44</H>
-      <MaxW>640</MaxW>
+      <H>64</H>
+      <MaxW>1100</MaxW>
       <Color>
         <R>1</R>
         <G>0.8</G>
@@ -382,10 +382,10 @@
     </Text>
     <Text Name="TextRuleDescription">
       <X>1240</X>
-      <Y>584</Y>
+      <Y>752</Y>
       <Z>0</Z>
-      <H>28</H>
-      <MaxW>720</MaxW>
+      <H>34</H>
+      <MaxW>1160</MaxW>
       <Color Name="TextColor" />
       <SelColor Name="TextSelColor" />
       <Align>Center</Align>
@@ -396,10 +396,10 @@
     </Text>
     <Text Name="TextRuleInfo">
       <X>1240</X>
-      <Y>624</Y>
+      <Y>810</Y>
       <Z>0</Z>
-      <H>28</H>
-      <MaxW>720</MaxW>
+      <H>34</H>
+      <MaxW>1160</MaxW>
       <Color>
         <R>0.31</R>
         <G>0.82</G>
@@ -415,10 +415,10 @@
     </Text>
     <Text Name="TextLastResult">
       <X>1240</X>
-      <Y>560</Y>
+      <Y>893</Y>
       <Z>0</Z>
-      <H>28</H>
-      <MaxW>740</MaxW>
+      <H>30</H>
+      <MaxW>1280</MaxW>
       <Color Name="TextColor" />
       <SelColor Name="TextSelColor" />
       <Align>Center</Align>

@@ -7,7 +7,14 @@
     <VersionMajor>0</VersionMajor>
     <VersionMinor>1</VersionMinor>
   </Info>
-  <Colors />
+  <Colors>
+    <PartyModeColor>
+      <R>0.250</R>
+      <G>0.780</G>
+      <B>1.000</B>
+      <A>1.000</A>
+    </PartyModeColor>
+  </Colors>
   <Skins>
     <PartyModeIcon>PartyModeIcon.png</PartyModeIcon>
   </Skins>

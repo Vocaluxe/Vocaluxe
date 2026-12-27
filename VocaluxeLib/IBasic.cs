@@ -279,6 +279,7 @@ namespace VocaluxeLib
     public interface ISound
     {
         int Load(string soundFile, bool loop = false, bool prescan = false);
+        int PlayApplause();
         void SetPosition(int streamId, float newPosition);
         void Play(int streamId);
         void Fade(int streamId, int targetVolume, float duration, EStreamAction afterFadeAction = EStreamAction.Nothing);

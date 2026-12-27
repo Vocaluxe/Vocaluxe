@@ -504,7 +504,7 @@ namespace VocaluxeLib.PartyModes.PartnerSwap
             GameData.Songs = new List<int>();
         }
 
-        private EDuetOptions _GetDuetOptions()
+        public EDuetOptions GetDuetOptions()
         {
             switch (GameData.DuetSongs)
             {
@@ -545,7 +545,8 @@ namespace VocaluxeLib.PartyModes.PartnerSwap
             _ScreenSongOptions.Selection.SelectNextRandomSong = true;
 
             _ScreenSongOptions.Sorting.IgnoreArticles = CBase.Config.GetIgnoreArticles();
-            _ScreenSongOptions.Sorting.DuetOptions = _GetDuetOptions();
+            _ScreenSongOptions.Sorting.DuetOptions = GetDuetOptions();
+            _ScreenSongOptions.Selection.SongIndex = -1;
 
             switch (GameData.SongSource)
             {
@@ -554,7 +555,6 @@ namespace VocaluxeLib.PartyModes.PartnerSwap
                     _ScreenSongOptions.Sorting.Tabs = EOffOn.TR_CONFIG_OFF;
                     _ScreenSongOptions.Sorting.FilterPlaylistId = -1;
 
-                    _ScreenSongOptions.Selection.SongIndex = -1;
                     _ScreenSongOptions.Selection.CategoryIndex = -1;
                     _ScreenSongOptions.Selection.CategoryChangeAllowed = true;
                     break;

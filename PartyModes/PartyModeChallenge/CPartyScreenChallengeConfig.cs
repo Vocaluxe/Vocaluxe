@@ -40,6 +40,11 @@ namespace VocaluxeLib.PartyModes.Challenge
 
         private const int _MaxSongsPerPlayer = 10;
 
+        protected override bool _HasSettingsPanel
+        {
+            get { return true; }
+        }
+
         public override void Init()
         {
             base.Init();

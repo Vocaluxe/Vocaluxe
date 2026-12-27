@@ -71,6 +71,8 @@ namespace VocaluxeLib.Menu
 
         public EAspect Aspect = EAspect.Stretch;
 
+        public float Rotation;
+
         /// <summary>
         /// Adjust this value if you want to draw only a part of your texture, width
         /// </summary>
@@ -89,7 +91,8 @@ namespace VocaluxeLib.Menu
         {
             _PartyModeId = s._PartyModeId;
 
-            _Texture = s.Texture;
+            _Texture = s._Texture;
+            _Theme.Skin = s._Theme.Skin;
             Color = s.Color;
             MaxRect = s.MaxRect;
             Reflection = s.Reflection;
@@ -155,6 +158,8 @@ namespace VocaluxeLib.Menu
             {
                 rect = Rect.Scale(scale);
             }
+
+            rect.Rotation = Rotation;
 
             var color = new SColorF(Color.R, Color.G, Color.B, Color.A * Alpha);
             if (Visible || forceDraw || CBase.Settings.GetProgramState() == EProgramState.EditTheme)

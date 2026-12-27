@@ -41,6 +41,11 @@ namespace VocaluxeLib.PartyModes.TicTacToe
 
         private bool _ConfigOk = true;
 
+        protected override bool _HasSettingsPanel
+        {
+            get { return true; }
+        }
+
         public override void Init()
         {
             base.Init();

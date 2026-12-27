@@ -7,9 +7,50 @@
     <VersionMajor>0</VersionMajor>
     <VersionMinor>1</VersionMinor>
   </Info>
-  <Colors />
+  <Colors>
+    <PartyModeColor>
+      <R>1.000</R>
+      <G>0.820</G>
+      <B>0.120</B>
+      <A>1.000</A>
+    </PartyModeColor>
+  </Colors>
   <Skins>
     <PartyModeIcon>PartyModeIcon.png</PartyModeIcon>
+    <Wheel1>Wheel1.png</Wheel1>
+    <Wheel2>Wheel2.png</Wheel2>
+    <Wheel3>Wheel3.png</Wheel3>
+    <Wheel4>Wheel4.png</Wheel4>
+    <Wheel5>Wheel5.png</Wheel5>
+    <Wheel6>Wheel6.png</Wheel6>
+    <Wheel7>Wheel7.png</Wheel7>
+    <Wheel8>Wheel8.png</Wheel8>
+    <Wheel9>Wheel9.png</Wheel9>
+    <Wheel10>Wheel10.png</Wheel10>
+    <Wheel11>Wheel11.png</Wheel11>
+    <Wheel12>Wheel12.png</Wheel12>
+    <WheelHub>WheelHub.png</WheelHub>
+    <WheelPointer>WheelPointer.png</WheelPointer>
+    <RuleShortSong>RuleShortSong.png</RuleShortSong>
+    <RuleMedley>RuleMedley.png</RuleMedley>
+    <RuleDoublePack>RuleDoublePack.png</RuleDoublePack>
+    <RuleDuetOnly>RuleDuetOnly.png</RuleDuetOnly>
+    <RuleFreeChoice>RuleFreeChoice.png</RuleFreeChoice>
+    <RuleUnderdogChoice>RuleUnderdogChoice.png</RuleUnderdogChoice>
+    <RuleGoldRush>RuleGoldRush.png</RuleGoldRush>
+    <RulePerfectLines>RulePerfectLines.png</RulePerfectLines>
+    <RuleTargetScore>RuleTargetScore.png</RuleTargetScore>
+    <RuleReverse>RuleReverse.png</RuleReverse>
+    <RuleTeamwork>RuleTeamwork.png</RuleTeamwork>
+    <RuleDoubleWin>RuleDoubleWin.png</RuleDoubleWin>
+    <RuleDoublePoints>RuleDoublePoints.png</RuleDoublePoints>
+    <RuleBlitz>RuleBlitz.png</RuleBlitz>
+    <RuleAllOrNothing>RuleAllOrNothing.png</RuleAllOrNothing>
+    <RulePointSteal>RulePointSteal.png</RulePointSteal>
+    <RuleLeadCounts>RuleLeadCounts.png</RuleLeadCounts>
+    <RuleUnderdog>RuleUnderdog.png</RuleUnderdog>
+    <RuleJokerRain>RuleJokerRain.png</RuleJokerRain>
+    <RuleNoNet>RuleNoNet.png</RuleNoNet>
   </Skins>
   <Videos />
 </root>

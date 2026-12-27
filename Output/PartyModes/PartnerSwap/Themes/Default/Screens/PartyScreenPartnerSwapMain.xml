@@ -2,7 +2,7 @@
 <Screen>
   <Informations>
     <ScreenName>PartyScreenPartnerSwapMain</ScreenName>
-    <ScreenVersion>1</ScreenVersion>
+    <ScreenVersion>2</ScreenVersion>
   </Informations>
   <Backgrounds>
     <Background Name="Background1">
@@ -99,10 +99,10 @@
       <Skin />
       <Color Name="Visible" />
       <Rect>
-        <X>925</X>
-        <Y>290</Y>
-        <W>170</W>
-        <H>170</H>
+        <X>914</X>
+        <Y>262</Y>
+        <W>210</W>
+        <H>210</H>
         <Z>0.4</Z>
       </Rect>
     </Static>
@@ -110,10 +110,10 @@
       <Skin />
       <Color Name="Visible" />
       <Rect>
-        <X>1165</X>
-        <Y>290</Y>
-        <W>170</W>
-        <H>170</H>
+        <X>1136</X>
+        <Y>262</Y>
+        <W>210</W>
+        <H>210</H>
         <Z>0.4</Z>
       </Rect>
     </Static>
@@ -321,11 +321,11 @@
       <Text />
     </Text>
     <Text Name="TextPairName1">
-      <X>1010</X>
-      <Y>478</Y>
+      <X>1019</X>
+      <Y>490</Y>
       <Z>0</Z>
       <H>38</H>
-      <MaxW>220</MaxW>
+      <MaxW>205</MaxW>
       <Color Name="TextColor" />
       <SelColor Name="TextSelColor" />
       <Align>Center</Align>
@@ -335,11 +335,11 @@
       <Text />
     </Text>
     <Text Name="TextPairName2">
-      <X>1250</X>
-      <Y>478</Y>
+      <X>1241</X>
+      <Y>490</Y>
       <Z>0</Z>
       <H>38</H>
-      <MaxW>220</MaxW>
+      <MaxW>205</MaxW>
       <Color Name="TextColor" />
       <SelColor Name="TextSelColor" />
       <Align>Center</Align>
@@ -350,9 +350,9 @@
     </Text>
     <Text Name="TextAmp">
       <X>1130</X>
-      <Y>345</Y>
+      <Y>344</Y>
       <Z>0</Z>
-      <H>56</H>
+      <H>46</H>
       <MaxW>0</MaxW>
       <Color>
         <R>1</R>
