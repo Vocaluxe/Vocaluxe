@@ -279,6 +279,7 @@ namespace Vocaluxe.Screens
 
             if (_Texts[_TextWarning].Visible && !_HasPlayedWarningSound)
             {
+                _CloseWarningSound();
                 _WarningStream = CScreenOptionsRecord.PlaySound(ESounds.Warning, CConfig.SoundEffectVolume);
                 _HasPlayedWarningSound = true;
             }
@@ -579,6 +580,11 @@ namespace Vocaluxe.Screens
         }
 
         private void _LeaveScreen()
+        {
+            _CloseWarningSound();
+        }
+
+        private void _CloseWarningSound()
         {
             if (_WarningStream != -1)
             {
