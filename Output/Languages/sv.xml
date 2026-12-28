@@ -356,7 +356,7 @@
   <string name="TR_SCREENOTHEME_TONEHELPER">Visa tonindikator</string>
   <string name="TR_SCREENOTHEME_TIMERLOOK">Tidslinjeläge</string>
   <string name="TR_SCREENOTHEME_FADEINFO">Tona ut spelarinfo</string>
-  <string name="TR_SCREENOTHEME_COVERLOADING">Beteende vid omslagsladdning</string>
+  <string name="TR_SCREENOTHEME_COVERLOADING">Hantering av omslagsinläsning</string>
   <string name="TR_SCREENOLYRICS_OPTIONS">Låttextsalternativ</string>
   <string name="TR_SCREENOLYRICS_STYLE">Animeringsstil</string>
   <string name="TR_SCREENOLYRICS_POSITION">Textposition</string>
@@ -382,7 +382,7 @@
   <string name="TR_SCREENOVIDEO_WEBCAMRESOLUTION">Webbkameraupplösning</string>
   <string name="TR_SCREENOVIDEO_BUTTON_ADJUSTMENTS">Justera skärm</string>
   <string name="TR_SCREENOVIDEOADJUSTMENTS_NOTES">Tryck på Ctrl + Alt (+ Skift) + piltangenterna för att justera skärmen</string>
-  <string name="TR_SCREENOVIDEOADJUSTMENTS_NOTESRESET">CTRL + ALT + 0 för att återställa</string>
+  <string name="TR_SCREENOVIDEOADJUSTMENTS_NOTESRESET">Ctrl + Alt + 0 för att återställa</string>
   <string name="TR_SCREENOVIDEOADJUSTMENTS_TOPLEFT">Övre vänster</string>
   <string name="TR_SCREENOVIDEOADJUSTMENTS_TOPRIGHT">Övre höger</string>
   <string name="TR_SCREENOVIDEOADJUSTMENTS_BOTTOMLEFT">Nedre vänster</string>
