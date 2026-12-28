@@ -48,7 +48,7 @@
   <string name="TR_RULE_DOUBLEPACK">Dubbelpaket</string>
   <string name="TR_RULE_DOUBLEPACK_DESC">Två låtar i rad. Den sammanlagda poängen räknas.</string>
   <string name="TR_RULE_DUETONLY">Duettdags</string>
-  <string name="TR_RULE_DUETONLY_DESC">En duettlåt där varje sångare tar en stämma.</string>
+  <string name="TR_RULE_DUETONLY_DESC">Sjung i par med ständigt nya partner. Båda sångarna får parets poäng. Bäst genomsnitt vinner.</string>
   <string name="TR_RULE_FREECHOICE">Fritt val</string>
   <string name="TR_RULE_FREECHOICE_DESC">Ni väljer låten själva.</string>
   <string name="TR_RULE_UNDERDOGCHOICE">Den som ligger efter väljer</string>
@@ -73,7 +73,7 @@
   <string name="TR_RULE_ALLORNOTHING_DESC">Vinnaren får 3 poäng och förloraren förlorar 1.</string>
   <string name="TR_RULE_POINTSTEAL">Poängstöld</string>
   <string name="TR_RULE_POINTSTEAL_DESC">Vinnaren tar 1 poäng från förloraren.</string>
-  <string name="TR_RULE_LEADCOUNTS">Ledningen räknas</string>
+  <string name="TR_RULE_LEADCOUNTS">Ledningens storlek räknas</string>
   <string name="TR_RULE_LEADCOUNTS_DESC">Ju större ledning, desto fler poäng (1 till 4).</string>
   <string name="TR_RULE_UNDERDOG">Utmanare</string>
   <string name="TR_RULE_UNDERDOG_DESC">Om spelaren som ligger längre efter vinner får hen 3 poäng.</string>

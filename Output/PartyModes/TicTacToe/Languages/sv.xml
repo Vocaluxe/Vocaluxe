@@ -32,7 +32,7 @@
   <string name="TR_SCREENMAIN_JOKER_RETRY">Spela om en ruta</string>
   <string name="TR_SCREENMAIN_VERSUS">mot</string>
   <string name="TR_SCREENMAIN_NEXT_PLAYER">Nästa spelare</string>
-  <string name="TR_SCREENMAIN_POPUP_REALLYEXIT">Avsluta Tripp-Trapp-Trull?</string>
+  <string name="TR_SCREENMAIN_POPUP_REALLYEXIT">Vill du verkligen avsluta Tre i rad?</string>
   <string name="TR_SCREENMAIN_WINNER">Och vinnaren är …</string>
-  <string name="TR_SCREENMAIN_NOWINNER">Det blev ingen vinnare denna omgång...</string>
+  <string name="TR_SCREENMAIN_NOWINNER">Det blev ingen vinnare denna omgång …</string>
 </resources>

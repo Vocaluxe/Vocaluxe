@@ -44,7 +44,7 @@
   <string name="TR_SONGSOURCE_PLAYLIST">Spellista</string>
   <string name="TR_SONGSOURCE_CATEGORY">Kategori</string>
   <string name="TR_SONGSOURCE_ALLSONGS">Alla låtar</string>  
-  <string name="TR_CONFIG_SOFTWARE">Mjukvara</string>
+  <string name="TR_CONFIG_SOFTWARE">Programvara</string>
   <string name="TR_CONFIG_OPENGL">OpenGL</string>
   <string name="TR_CONFIG_DIRECT3D">Direct3D</string>
   <string name="TR_CONFIG_TEXTURE_LOWEST">Lägsta</string>
@@ -61,10 +61,10 @@
   <string name="TR_CONFIG_LEVEL_MAX">Max</string>
   <string name="TR_CONFIG_LIST">Lista</string>
   <string name="TR_CONFIG_DREIDEL">Dreidel</string>
-  <string name="TR_CONFIG_TILE_BOARD">Rutnät</string>
+  <string name="TR_CONFIG_TILE_BOARD">Plattor</string>
   <string name="TR_CONFIG_BOOK">Bok</string>
   <string name="TR_CONFIG_COVERLOADING_ONDEMAND">På begäran</string>
-  <string name="TR_CONFIG_COVERLOADING_ATSTART">Vid uppstart</string>
+  <string name="TR_CONFIG_COVERLOADING_ATSTART">Vid start</string>
   <string name="TR_CONFIG_COVERLOADING_DYNAMIC">Dynamiskt</string>
   <string name="TR_CONFIG_NONE">Ingen</string>
   <string name="TR_CONFIG_RANDOM">Slumpmässig</string>
@@ -260,7 +260,7 @@
   <string name="TR_SCREENSONG_SORTING">Sortering: %s</string>
   <string name="TR_SCREENSONG_NOMEDLEY">Inget medley för denna sång!</string>
   <string name="TR_SCREENSING_PAUSE">Paus</string>
-  <string name="TR_SCREENSING_BUTTON_CANCEL">Avsluta låt</string>
+  <string name="TR_SCREENSING_BUTTON_CANCEL">Avsluta sången</string>
   <string name="TR_SCREENSING_BUTTON_CONTINUE">Fortsätt</string>
   <string name="TR_SCREENSING_BUTTON_SKIP">Hoppa över låt</string>
   <string name="TR_SCREENSING_BUTTON_RESTART_ROUND">Starta om omgången</string>
@@ -317,7 +317,7 @@
   <string name="TR_SCREENOGAME_OPTIONS">Spelalternativ</string>
   <string name="TR_SCREENOGAME_LANGUAGE">Språk</string>
   <string name="TR_SCREENOGAME_DEBUGLEVEL">Felsökningsnivå</string>
-  <string name="TR_SCREENOGAME_SONGMENU">Låtmeny</string>
+  <string name="TR_SCREENOGAME_SONGMENU">Låtmenyns stil</string>
   <string name="TR_SCREENOGAME_SONGSORTING">Låtsortering</string>
   <string name="TR_SCREENOGAME_TABS">Flikar</string>
   <string name="TR_SCREENOGAME_TILECAPTION">Rutans bildtext</string>
@@ -350,13 +350,13 @@
   <string name="TR_SCREENOSOUND_LOUDNESSNORMALIZATION">Volymnormalisering</string>
   <string name="TR_SCREENOTHEME_OPTIONS">Temaalternativ</string>
   <string name="TR_SCREENOTHEME_THEME">Tema</string>
-  <string name="TR_SCREENOTHEME_SKIN">Skal</string>
+  <string name="TR_SCREENOTHEME_SKIN">Utseende</string>
   <string name="TR_SCREENOTHEME_COVERTHEME">Omslagstema</string>
   <string name="TR_SCREENOTHEME_NOTELINES">Visa notlinjer</string>
   <string name="TR_SCREENOTHEME_TONEHELPER">Visa tonindikator</string>
   <string name="TR_SCREENOTHEME_TIMERLOOK">Tidslinjeläge</string>
   <string name="TR_SCREENOTHEME_FADEINFO">Tona ut spelarinfo</string>
-  <string name="TR_SCREENOTHEME_COVERLOADING">Beteende vid omslagsladdning</string>
+  <string name="TR_SCREENOTHEME_COVERLOADING">Hantering av omslagsinläsning</string>
   <string name="TR_SCREENOLYRICS_OPTIONS">Låttextsalternativ</string>
   <string name="TR_SCREENOLYRICS_STYLE">Animeringsstil</string>
   <string name="TR_SCREENOLYRICS_POSITION">Textposition</string>
@@ -382,7 +382,7 @@
   <string name="TR_SCREENOVIDEO_WEBCAMRESOLUTION">Webbkameraupplösning</string>
   <string name="TR_SCREENOVIDEO_BUTTON_ADJUSTMENTS">Justera skärm</string>
   <string name="TR_SCREENOVIDEOADJUSTMENTS_NOTES">Tryck på Ctrl + Alt (+ Skift) + piltangenterna för att justera skärmen</string>
-  <string name="TR_SCREENOVIDEOADJUSTMENTS_NOTESRESET">CTRL + ALT + 0 för att återställa</string>
+  <string name="TR_SCREENOVIDEOADJUSTMENTS_NOTESRESET">Ctrl + Alt + 0 för att återställa</string>
   <string name="TR_SCREENOVIDEOADJUSTMENTS_TOPLEFT">Övre vänster</string>
   <string name="TR_SCREENOVIDEOADJUSTMENTS_TOPRIGHT">Övre höger</string>
   <string name="TR_SCREENOVIDEOADJUSTMENTS_BOTTOMLEFT">Nedre vänster</string>
