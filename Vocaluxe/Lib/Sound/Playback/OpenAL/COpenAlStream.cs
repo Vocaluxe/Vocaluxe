@@ -468,6 +468,11 @@ namespace Vocaluxe.Lib.Sound.Playback.OpenAL
                 AL.SourcePlay(_Source);
             }
 
+            if (queuedCount == 0 && _NoMoreData)
+            {
+                return;
+            }
+
             var latency = CConfig.Config.Sound.AudioLatency / 1000f + queuedCount * _SampleBuf.Length / _BytesPerSecond + 0.1f;
             _CurrentTime = _TimeCode - _Data.BytesNotRead / _BytesPerSecond - latency;
             if (_Loop && _CurrentTime < 0f && Length > 0f)
