@@ -73,7 +73,7 @@
   <string name="TR_RULE_ALLORNOTHING_DESC">Vinnaren får 3 poäng och förloraren förlorar 1.</string>
   <string name="TR_RULE_POINTSTEAL">Poängstöld</string>
   <string name="TR_RULE_POINTSTEAL_DESC">Vinnaren tar 1 poäng från förloraren.</string>
-  <string name="TR_RULE_LEADCOUNTS">Ledningen räknas</string>
+  <string name="TR_RULE_LEADCOUNTS">Ledningens storlek räknas</string>
   <string name="TR_RULE_LEADCOUNTS_DESC">Ju större ledning, desto fler poäng (1 till 4).</string>
   <string name="TR_RULE_UNDERDOG">Utmanare</string>
   <string name="TR_RULE_UNDERDOG_DESC">Om spelaren som ligger längre efter vinner får hen 3 poäng.</string>
