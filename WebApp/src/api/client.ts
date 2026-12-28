@@ -113,12 +113,12 @@ export const api = {
   deletePlaylist: (playlistId: number) => unwrap(client.DELETE('/api/v1/playlists/{id}', id(playlistId))),
   addToPlaylist: (playlistId: number, songId: number) =>
     unwrap(client.POST('/api/v1/playlists/{id}/songs', { ...id(playlistId), body: { songId } })),
-  removeFromPlaylist: (playlistId: number, position: number) =>
-    unwrap(client.DELETE('/api/v1/playlists/{id}/songs/{position}', { params: { path: { id: playlistId, position } } })),
-  moveInPlaylist: (playlistId: number, position: number, newPosition: number) =>
+  removeFromPlaylist: (playlistId: number, position: number, songId: number) =>
+    unwrap(client.DELETE('/api/v1/playlists/{id}/songs/{position}', { params: { path: { id: playlistId, position }, query: { songId } } })),
+  moveInPlaylist: (playlistId: number, position: number, newPosition: number, songId: number) =>
     unwrap(
       client.PUT('/api/v1/playlists/{id}/songs/{position}/position', {
-        params: { path: { id: playlistId, position } },
+        params: { path: { id: playlistId, position }, query: { songId } },
         body: { position: newPosition }
       })
     ),
@@ -131,7 +131,8 @@ export const api = {
   moveInQueue: (entryId: string, newPosition: number) =>
     unwrap(client.PUT('/api/v1/queue/{id}/position', { params: { path: { id: entryId } }, body: { position: newPosition } })),
   clearQueue: () => unwrap(client.DELETE('/api/v1/queue')),
-  importToQueue: (playlistId: number, positions?: number[]) => unwrap(client.POST('/api/v1/queue/import', { body: { playlistId, positions } })),
+  importToQueue: (playlistId: number, positions?: number[], songIds?: number[]) =>
+    unwrap(client.POST('/api/v1/queue/import', { body: { playlistId, positions, songIds } })),
   startQueueEntry: (entryId: string) => unwrap(client.POST('/api/v1/queue/{id}/start', { params: { path: { id: entryId } } })),
 
   sendKey: (key: RemoteKey) => unwrap(client.POST('/api/v1/input/key', { body: { key } })),

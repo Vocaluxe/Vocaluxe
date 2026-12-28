@@ -135,9 +135,10 @@ const screenName = computed(() => {
 
 .tab {
   display: grid;
-  place-items: center;
-  align-content: center;
+  justify-items: center;
+  align-content: start;
   gap: 2px;
+  padding-top: 8px;
   color: var(--text-muted);
   text-decoration: none;
   font-size: 0.7rem;
@@ -152,9 +153,11 @@ const screenName = computed(() => {
   max-width: 100%;
   padding: 0 2px;
   overflow: hidden;
-  text-overflow: ellipsis;
-  white-space: nowrap;
+  overflow-wrap: anywhere;
+  hyphens: auto;
+  text-align: center;
   font-size: 0.65rem;
+  line-height: 1.15;
 }
 
 .offline {

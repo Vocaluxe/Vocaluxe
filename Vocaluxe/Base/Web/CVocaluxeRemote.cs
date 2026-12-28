@@ -304,8 +304,14 @@ namespace Vocaluxe.Base.Web
 
         public void RenamePlaylist(int playlistId, string name)
         {
-            CPlaylists.SetName(playlistId, name);
-            CPlaylists.Save(playlistId);
+            var playlist = CPlaylists.Get(playlistId);
+            if (playlist == null)
+            {
+                throw new KeyNotFoundException("Playlist not found");
+            }
+
+            playlist.Name = name;
+            playlist.Save();
         }
 
         public void DeletePlaylist(int playlistId)

@@ -2,7 +2,7 @@
 import { onMounted, ref } from 'vue'
 import { useI18n } from 'vue-i18n'
 import { useRouter } from 'vue-router'
-import { api, type Playlist } from '@/api/client'
+import { api, ApiError, type Playlist } from '@/api/client'
 import AppIcon from '@/components/AppIcon.vue'
 import AppSheet from '@/components/AppSheet.vue'
 import SongCover from '@/components/SongCover.vue'
@@ -19,21 +19,30 @@ const busy = ref(false)
 const renaming = ref(false)
 const newName = ref('')
 
-onMounted(async () => {
+onMounted(load)
+
+async function load() {
   try {
     playlist.value = await api.playlist(props.id)
+    return true
   } catch (e) {
     showError(e)
     router.replace({ name: 'playlists' })
+    return false
   }
-})
+}
+
+async function onError(e: unknown) {
+  if (!(e instanceof ApiError) || e.status !== 404) return showError(e)
+  if (await load()) toast(t('playlists.changed'), 'error')
+}
 
 async function run(action: () => Promise<Playlist>) {
   busy.value = true
   try {
     playlist.value = await action()
   } catch (e) {
-    showError(e)
+    await onError(e)
   } finally {
     busy.value = false
   }
@@ -42,18 +51,19 @@ async function run(action: () => Promise<Playlist>) {
 async function addToQueue(positions?: number[]) {
   busy.value = true
   try {
-    setQueue(await api.importToQueue(props.id, positions))
+    setQueue(await api.importToQueue(props.id, positions, positions?.map(songId)))
     toast(positions?.length === 1 && playlist.value ? t('songs.addedToQueue', { title: playlist.value.songs[positions[0]].song.title }) : t('playlists.addedAll', { n: positions?.length ?? playlist.value?.songs.length ?? 0 }))
   } catch (e) {
-    showError(e)
+    await onError(e)
   } finally {
     busy.value = false
   }
 }
 
-const moveUp = (index: number) => run(() => api.moveInPlaylist(props.id, index, index - 1))
-const moveDown = (index: number) => run(() => api.moveInPlaylist(props.id, index, index + 1))
-const removeSong = (index: number) => run(() => api.removeFromPlaylist(props.id, index))
+const songId = (index: number) => playlist.value!.songs[index].song.id
+const moveUp = (index: number) => run(() => api.moveInPlaylist(props.id, index, index - 1, songId(index)))
+const moveDown = (index: number) => run(() => api.moveInPlaylist(props.id, index, index + 1, songId(index)))
+const removeSong = (index: number) => run(() => api.removeFromPlaylist(props.id, index, songId(index)))
 
 function startRename() {
   newName.value = playlist.value?.name ?? ''

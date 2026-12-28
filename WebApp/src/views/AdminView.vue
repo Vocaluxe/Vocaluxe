@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import { computed, onMounted, ref } from 'vue'
 import { useI18n } from 'vue-i18n'
-import { api, type AdminSession, type AdminSettings, type AdminStatus, type Permission, type Profile } from '@/api/client'
+import { api, ApiError, type AdminSession, type AdminSettings, type AdminStatus, type Permission, type Profile } from '@/api/client'
 import AppIcon from '@/components/AppIcon.vue'
 import ProfileAvatar from '@/components/ProfileAvatar.vue'
 import { session } from '@/stores/session'
@@ -50,7 +50,8 @@ async function save() {
     settings.value = await api.saveAdminSettings(settings.value)
     toast(t('common.saved'))
   } catch (e) {
-    showError(e)
+    if (e instanceof ApiError && e.status === 409) toast(t('admin.queuePlaylistExists'), 'error')
+    else showError(e)
   } finally {
     busy.value = false
   }

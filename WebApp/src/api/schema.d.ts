@@ -673,7 +673,9 @@ export interface paths {
         post?: never;
         delete: {
             parameters: {
-                query?: never;
+                query?: {
+                    songId?: number;
+                };
                 header?: never;
                 path: {
                     id: number;
@@ -709,7 +711,9 @@ export interface paths {
         get?: never;
         put: {
             parameters: {
-                query?: never;
+                query?: {
+                    songId?: number;
+                };
                 header?: never;
                 path: {
                     id: number;
@@ -1781,6 +1785,7 @@ export interface components {
             /** Format: int32 */
             playlistId: number;
             positions?: number[] | null;
+            songIds?: number[] | null;
         };
         QueueUpdateDto: {
             gameMode?: components["schemas"]["ESongGameMode"];

@@ -33,10 +33,10 @@ namespace VocaluxeWeb.Services
         public bool AllowProfileCreation = true;
         public string QueuePlaylistName = "WebApp Queue";
 
-        [JsonProperty(ItemConverterType = typeof(StringEnumConverter))]
+        [JsonProperty(ItemConverterType = typeof(StringEnumConverter), ObjectCreationHandling = ObjectCreationHandling.Replace)]
         public List<EPermission> GuestPermissions = new List<EPermission> { EPermission.AddToQueue };
 
-        [JsonProperty(ItemConverterType = typeof(StringEnumConverter))]
+        [JsonProperty(ItemConverterType = typeof(StringEnumConverter), ObjectCreationHandling = ObjectCreationHandling.Replace)]
         public List<EPermission> PlayerPermissions = new List<EPermission>
         {
             EPermission.AddToQueue,

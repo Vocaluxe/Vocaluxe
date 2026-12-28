@@ -2,26 +2,37 @@ import { watch } from 'vue'
 import { createRouter, createWebHistory } from 'vue-router'
 import AppShell from '@/layouts/AppShell.vue'
 import { session } from '@/stores/session'
+import AdminView from '@/views/AdminView.vue'
+import HelpView from '@/views/HelpView.vue'
+import LoginView from '@/views/LoginView.vue'
+import MoreView from '@/views/MoreView.vue'
+import NowView from '@/views/NowView.vue'
+import PlayersView from '@/views/PlayersView.vue'
+import PlaylistView from '@/views/PlaylistView.vue'
+import PlaylistsView from '@/views/PlaylistsView.vue'
+import QueueView from '@/views/QueueView.vue'
+import RemoteView from '@/views/RemoteView.vue'
+import SongsView from '@/views/SongsView.vue'
 
 export const router = createRouter({
   history: createWebHistory(),
   routes: [
-    { path: '/login', name: 'login', component: () => import('@/views/LoginView.vue'), meta: { public: true } },
+    { path: '/login', name: 'login', component: LoginView, meta: { public: true } },
     {
       path: '/',
       component: AppShell,
       children: [
         { path: '', redirect: '/now' },
-        { path: 'now', name: 'now', component: () => import('@/views/NowView.vue') },
-        { path: 'songs', name: 'songs', component: () => import('@/views/SongsView.vue') },
-        { path: 'queue', name: 'queue', component: () => import('@/views/QueueView.vue') },
-        { path: 'players', name: 'players', component: () => import('@/views/PlayersView.vue') },
-        { path: 'more', name: 'more', component: () => import('@/views/MoreView.vue') },
-        { path: 'playlists', name: 'playlists', component: () => import('@/views/PlaylistsView.vue') },
-        { path: 'playlists/:id(\\d+)', name: 'playlist', component: () => import('@/views/PlaylistView.vue'), props: (r) => ({ id: Number(r.params.id) }) },
-        { path: 'help', name: 'help', component: () => import('@/views/HelpView.vue') },
-        { path: 'remote', name: 'remote', component: () => import('@/views/RemoteView.vue') },
-        { path: 'admin', name: 'admin', component: () => import('@/views/AdminView.vue'), meta: { admin: true } }
+        { path: 'now', name: 'now', component: NowView },
+        { path: 'songs', name: 'songs', component: SongsView },
+        { path: 'queue', name: 'queue', component: QueueView },
+        { path: 'players', name: 'players', component: PlayersView },
+        { path: 'more', name: 'more', component: MoreView },
+        { path: 'playlists', name: 'playlists', component: PlaylistsView },
+        { path: 'playlists/:id(\\d+)', name: 'playlist', component: PlaylistView, props: (r) => ({ id: Number(r.params.id) }) },
+        { path: 'help', name: 'help', component: HelpView },
+        { path: 'remote', name: 'remote', component: RemoteView },
+        { path: 'admin', name: 'admin', component: AdminView, meta: { admin: true } }
       ]
     },
     { path: '/:pathMatch(.*)*', redirect: '/now' }

@@ -270,6 +270,7 @@ namespace VocaluxeWeb.Contracts
     {
         [Required] public int? PlaylistId { get; set; }
         public IList<int> Positions { get; set; }
+        public IList<int> SongIds { get; set; }
     }
 
     /// Fields that are missing stay unchanged.
