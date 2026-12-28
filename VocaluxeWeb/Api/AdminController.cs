@@ -62,14 +62,18 @@ namespace VocaluxeWeb.Api
         [HttpPut("settings")]
         public async Task<ActionResult<AdminSettingsDto>> UpdateSettings([FromBody] AdminSettingsDto request)
         {
+            var name = request.QueuePlaylistName.Trim();
+            if (!await _Dispatcher.InvokeAsync(() => _Queue.RenamePlaylist(name)))
+            {
+                return Problem(StatusCodes.Status409Conflict, "A playlist with this name already exists.");
+            }
+
             _Settings.Update(s =>
             {
                 s.AllowProfileCreation = request.AllowProfileCreation.Value;
-                s.QueuePlaylistName = request.QueuePlaylistName.Trim();
                 s.GuestPermissions = request.GuestPermissions.Distinct().ToList();
                 s.PlayerPermissions = request.PlayerPermissions.Distinct().ToList();
             });
-            await _Dispatcher.InvokeAsync(_Queue.EnsurePlaylist);
             return _ToDto(_Settings.Current);
         }
 

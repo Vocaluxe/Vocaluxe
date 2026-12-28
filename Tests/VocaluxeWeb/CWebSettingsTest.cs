@@ -86,6 +86,21 @@ namespace Tests.VocaluxeWeb
         }
 
         [Test]
+        public void TestRemovedPermissionsStayRemoved()
+        {
+            var store = new CWebSettingsStore(_Path);
+            store.Update(s =>
+            {
+                s.GuestPermissions.Clear();
+                s.PlayerPermissions.Remove(EPermission.UseKeyboard);
+            });
+
+            var loaded = new CWebSettingsStore(_Path).Current;
+            Assert.That(loaded.GuestPermissions, Is.Empty);
+            Assert.That(loaded.PlayerPermissions, Is.EqualTo(store.Current.PlayerPermissions));
+        }
+
+        [Test]
         public void TestCurrentIsACopy()
         {
             var store = new CWebSettingsStore(_Path);

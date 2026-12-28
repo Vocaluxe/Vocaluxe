@@ -133,34 +133,34 @@ namespace VocaluxeWeb.Api
 
         [HttpDelete("{id}/songs/{position}")]
         [RequireSession(EPermission.EditPlaylists)]
-        public Task<ActionResult<PlaylistDto>> RemoveSong(int id, int position)
+        public Task<ActionResult<PlaylistDto>> RemoveSong(int id, int position, [FromQuery] int? songId = null)
         {
             return _Change(id, entries =>
             {
-                if (position < 0 || position >= entries.Count)
-                {
-                    throw new KeyNotFoundException("No song at this position");
-                }
-
+                _CheckSong(entries, position, songId);
                 entries.RemoveAt(position);
             });
         }
 
         [HttpPut("{id}/songs/{position}/position")]
         [RequireSession(EPermission.EditPlaylists)]
-        public Task<ActionResult<PlaylistDto>> MoveSong(int id, int position, [FromBody] PositionDto request)
+        public Task<ActionResult<PlaylistDto>> MoveSong(int id, int position, [FromBody] PositionDto request, [FromQuery] int? songId = null)
         {
             return _Change(id, entries =>
             {
-                if (position < 0 || position >= entries.Count)
-                {
-                    throw new KeyNotFoundException("No song at this position");
-                }
-
+                _CheckSong(entries, position, songId);
                 var entry = entries[position];
                 entries.RemoveAt(position);
                 entries.Insert(Math.Min(request.Position.Value, entries.Count), entry);
             });
+        }
+
+        private static void _CheckSong(List<RemotePlaylistEntry> entries, int position, int? songId)
+        {
+            if (position < 0 || position >= entries.Count || (songId != null && entries[position].SongId != songId))
+            {
+                throw new KeyNotFoundException("No such song at this position");
+            }
         }
 
         /// Reads, changes and saves the playlist in one step on the main thread.

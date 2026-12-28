@@ -1,14 +1,16 @@
 <script setup lang="ts">
-import { toasts } from '@/stores/toast'
+import { toasts, toastTarget } from '@/stores/toast'
 </script>
 
 <template>
   <RouterView />
-  <div class="toasts" aria-live="polite">
-    <TransitionGroup name="toast">
-      <div v-for="t in toasts" :key="t.id" class="toast" :class="`toast--${t.kind}`">{{ t.text }}</div>
-    </TransitionGroup>
-  </div>
+  <Teleport :to="toastTarget" :disabled="!toastTarget">
+    <div class="toasts" aria-live="polite">
+      <TransitionGroup name="toast">
+        <div v-for="t in toasts" :key="t.id" class="toast" :class="`toast--${t.kind}`">{{ t.text }}</div>
+      </TransitionGroup>
+    </div>
+  </Teleport>
 </template>
 
 <style scoped>

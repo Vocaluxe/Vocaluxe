@@ -209,6 +209,30 @@ namespace VocaluxeWeb.Services
             }
         }
 
+        public bool RenamePlaylist(string name)
+        {
+            var currentName = _Settings.Current.QueuePlaylistName;
+            if (name != currentName)
+            {
+                var playlists = _Remote.GetPlaylists();
+                var queue = playlists.FirstOrDefault(p => p.Name == currentName);
+                if (playlists.Any(p => p.Id != queue?.Id && string.Equals(p.Name, name, StringComparison.OrdinalIgnoreCase)))
+                {
+                    return false;
+                }
+
+                if (queue != null)
+                {
+                    _Remote.RenamePlaylist(queue.Id, name);
+                }
+
+                _Settings.Update(s => s.QueuePlaylistName = name);
+            }
+
+            EnsurePlaylist();
+            return true;
+        }
+
         /// The queue with requesters and singers, for the queue screen of the game. Main thread only.
         public IList<RemoteQueueItem> GetGameSnapshot()
         {

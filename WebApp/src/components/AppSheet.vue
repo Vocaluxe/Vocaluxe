@@ -1,6 +1,7 @@
 <script setup lang="ts">
 // Bottom sheet on phones, centered dialog on larger screens. Based on <dialog> for focus handling and Escape.
-import { onMounted, ref, watch } from 'vue'
+import { onBeforeUnmount, onMounted, ref, watch } from 'vue'
+import { toastTarget } from '@/stores/toast'
 import AppIcon from './AppIcon.vue'
 
 const props = defineProps<{ open: boolean; title?: string }>()
@@ -9,11 +10,24 @@ const dialog = ref<HTMLDialogElement>()
 
 function sync() {
   if (!dialog.value) return
-  if (props.open && !dialog.value.open) dialog.value.showModal()
+  if (props.open && !dialog.value.open) {
+    dialog.value.showModal()
+    toastTarget.value = dialog.value
+  }
   if (!props.open && dialog.value.open) dialog.value.close()
 }
 
+function onClosed() {
+  releaseToasts()
+  emit('close')
+}
+
+function releaseToasts() {
+  if (toastTarget.value === dialog.value) toastTarget.value = null
+}
+
 onMounted(sync)
+onBeforeUnmount(releaseToasts)
 watch(() => props.open, sync)
 
 function onClick(event: MouseEvent) {
@@ -22,7 +36,7 @@ function onClick(event: MouseEvent) {
 </script>
 
 <template>
-  <dialog ref="dialog" class="sheet" @close="emit('close')" @click="onClick">
+  <dialog ref="dialog" class="sheet" @close="onClosed" @click="onClick">
     <div class="sheet-body">
       <header class="sheet-header">
         <h2>{{ title }}</h2>

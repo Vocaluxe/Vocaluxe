@@ -1,4 +1,4 @@
-import { reactive } from 'vue'
+import { reactive, shallowRef } from 'vue'
 import { ApiError } from '@/api/client'
 import { i18n } from '@/i18n'
 import { session } from './session'
@@ -11,6 +11,7 @@ export interface Toast {
 
 let nextId = 1
 export const toasts = reactive<Toast[]>([])
+export const toastTarget = shallowRef<HTMLElement | null>(null)
 
 export function toast(text: string, kind: Toast['kind'] = 'info') {
   const entry = { id: nextId++, text, kind }

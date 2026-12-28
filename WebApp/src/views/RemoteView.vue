@@ -71,7 +71,7 @@ async function sendText() {
   grid-template-columns: repeat(3, 1fr);
   gap: 10px;
   aspect-ratio: 1;
-  max-width: 340px;
+  max-width: clamp(180px, calc(100dvh - var(--tabbar-height) - var(--nowbar-height) - 100px), 340px);
   width: 100%;
   margin: 0 auto;
 }

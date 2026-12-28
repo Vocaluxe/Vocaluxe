@@ -99,6 +99,11 @@ namespace VocaluxeWeb.Api
                 return Problem(StatusCodes.Status404NotFound, "Playlist not found.");
             }
 
+            if (request.SongIds != null && !_SongsMatch(playlist, request.Positions, request.SongIds))
+            {
+                return Problem(StatusCodes.Status404NotFound, "The playlist has changed.");
+            }
+
             var entries = request.Positions == null
                 ? playlist.Entries.ToList()
                 : request.Positions.Where(p => p >= 0 && p < playlist.Entries.Count).Distinct().Select(p => playlist.Entries[p]).ToList();
@@ -201,6 +206,12 @@ namespace VocaluxeWeb.Api
         public async Task<ActionResult<IList<QueueEntryDto>>> Clear()
         {
             return Ok(await _Queue.ClearAsync());
+        }
+
+        private static bool _SongsMatch(RemotePlaylist playlist, IList<int> positions, IList<int> songIds)
+        {
+            return positions != null && positions.Count == songIds.Count
+                   && positions.Zip(songIds, (p, id) => p >= 0 && p < playlist.Entries.Count && playlist.Entries[p].SongId == id).All(match => match);
         }
 
         private static string _Validate(SongDto song, ESongGameMode gameMode, ESongAudioMode audioMode)

@@ -92,7 +92,10 @@ namespace Tests.VocaluxeWeb
                 return playlist.Id;
             }
 
-            public void RenamePlaylist(int playlistId, string name) { }
+            public void RenamePlaylist(int playlistId, string name)
+            {
+                Playlists.First(p => p.Id == playlistId).Name = name;
+            }
 
             public void DeletePlaylist(int playlistId) { }
 
@@ -234,6 +237,20 @@ namespace Tests.VocaluxeWeb
             var queue = _Queue.RemoveSungAsync(1).Result;
             Assert.That(queue.Select(e => e.Song.Id), Is.EqualTo(new[] { 2 }));
             Assert.That(_Queue.RemoveSungAsync(5).Result, Has.Count.EqualTo(1));
+        }
+
+        [Test]
+        public void TestRenamePlaylist()
+        {
+            _Add(1, _Anna);
+            _Remote.CreatePlaylist("Party");
+
+            Assert.That(_Queue.RenamePlaylist("party"), Is.False);
+            Assert.That(_Remote.Playlists.Select(p => p.Name), Is.EqualTo(new[] { "WebApp Queue", "Party" }));
+
+            Assert.That(_Queue.RenamePlaylist("Songs"), Is.True);
+            Assert.That(_Remote.Playlists.Select(p => p.Name), Is.EqualTo(new[] { "Songs", "Party" }));
+            Assert.That(_Requesters(_Queue.GetAsync().Result), Is.EqualTo(new[] { "Anna" }));
         }
 
         private IList<QueueEntryDto> _Add(int songId, CSession session)
