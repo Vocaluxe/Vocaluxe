@@ -48,7 +48,7 @@
   <string name="TR_RULE_DOUBLEPACK">Dubbelpaket</string>
   <string name="TR_RULE_DOUBLEPACK_DESC">Två låtar i rad. Den sammanlagda poängen räknas.</string>
   <string name="TR_RULE_DUETONLY">Duettdags</string>
-  <string name="TR_RULE_DUETONLY_DESC">Sjung i par med ständigt nya partner. Båda sångarna får parets poäng. Bäst genomsnitt vinner.</string>
+  <string name="TR_RULE_DUETONLY_DESC">En duett där varje sångare sjunger en stämma.</string>
   <string name="TR_RULE_FREECHOICE">Fritt val</string>
   <string name="TR_RULE_FREECHOICE_DESC">Ni väljer låten själva.</string>
   <string name="TR_RULE_UNDERDOGCHOICE">Den som ligger efter väljer</string>
