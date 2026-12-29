@@ -126,13 +126,11 @@
   <string name="TR_SCREENSTATISTICS_SONGS">Låtar</string>
   <string name="TR_SCREENSTATISTICS_SUNG">sjungna</string>
   <string name="TR_SCREENSTATISTICS_PLAYERCOUNT">Spelare</string>
-  <string name="TR_SCREENSTATISTICS_COVERAGE">Andel av samlingen som sjungits: {0} %</string>
   <string name="TR_SCREENSTATISTICS_MOSTSUNG">Mest sjungna</string>
   <string name="TR_SCREENSTATISTICS_GENRES">Genrer</string>
   <string name="TR_SCREENSTATISTICS_LANGUAGES">Språk</string>
   <string name="TR_SCREENSTATISTICS_NEVERSUNG">Aldrig sjungna</string>
   <string name="TR_SCREENSTATISTICS_ALLPLAYERS">Alla spelare</string>
-  <string name="TR_SCREENSTATISTICS_PLAYERSONGS">{0} · {1} låtar</string>
   <string name="TR_SCREENSTATISTICS_AVERAGE">Ø {0}</string>
   <string name="TR_SCREENSTATISTICS_PLAYERDETAIL">{0} låtar · bäst {1}</string>
   <string name="TR_SCREENSTATISTICS_MOSTSONGS">Flest låtar</string>
