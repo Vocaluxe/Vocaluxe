@@ -119,6 +119,8 @@
   <string name="TR_SCREENSTATISTICS_TITLE">Tilastot</string>
   <string name="TR_SCREENSTATISTICS_HINT">Navigointi = Valitse ruutu • Enter = Näytä tietoja • ESC = Palaa päävalikkoon</string>
   <string name="TR_SCREENSTATISTICS_DETAILHINT">Vasen/Oikea = Vaihda näkymää • Ylös/Alas = Selaa • ESC = Palaa tilastonäkymään</string>
+  <string name="TR_SCREENSTATISTICS_PLAYERSHINT">Vasen/Oikea = Vaihda näkymää • Ylös/Alas = Valitse pelaaja • Enter = Avaa profiili • ESC = Palaa tilastonäkymään</string>
+  <string name="TR_SCREENSTATISTICS_PROFILEHINT">Vasen/Oikea = Vaihda pelaajaa • ESC = Palaa pelaajaluetteloon</string>
   <string name="TR_SCREENSTATISTICS_OVERVIEW">Yleiskuva</string>
   <string name="TR_SCREENSTATISTICS_RECENT">Äskettäin laulettu</string>
   <string name="TR_SCREENSTATISTICS_BEST">Lista parhaista</string>
@@ -126,13 +128,11 @@
   <string name="TR_SCREENSTATISTICS_SONGS">Laulut</string>
   <string name="TR_SCREENSTATISTICS_SUNG">laulettu</string>
   <string name="TR_SCREENSTATISTICS_PLAYERCOUNT">Pelaajia</string>
-  <string name="TR_SCREENSTATISTICS_COVERAGE">Kirjastosta laulettu: {0} %</string>
   <string name="TR_SCREENSTATISTICS_MOSTSUNG">Eniten laulettu</string>
   <string name="TR_SCREENSTATISTICS_GENRES">Genret</string>
   <string name="TR_SCREENSTATISTICS_LANGUAGES">Kielet</string>
   <string name="TR_SCREENSTATISTICS_NEVERSUNG">Ei laulettu vielä</string>
   <string name="TR_SCREENSTATISTICS_ALLPLAYERS">Kaikki laulajat</string>
-  <string name="TR_SCREENSTATISTICS_PLAYERSONGS">{0} · {1} laulua</string>
   <string name="TR_SCREENSTATISTICS_AVERAGE">Ø {0}</string>
   <string name="TR_SCREENSTATISTICS_PLAYERDETAIL">{0} laulua · paras {1}</string>
   <string name="TR_SCREENSTATISTICS_MOSTSONGS">Laulukerrat</string>
@@ -143,6 +143,13 @@
   <string name="TR_SCREENSTATISTICS_TODAY">Tänään</string>
   <string name="TR_SCREENSTATISTICS_YESTERDAY">Eilen</string>
   <string name="TR_SCREENSTATISTICS_NODATA">Ei vielä tietoja</string>
+  <string name="TR_SCREENSTATISTICS_BESTSCORE">Paras tulos</string>
+  <string name="TR_SCREENSTATISTICS_HIGHSCORES">Ennätykset</string>
+  <string name="TR_SCREENSTATISTICS_MOSTHIGHSCORES">Eniten ennätyksiä</string>
+  <string name="TR_SCREENSTATISTICS_DUETS">Duetot</string>
+  <string name="TR_SCREENSTATISTICS_FAVORITESONG">Suosikkilaulu</string>
+  <string name="TR_SCREENSTATISTICS_HISTORY">Viimeisimmät tulokset</string>
+  <string name="TR_SCREENSTATISTICS_BESTRESULTS">Parhaat tulokset</string>
   <string name="TR_SCREENSTATISTICS_COL_SONG">Laulu</string>
   <string name="TR_SCREENSTATISTICS_COL_TIMES">Kertaa</string>
   <string name="TR_SCREENSTATISTICS_COL_GENRE">Genre</string>
@@ -190,6 +197,7 @@
   <string name="TR_JUKEBOX_SECTION_90">90 sekuntia</string>
   <string name="TR_SCREENJUKEBOXPLAYER_SKIPINTRO">Ohita intro</string>
   <string name="TR_SCREENJUKEBOXPLAYER_SING">Laula nyt</string>
+  <string name="TR_SCREENJUKEBOXPLAYER_NEXT">Seuraavaksi</string>
   <string name="TR_SCREENJUKEBOXPLAYER_QUEUE">Jono</string>
   <string name="TR_SCREENJUKEBOXPLAYER_SEARCH">Hae kirjoittamalla</string>
   <string name="TR_SCREENJUKEBOXPLAYER_QUEUEHELP">Enter: Soita seuraava, Enter uudestaan: Soita nyt</string>
