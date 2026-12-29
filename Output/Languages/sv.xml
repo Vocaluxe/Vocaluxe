@@ -119,6 +119,8 @@
   <string name="TR_SCREENSTATISTICS_TITLE">Statistik</string>
   <string name="TR_SCREENSTATISTICS_HINT">Navigera = Välj en ruta • Enter = Öppna detaljer • Esc = Tillbaka till huvudmenyn</string>
   <string name="TR_SCREENSTATISTICS_DETAILHINT">Vänster/höger = Byt vy • Uppåt/nedåt = Bläddra • Esc = Tillbaka till statistiken</string>
+  <string name="TR_SCREENSTATISTICS_PLAYERSHINT">Vänster/höger = Byt vy • Uppåt/nedåt = Välj spelare • Enter = Öppna profil • Esc = Tillbaka till statistiken</string>
+  <string name="TR_SCREENSTATISTICS_PROFILEHINT">Vänster/höger = Byt spelare • Esc = Tillbaka till spelarlistan</string>
   <string name="TR_SCREENSTATISTICS_OVERVIEW">Översikt</string>
   <string name="TR_SCREENSTATISTICS_RECENT">Nyligen sjungna</string>
   <string name="TR_SCREENSTATISTICS_BEST">Bästalista</string>
@@ -141,6 +143,13 @@
   <string name="TR_SCREENSTATISTICS_TODAY">I dag</string>
   <string name="TR_SCREENSTATISTICS_YESTERDAY">I går</string>
   <string name="TR_SCREENSTATISTICS_NODATA">Inga data ännu</string>
+  <string name="TR_SCREENSTATISTICS_BESTSCORE">Bästa poäng</string>
+  <string name="TR_SCREENSTATISTICS_HIGHSCORES">Rekord</string>
+  <string name="TR_SCREENSTATISTICS_MOSTHIGHSCORES">Flest rekord</string>
+  <string name="TR_SCREENSTATISTICS_DUETS">Duetter</string>
+  <string name="TR_SCREENSTATISTICS_FAVORITESONG">Favoritlåt</string>
+  <string name="TR_SCREENSTATISTICS_HISTORY">Senaste resultat</string>
+  <string name="TR_SCREENSTATISTICS_BESTRESULTS">Bästa resultat</string>
   <string name="TR_SCREENSTATISTICS_COL_SONG">Låt</string>
   <string name="TR_SCREENSTATISTICS_COL_TIMES">Antal gånger</string>
   <string name="TR_SCREENSTATISTICS_COL_GENRE">Genre</string>
@@ -188,6 +197,7 @@
   <string name="TR_JUKEBOX_SECTION_90">90 sekunder</string>
   <string name="TR_SCREENJUKEBOXPLAYER_SKIPINTRO">Hoppa över introt</string>
   <string name="TR_SCREENJUKEBOXPLAYER_SING">Sjung nu</string>
+  <string name="TR_SCREENJUKEBOXPLAYER_NEXT">Härnäst</string>
   <string name="TR_SCREENJUKEBOXPLAYER_QUEUE">Kö</string>
   <string name="TR_SCREENJUKEBOXPLAYER_SEARCH">Skriv för att söka</string>
   <string name="TR_SCREENJUKEBOXPLAYER_QUEUEHELP">Enter: Spela härnäst, Enter igen: Spela nu</string>
