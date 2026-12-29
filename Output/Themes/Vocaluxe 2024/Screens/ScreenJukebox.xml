@@ -2,7 +2,7 @@
 <Screen xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
   <Informations>
     <ScreenName>ScreenJukebox</ScreenName>
-    <ScreenVersion>1</ScreenVersion>
+    <ScreenVersion>2</ScreenVersion>
   </Informations>
   <Backgrounds>
     <Background Name="Background1">
@@ -57,7 +57,7 @@
     </Text>
     <Text Name="TextPlaylist">
       <X>112.5</X>
-      <Y>250.5</Y>
+      <Y>242.5</Y>
       <Z>0</Z>
       <H>40.5</H>
       <MaxW>0</MaxW>
@@ -71,7 +71,7 @@
     </Text>
     <Text Name="TextSorting">
       <X>112.5</X>
-      <Y>250.5</Y>
+      <Y>324.5</Y>
       <Z>0</Z>
       <H>40.5</H>
       <MaxW>0</MaxW>
@@ -85,7 +85,7 @@
     </Text>
     <Text Name="TextCategory">
       <X>112.5</X>
-      <Y>340.5</Y>
+      <Y>406.5</Y>
       <Z>0</Z>
       <H>40.5</H>
       <MaxW>0</MaxW>
@@ -99,7 +99,7 @@
     </Text>
     <Text Name="TextOrder">
       <X>112.5</X>
-      <Y>430.5</Y>
+      <Y>488.5</Y>
       <Z>0</Z>
       <H>40.5</H>
       <MaxW>0</MaxW>
@@ -113,7 +113,7 @@
     </Text>
     <Text Name="TextSection">
       <X>112.5</X>
-      <Y>520.5</Y>
+      <Y>570.5</Y>
       <Z>0</Z>
       <H>40.5</H>
       <MaxW>0</MaxW>
@@ -127,7 +127,7 @@
     </Text>
     <Text Name="TextLyrics">
       <X>112.5</X>
-      <Y>610.5</Y>
+      <Y>652.5</Y>
       <Z>0</Z>
       <H>40.5</H>
       <MaxW>0</MaxW>
@@ -141,7 +141,7 @@
     </Text>
     <Text Name="TextAudioMode">
       <X>112.5</X>
-      <Y>700.5</Y>
+      <Y>734.5</Y>
       <Z>0</Z>
       <H>40.5</H>
       <MaxW>0</MaxW>
@@ -155,7 +155,7 @@
     </Text>
     <Text Name="TextVideo">
       <X>112.5</X>
-      <Y>790.5</Y>
+      <Y>816.5</Y>
       <Z>0</Z>
       <H>40.5</H>
       <MaxW>0</MaxW>
@@ -308,21 +308,21 @@
       <SkinArrowRightSelected>SelectSlideArrowRight</SkinArrowRightSelected>
       <Rect>
         <X>750</X>
-        <Y>240</Y>
+        <Y>232</Y>
         <W>1072.5</W>
         <H>75</H>
         <Z>0</Z>
       </Rect>
       <RectArrowLeft>
         <X>757.5</X>
-        <Y>247.5</Y>
+        <Y>239.5</Y>
         <W>60</W>
         <H>60</H>
         <Z>0</Z>
       </RectArrowLeft>
       <RectArrowRight>
         <X>1755</X>
-        <Y>247.5</Y>
+        <Y>239.5</Y>
         <W>60</W>
         <H>60</H>
         <Z>0</Z>
@@ -350,21 +350,21 @@
       <SkinArrowRightSelected>SelectSlideArrowRight</SkinArrowRightSelected>
       <Rect>
         <X>750</X>
-        <Y>240</Y>
+        <Y>314</Y>
         <W>1072.5</W>
         <H>75</H>
         <Z>0</Z>
       </Rect>
       <RectArrowLeft>
         <X>757.5</X>
-        <Y>247.5</Y>
+        <Y>321.5</Y>
         <W>60</W>
         <H>60</H>
         <Z>0</Z>
       </RectArrowLeft>
       <RectArrowRight>
         <X>1755</X>
-        <Y>247.5</Y>
+        <Y>321.5</Y>
         <W>60</W>
         <H>60</H>
         <Z>0</Z>
@@ -392,21 +392,21 @@
       <SkinArrowRightSelected>SelectSlideArrowRight</SkinArrowRightSelected>
       <Rect>
         <X>750</X>
-        <Y>330</Y>
+        <Y>396</Y>
         <W>1072.5</W>
         <H>75</H>
         <Z>0</Z>
       </Rect>
       <RectArrowLeft>
         <X>757.5</X>
-        <Y>337.5</Y>
+        <Y>403.5</Y>
         <W>60</W>
         <H>60</H>
         <Z>0</Z>
       </RectArrowLeft>
       <RectArrowRight>
         <X>1755</X>
-        <Y>337.5</Y>
+        <Y>403.5</Y>
         <W>60</W>
         <H>60</H>
         <Z>0</Z>
@@ -434,21 +434,21 @@
       <SkinArrowRightSelected>SelectSlideArrowRight</SkinArrowRightSelected>
       <Rect>
         <X>750</X>
-        <Y>420</Y>
+        <Y>478</Y>
         <W>1072.5</W>
         <H>75</H>
         <Z>0</Z>
       </Rect>
       <RectArrowLeft>
         <X>757.5</X>
-        <Y>427.5</Y>
+        <Y>485.5</Y>
         <W>60</W>
         <H>60</H>
         <Z>0</Z>
       </RectArrowLeft>
       <RectArrowRight>
         <X>1755</X>
-        <Y>427.5</Y>
+        <Y>485.5</Y>
         <W>60</W>
         <H>60</H>
         <Z>0</Z>
@@ -476,21 +476,21 @@
       <SkinArrowRightSelected>SelectSlideArrowRight</SkinArrowRightSelected>
       <Rect>
         <X>750</X>
-        <Y>510</Y>
+        <Y>560</Y>
         <W>1072.5</W>
         <H>75</H>
         <Z>0</Z>
       </Rect>
       <RectArrowLeft>
         <X>757.5</X>
-        <Y>517.5</Y>
+        <Y>567.5</Y>
         <W>60</W>
         <H>60</H>
         <Z>0</Z>
       </RectArrowLeft>
       <RectArrowRight>
         <X>1755</X>
-        <Y>517.5</Y>
+        <Y>567.5</Y>
         <W>60</W>
         <H>60</H>
         <Z>0</Z>
@@ -518,21 +518,21 @@
       <SkinArrowRightSelected>SelectSlideArrowRight</SkinArrowRightSelected>
       <Rect>
         <X>750</X>
-        <Y>600</Y>
+        <Y>642</Y>
         <W>1072.5</W>
         <H>75</H>
         <Z>0</Z>
       </Rect>
       <RectArrowLeft>
         <X>757.5</X>
-        <Y>607.5</Y>
+        <Y>649.5</Y>
         <W>60</W>
         <H>60</H>
         <Z>0</Z>
       </RectArrowLeft>
       <RectArrowRight>
         <X>1755</X>
-        <Y>607.5</Y>
+        <Y>649.5</Y>
         <W>60</W>
         <H>60</H>
         <Z>0</Z>
@@ -560,21 +560,21 @@
       <SkinArrowRightSelected>SelectSlideArrowRight</SkinArrowRightSelected>
       <Rect>
         <X>750</X>
-        <Y>690</Y>
+        <Y>724</Y>
         <W>1072.5</W>
         <H>75</H>
         <Z>0</Z>
       </Rect>
       <RectArrowLeft>
         <X>757.5</X>
-        <Y>697.5</Y>
+        <Y>731.5</Y>
         <W>60</W>
         <H>60</H>
         <Z>0</Z>
       </RectArrowLeft>
       <RectArrowRight>
         <X>1755</X>
-        <Y>697.5</Y>
+        <Y>731.5</Y>
         <W>60</W>
         <H>60</H>
         <Z>0</Z>
@@ -602,21 +602,21 @@
       <SkinArrowRightSelected>SelectSlideArrowRight</SkinArrowRightSelected>
       <Rect>
         <X>750</X>
-        <Y>780</Y>
+        <Y>806</Y>
         <W>1072.5</W>
         <H>75</H>
         <Z>0</Z>
       </Rect>
       <RectArrowLeft>
         <X>757.5</X>
-        <Y>787.5</Y>
+        <Y>813.5</Y>
         <W>60</W>
         <H>60</H>
         <Z>0</Z>
       </RectArrowLeft>
       <RectArrowRight>
         <X>1755</X>
-        <Y>787.5</Y>
+        <Y>813.5</Y>
         <W>60</W>
         <H>60</H>
         <Z>0</Z>

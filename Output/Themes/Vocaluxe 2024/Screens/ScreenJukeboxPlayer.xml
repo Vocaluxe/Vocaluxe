@@ -2,7 +2,7 @@
 <Screen xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
   <Informations>
     <ScreenName>ScreenJukeboxPlayer</ScreenName>
-    <ScreenVersion>1</ScreenVersion>
+    <ScreenVersion>2</ScreenVersion>
   </Informations>
   <Backgrounds>
     <Background Name="Background1">
@@ -179,6 +179,39 @@
         <Z>-0.75</Z>
       </Rect>
     </Static>
+    <Static Name="StaticStageCover">
+      <Skin />
+      <Color Name="White" />
+      <Rect>
+        <X>730</X>
+        <Y>75</Y>
+        <W>460</W>
+        <H>460</H>
+        <Z>-0.3</Z>
+      </Rect>
+    </Static>
+    <Static Name="StaticNextBG">
+      <Skin>CoverTextBackground</Skin>
+      <Color Name="StaticColorAlpha" />
+      <Rect>
+        <X>1400</X>
+        <Y>785</Y>
+        <W>460</W>
+        <H>115</H>
+        <Z>-0.5</Z>
+      </Rect>
+    </Static>
+    <Static Name="StaticNextCover">
+      <Skin />
+      <Color Name="White" />
+      <Rect>
+        <X>1412</X>
+        <Y>797</Y>
+        <W>91</W>
+        <H>91</H>
+        <Z>-0.6</Z>
+      </Rect>
+    </Static>
   </Statics>
   <Texts>
     <Text Name="TextInfoTitle">
@@ -346,6 +379,90 @@
       <Align>Left</Align>
       <ResizeAlign>Center</ResizeAlign>
       <Style>Normal</Style>
+      <Font>Outline</Font>
+      <Text />
+    </Text>
+    <Text Name="TextStageTitle">
+      <X>960</X>
+      <Y>560</Y>
+      <Z>-0.8</Z>
+      <H>64</H>
+      <MaxW>1080</MaxW>
+      <Color Name="TextColor" />
+      <SelColor Name="TextSelColor" />
+      <Align>Center</Align>
+      <ResizeAlign>Center</ResizeAlign>
+      <Style>Bold</Style>
+      <Font>Outline</Font>
+      <Text />
+    </Text>
+    <Text Name="TextStageArtist">
+      <X>960</X>
+      <Y>632</Y>
+      <Z>-0.8</Z>
+      <H>44</H>
+      <MaxW>1080</MaxW>
+      <Color Name="TextColor" />
+      <SelColor Name="TextSelColor" />
+      <Align>Center</Align>
+      <ResizeAlign>Center</ResizeAlign>
+      <Style>Bold</Style>
+      <Font>Outline</Font>
+      <Text />
+    </Text>
+    <Text Name="TextStagePosition">
+      <X>960</X>
+      <Y>692</Y>
+      <Z>-0.8</Z>
+      <H>30</H>
+      <MaxW>600</MaxW>
+      <Color Name="TextColorAlpha" />
+      <SelColor Name="TextSelColor" />
+      <Align>Center</Align>
+      <ResizeAlign>Center</ResizeAlign>
+      <Style>Bold</Style>
+      <Font>Outline</Font>
+      <Text />
+    </Text>
+    <Text Name="TextNextLabel">
+      <X>1522</X>
+      <Y>797</Y>
+      <Z>-0.8</Z>
+      <H>24</H>
+      <MaxW>320</MaxW>
+      <Color Name="ButtonSelColor" />
+      <SelColor Name="TextSelColor" />
+      <Align>Left</Align>
+      <ResizeAlign>Center</ResizeAlign>
+      <Style>Bold</Style>
+      <Font>Outline</Font>
+      <Text />
+    </Text>
+    <Text Name="TextNextTitle">
+      <X>1522</X>
+      <Y>822</Y>
+      <Z>-0.8</Z>
+      <H>36</H>
+      <MaxW>320</MaxW>
+      <Color Name="TextColor" />
+      <SelColor Name="TextSelColor" />
+      <Align>Left</Align>
+      <ResizeAlign>Center</ResizeAlign>
+      <Style>Bold</Style>
+      <Font>Outline</Font>
+      <Text />
+    </Text>
+    <Text Name="TextNextArtist">
+      <X>1522</X>
+      <Y>861</Y>
+      <Z>-0.8</Z>
+      <H>27</H>
+      <MaxW>320</MaxW>
+      <Color Name="TextColor" />
+      <SelColor Name="TextSelColor" />
+      <Align>Left</Align>
+      <ResizeAlign>Center</ResizeAlign>
+      <Style>Bold</Style>
       <Font>Outline</Font>
       <Text />
     </Text>

@@ -1,6 +1,12 @@
 ScreenJukeboxPlayer
 
 ++++++++++
+Version 2:
+
+Added static "StaticStageCover" and texts "TextStageTitle", "TextStageArtist" and "TextStagePosition" (shown for songs without video and background picture)
+Added statics "StaticNextBG" and "StaticNextCover" and texts "TextNextLabel", "TextNextTitle" and "TextNextArtist" (next song, shown before the current song ends)
+
+++++++++++
 Version 1:
 
 New screen: jukebox playback with video, lyrics, song info, control bar and queue

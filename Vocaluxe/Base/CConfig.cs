@@ -253,6 +253,28 @@ namespace Vocaluxe.Base
             [DefaultValue(70)]
             public int SongCountCoverThreshold;
         }
+
+        public struct SConfigJukebox
+        {
+            [DefaultValue(ESongSource.TR_SONGSOURCE_ALLSONGS)]
+            public ESongSource Source;
+            [DefaultValue("")]
+            public string Playlist;
+            [DefaultValue(ESongSorting.TR_CONFIG_GENRE)]
+            public ESongSorting Sorting;
+            [DefaultValue("")]
+            public string Category;
+            [DefaultValue(EJukeboxOrder.TR_JUKEBOX_ORDER_RANDOM)]
+            public EJukeboxOrder Order;
+            [DefaultValue(EJukeboxSection.TR_JUKEBOX_SECTION_FULL)]
+            public EJukeboxSection Section;
+            [DefaultValue(EOffOn.TR_CONFIG_ON)]
+            public EOffOn ShowLyrics;
+            [DefaultValue(EOffOn.TR_CONFIG_ON)]
+            public EOffOn ShowVideo;
+            [DefaultValue(EAudioMode.TR_AUDIOMODE_NORMAL)]
+            public EAudioMode AudioMode;
+        }
 #pragma warning restore 649
         // ReSharper restore UnassignedField.Global
 
@@ -269,6 +291,7 @@ namespace Vocaluxe.Base
             public SConfigVideo Video;
             public SConfigRecord Record;
             public SConfigServer Server;
+            public SConfigJukebox Jukebox;
         }
 
         public static SConfig Config;
@@ -442,6 +465,13 @@ namespace Vocaluxe.Base
 
         private static void _HandleXmlError(CXmlException e)
         {
+            if (e is CXmlMissingElementException)
+            {
+                _RewriteConfig = true;
+                CLog.Information("Config: {Message}", CLog.Params(e.ToString()));
+                return;
+            }
+
             _XmlErrorsOccured = true;
             CLog.Warning("Config: {Message}", CLog.Params(e.ToString()));
         }
@@ -687,6 +717,12 @@ namespace Vocaluxe.Base
                 case "SongCountCoverThreshold":
                     return
                         "Threshold of songs for that covers will not longer be included in get-all-songs-requests (e.g. song list) (default: 70) [-1..65535] -1 => always deliver covers";
+                case "Source":
+                    return "Songs of the jukebox: " + CHelper.ListStrings(Enum.GetNames(typeof(ESongSource)));
+                case "Order":
+                    return "Order of the songs in the jukebox: " + CHelper.ListStrings(Enum.GetNames(typeof(EJukeboxOrder)));
+                case "Section":
+                    return "Played part of the songs in the jukebox: " + CHelper.ListStrings(Enum.GetNames(typeof(EJukeboxSection)));
                 case "Stretch":
                     return "Stretch view to full window size: " + CHelper.ListStrings(Enum.GetNames(typeof(EOffOn)));
                 default:

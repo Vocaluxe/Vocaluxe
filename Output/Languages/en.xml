@@ -190,6 +190,7 @@
   <string name="TR_JUKEBOX_SECTION_90">90 seconds</string>
   <string name="TR_SCREENJUKEBOXPLAYER_SKIPINTRO">Skip intro</string>
   <string name="TR_SCREENJUKEBOXPLAYER_SING">Sing now</string>
+  <string name="TR_SCREENJUKEBOXPLAYER_NEXT">Next up</string>
   <string name="TR_SCREENJUKEBOXPLAYER_QUEUE">Queue</string>
   <string name="TR_SCREENJUKEBOXPLAYER_SEARCH">Type to search</string>
   <string name="TR_SCREENJUKEBOXPLAYER_QUEUEHELP">Enter: Play next, Enter again: Play now</string>

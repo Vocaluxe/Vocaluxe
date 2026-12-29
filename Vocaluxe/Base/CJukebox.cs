@@ -59,15 +59,50 @@ namespace Vocaluxe.Base
     {
         private static readonly List<CJukeboxEntry> _Queue = new List<CJukeboxEntry>();
 
-        public static ESongSource Source { get; set; } = ESongSource.TR_SONGSOURCE_ALLSONGS;
         public static int PlaylistId { get; set; } = -1;
-        public static ESongSorting Sorting { get; set; } = ESongSorting.TR_CONFIG_GENRE;
         public static int Category { get; set; }
-        public static EJukeboxOrder Order { get; set; } = EJukeboxOrder.TR_JUKEBOX_ORDER_RANDOM;
-        public static EJukeboxSection Section { get; set; } = EJukeboxSection.TR_JUKEBOX_SECTION_FULL;
-        public static bool ShowLyrics { get; set; } = true;
-        public static bool ShowVideo { get; set; } = true;
-        public static EAudioMode AudioMode { get; set; } = EAudioMode.TR_AUDIOMODE_NORMAL;
+
+        public static ESongSource Source
+        {
+            get { return CConfig.Config.Jukebox.Source; }
+            set { CConfig.Config.Jukebox.Source = value; }
+        }
+
+        public static ESongSorting Sorting
+        {
+            get { return CConfig.Config.Jukebox.Sorting; }
+            set { CConfig.Config.Jukebox.Sorting = value; }
+        }
+
+        public static EJukeboxOrder Order
+        {
+            get { return CConfig.Config.Jukebox.Order; }
+            set { CConfig.Config.Jukebox.Order = value; }
+        }
+
+        public static EJukeboxSection Section
+        {
+            get { return CConfig.Config.Jukebox.Section; }
+            set { CConfig.Config.Jukebox.Section = value; }
+        }
+
+        public static bool ShowLyrics
+        {
+            get { return CConfig.Config.Jukebox.ShowLyrics == EOffOn.TR_CONFIG_ON; }
+            set { CConfig.Config.Jukebox.ShowLyrics = value ? EOffOn.TR_CONFIG_ON : EOffOn.TR_CONFIG_OFF; }
+        }
+
+        public static bool ShowVideo
+        {
+            get { return CConfig.Config.Jukebox.ShowVideo == EOffOn.TR_CONFIG_ON; }
+            set { CConfig.Config.Jukebox.ShowVideo = value ? EOffOn.TR_CONFIG_ON : EOffOn.TR_CONFIG_OFF; }
+        }
+
+        public static EAudioMode AudioMode
+        {
+            get { return CConfig.Config.Jukebox.AudioMode; }
+            set { CConfig.Config.Jukebox.AudioMode = value; }
+        }
 
         public static bool Shuffle { get; private set; }
         public static bool Repeat { get; set; }
@@ -92,6 +127,11 @@ namespace Vocaluxe.Base
                 var next = _GetNextIndex();
                 return next >= 0 ? _Queue[next] : null;
             }
+        }
+
+        public static CJukeboxEntry AnnouncedEntry
+        {
+            get { return Current + 1 < _Queue.Count || !Shuffle ? NextEntry : null; }
         }
 
         public static List<int> GetSongIds()
