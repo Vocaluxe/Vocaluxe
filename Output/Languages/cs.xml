@@ -119,6 +119,8 @@
   <string name="TR_SCREENSTATISTICS_TITLE">Statistika</string>
   <string name="TR_SCREENSTATISTICS_HINT">Navigace = Výběr dlaždice • Enter = Otevřít podrobnosti • ESC = Zpět do hlavní nabídky</string>
   <string name="TR_SCREENSTATISTICS_DETAILHINT">Vlevo/Vpravo = Změnit zobrazení • Nahoru/Dolů = Posouvat • ESC = Zpět ke statistikám</string>
+  <string name="TR_SCREENSTATISTICS_PLAYERSHINT">Vlevo/Vpravo = Změnit zobrazení • Nahoru/Dolů = Vybrat hráče • Enter = Otevřít profil • ESC = Zpět ke statistikám</string>
+  <string name="TR_SCREENSTATISTICS_PROFILEHINT">Vlevo/Vpravo = Změnit hráče • ESC = Zpět na seznam hráčů</string>
   <string name="TR_SCREENSTATISTICS_OVERVIEW">Přehled</string>
   <string name="TR_SCREENSTATISTICS_RECENT">Nedávno zpíváno</string>
   <string name="TR_SCREENSTATISTICS_BEST">Seznam nejlepších</string>
@@ -126,13 +128,11 @@
   <string name="TR_SCREENSTATISTICS_SONGS">Písně</string>
   <string name="TR_SCREENSTATISTICS_SUNG">zpíváno</string>
   <string name="TR_SCREENSTATISTICS_PLAYERCOUNT">Hráči</string>
-  <string name="TR_SCREENSTATISTICS_COVERAGE">Zpívaná sbírka: {0} %</string>
   <string name="TR_SCREENSTATISTICS_MOSTSUNG">Nejčastěji zpíváno</string>
   <string name="TR_SCREENSTATISTICS_GENRES">Žánry</string>
   <string name="TR_SCREENSTATISTICS_LANGUAGES">Jazyky</string>
   <string name="TR_SCREENSTATISTICS_NEVERSUNG">Nikdy nezpíváno</string>
   <string name="TR_SCREENSTATISTICS_ALLPLAYERS">Všichni hráči</string>
-  <string name="TR_SCREENSTATISTICS_PLAYERSONGS">{0} · {1} písně</string>
   <string name="TR_SCREENSTATISTICS_AVERAGE">Ø {0}</string>
   <string name="TR_SCREENSTATISTICS_PLAYERDETAIL">{0} písně · nejlepší {1}</string>
   <string name="TR_SCREENSTATISTICS_MOSTSONGS">Většina písní</string>
@@ -143,6 +143,13 @@
   <string name="TR_SCREENSTATISTICS_TODAY">Dnes</string>
   <string name="TR_SCREENSTATISTICS_YESTERDAY">Včera</string>
   <string name="TR_SCREENSTATISTICS_NODATA">Zatím nejsou dostupné žádné údaje</string>
+  <string name="TR_SCREENSTATISTICS_BESTSCORE">Nejlepší skóre</string>
+  <string name="TR_SCREENSTATISTICS_HIGHSCORES">Rekordy</string>
+  <string name="TR_SCREENSTATISTICS_MOSTHIGHSCORES">Nejvíce rekordů</string>
+  <string name="TR_SCREENSTATISTICS_DUETS">Duety</string>
+  <string name="TR_SCREENSTATISTICS_FAVORITESONG">Oblíbená píseň</string>
+  <string name="TR_SCREENSTATISTICS_HISTORY">Poslední výsledky</string>
+  <string name="TR_SCREENSTATISTICS_BESTRESULTS">Nejlepší výsledky</string>
   <string name="TR_SCREENSTATISTICS_COL_SONG">Píseň</string>
   <string name="TR_SCREENSTATISTICS_COL_TIMES">Kolikrát</string>
   <string name="TR_SCREENSTATISTICS_COL_GENRE">Žánr</string>
@@ -190,6 +197,7 @@
   <string name="TR_JUKEBOX_SECTION_90">90 sekund</string>
   <string name="TR_SCREENJUKEBOXPLAYER_SKIPINTRO">Přeskočit předehru</string>
   <string name="TR_SCREENJUKEBOXPLAYER_SING">Zazpívat nyní</string>
+  <string name="TR_SCREENJUKEBOXPLAYER_NEXT">Následuje</string>
   <string name="TR_SCREENJUKEBOXPLAYER_QUEUE">Řada</string>
   <string name="TR_SCREENJUKEBOXPLAYER_SEARCH">Zadejte text pro vyhledávání</string>
   <string name="TR_SCREENJUKEBOXPLAYER_QUEUEHELP">Stiskněte klávesu Enter: Přehrát další, stiskněte klávesu Enter znovu: Přehrát nyní</string>
