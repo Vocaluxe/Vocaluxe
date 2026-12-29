@@ -32,7 +32,8 @@ namespace VocaluxeLib.PartyModes
 
         private const float _PanelX = 60f;
         private const float _PanelW = 1800f;
-        private const float _RowH = 100f;
+        private const float _MaxRowH = 100f;
+        private const float _MinMargin = 15f;
         private const float _AreaTop = 132.5f;
         private const float _AreaBottom = 885f;
         private const float _LineSpace = 40f;
@@ -45,7 +46,7 @@ namespace VocaluxeLib.PartyModes
         private const float _ActiveZ = 0.65f;
         private const float _BarZ = 0.6f;
 
-        public static readonly SColorF PanelColor = new SColorF(0.1f, 0.09f, 0.25f, 0.75f);
+        public static readonly SColorF PanelColor = new SColorF(0.1f, 0.09f, 0.25f, 0.5f);
         private static readonly SColorF _LineColor = new SColorF(1f, 1f, 1f, 0.18f);
         private static readonly SColorF _ValueColor = new SColorF(1f, 1f, 1f, 0.55f);
 
@@ -54,12 +55,13 @@ namespace VocaluxeLib.PartyModes
         private readonly CStatic _Panel;
         private readonly CStatic _ActiveRow;
         private readonly CStatic _ActiveBar;
-        private readonly SColorF _Color;
+        private readonly SColorF _SelectedValueColor;
         private readonly int _MaxVisibleRows;
+        private readonly float _RowH;
 
-        public CPartySettingsPanel(int partyModeId, SColorF color, IEnumerable<CSelectSlide> slides, IEnumerable<CText> texts, int maxVisibleRows)
+        public CPartySettingsPanel(int partyModeId, SColorF color, IEnumerable<CSelectSlide> slides, IEnumerable<CText> texts, int maxVisibleRows, SColorF? selectedValueColor = null)
         {
-            _Color = color;
+            _SelectedValueColor = selectedValueColor ?? color;
             var labels = texts.ToList();
             foreach (var slide in slides.OrderBy(slide => slide.Y))
             {
@@ -74,6 +76,7 @@ namespace VocaluxeLib.PartyModes
             }
 
             _MaxVisibleRows = maxVisibleRows > 0 ? maxVisibleRows : _Rows.Count;
+            _RowH = Math.Min(_MaxRowH, (_AreaBottom - _AreaTop - 2 * _MinMargin) / _MaxVisibleRows);
             _Panel = new CStatic(partyModeId, string.Empty, PanelColor, new SRectF(_PanelX, 0f, _PanelW, 0f, _PanelZ));
             _ActiveRow = new CStatic(partyModeId, string.Empty, GetActiveColor(color), new SRectF(_PanelX, 0f, _PanelW, _RowH, _ActiveZ));
             _ActiveBar = new CStatic(partyModeId, string.Empty, color, new SRectF(_PanelX, 0f, _BarW, _RowH, _BarZ));
@@ -97,7 +100,7 @@ namespace VocaluxeLib.PartyModes
         {
             foreach (var row in _Rows)
             {
-                row.Slide.SetRowStyle(_ValueColor, _Color);
+                row.Slide.SetRowStyle(_ValueColor, _SelectedValueColor);
             }
         }
 

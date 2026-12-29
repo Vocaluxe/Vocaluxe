@@ -139,4 +139,15 @@
     <ServerPort>3000</ServerPort>
     <SongCountCoverThreshold>70</SongCountCoverThreshold>
   </Server>
+  <Jukebox>
+    <Source>TR_SONGSOURCE_ALLSONGS</Source>
+    <Playlist />
+    <Sorting>TR_CONFIG_GENRE</Sorting>
+    <Category />
+    <Order>TR_JUKEBOX_ORDER_RANDOM</Order>
+    <Section>TR_JUKEBOX_SECTION_FULL</Section>
+    <ShowLyrics>TR_CONFIG_ON</ShowLyrics>
+    <ShowVideo>TR_CONFIG_ON</ShowVideo>
+    <AudioMode>TR_AUDIOMODE_NORMAL</AudioMode>
+  </Jukebox>
 </root>

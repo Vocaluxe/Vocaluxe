@@ -20,9 +20,11 @@ using System.Collections.Generic;
 using System.Diagnostics;
 using System.IO;
 using System.Linq;
+using SkiaSharp;
 using Vocaluxe.Base;
 using VocaluxeLib;
 using VocaluxeLib.Draw;
+using VocaluxeLib.Log;
 using VocaluxeLib.Menu;
 using VocaluxeLib.Songs;
 using VocaluxeLib.Utils.Player;
@@ -33,7 +35,7 @@ namespace Vocaluxe.Screens
     {
         protected override int _ScreenVersion
         {
-            get { return 1; }
+            get { return 2; }
         }
 
         private sealed class CTrack
@@ -45,6 +47,7 @@ namespace Vocaluxe.Screens
             public float End;
             public CTextureRef Background;
             public bool FadeInBackground = true;
+            public bool HasStage;
             public readonly Stopwatch FadeTimer = new Stopwatch();
             public readonly Stopwatch ShowTimer = new Stopwatch();
         }
@@ -75,6 +78,10 @@ namespace Vocaluxe.Screens
         private const string _StaticAudioModeInstrumental = "StaticAudioModeInstrumental";
         private const string _StaticAudioModeIcon = "StaticAudioModeIcon";
 
+        private const string _StaticStageCover = "StaticStageCover";
+        private const string _StaticNextBG = "StaticNextBG";
+        private const string _StaticNextCover = "StaticNextCover";
+
         private const string _TextInfoTitle = "TextInfoTitle";
         private const string _TextInfoArtist = "TextInfoArtist";
         private const string _TextInfoPosition = "TextInfoPosition";
@@ -87,6 +94,13 @@ namespace Vocaluxe.Screens
         private const string _TextQueueHelp2 = "TextQueueHelp2";
         private const string _TextQueueEntryTitle = "TextQueueEntryTitle";
         private const string _TextQueueEntryArtist = "TextQueueEntryArtist";
+
+        private const string _TextStageTitle = "TextStageTitle";
+        private const string _TextStageArtist = "TextStageArtist";
+        private const string _TextStagePosition = "TextStagePosition";
+        private const string _TextNextLabel = "TextNextLabel";
+        private const string _TextNextTitle = "TextNextTitle";
+        private const string _TextNextArtist = "TextNextArtist";
 
         private const string _LyricMain = "LyricMain";
         private const string _LyricSub = "LyricSub";
@@ -115,10 +129,22 @@ namespace Vocaluxe.Screens
         private const float _RestartThreshold = 3f;
         private const float _DimmedAlpha = 0.35f;
         private const float _BackgroundFadeTime = 3f;
+        private const float _StageFadeSpeed = 2.5f;
+        private const float _StageIdleOffset = 55f;
+        private const float _NextDuration = 12f;
+        private const float _SeekStep = 10f;
+        private const float _SeekDelay = 0.2f;
+        private const float _SeekEndSpace = 1f;
+        private const float _TimeBarTolerance = 14f;
+        private const int _BackdropW = 480;
+        private const int _BackdropH = 270;
+        private const float _BackdropBlur = 28f;
+        private const byte _BackdropDim = 120;
 
         private readonly Stopwatch _InputTimer = new Stopwatch();
         private readonly Stopwatch _InfoTimer = new Stopwatch();
         private readonly Stopwatch _FrameTimer = new Stopwatch();
+        private readonly Stopwatch _SeekTimer = new Stopwatch();
         private readonly List<CTrack> _FadingTracks = new List<CTrack>();
         private readonly List<CQueueRow> _QueueRows = new List<CQueueRow>();
         private readonly List<int> _Filtered = new List<int>();
@@ -126,10 +152,15 @@ namespace Vocaluxe.Screens
         private readonly List<IMenuElement> _BarElements = new List<IMenuElement>();
         private readonly List<IMenuElement> _QueueElements = new List<IMenuElement>();
         private readonly List<IMenuElement> _LyricElements = new List<IMenuElement>();
+        private readonly List<IMenuElement> _StageElements = new List<IMenuElement>();
+        private readonly List<IMenuElement> _StageUiElements = new List<IMenuElement>();
+        private readonly List<IMenuElement> _NextElements = new List<IMenuElement>();
         private readonly Dictionary<string, SColorF> _ButtonColors = new Dictionary<string, SColorF>();
 
         private CTrack _Current;
         private CTrack _Preloaded;
+        private CJukeboxEntry _StageEntry;
+        private CJukeboxEntry _NextEntry;
         private bool _PreloadTried;
         private bool _Paused;
         private bool _Leaving;
@@ -140,6 +171,13 @@ namespace Vocaluxe.Screens
         private int _CurrentLine = -1;
         private float _UiAlpha = 1f;
         private float _InfoAlpha = 1f;
+        private float _StageAlpha;
+        private float _StageShift;
+        private float _StageX;
+        private float _StageShiftWidth;
+        private float _NextAlpha;
+        private float _SeekTarget = -1f;
+        private bool _Dragging;
         private float _LyricBarOffset;
         private float _TimeBarWidth;
         private int _VisibleRows = 1;
@@ -162,12 +200,13 @@ namespace Vocaluxe.Screens
             {
                 _StaticInfoBG, _StaticInfoCover, _StaticLyrics, _StaticBarBG, _StaticTimeBarBG, _StaticTimeBarFill, _StaticQueueBG, _StaticQueueSearch, _StaticQueueRow,
                 _StaticQueueRowPlaying, _StaticQueuePlaying, _StaticQueueCover, _StaticAudioModeNormal, _StaticAudioModeInstrumental,
-                _StaticAudioModeIcon
+                _StaticAudioModeIcon, _StaticStageCover, _StaticNextBG, _StaticNextCover
             };
             _ThemeTexts = new string[]
             {
                 _TextInfoTitle, _TextInfoArtist, _TextInfoPosition, _TextTimeElapsed, _TextTimeTotal, _TextQueueTitle, _TextQueueCount, _TextQueueSearch,
-                _TextQueueHelp, _TextQueueHelp2, _TextQueueEntryTitle, _TextQueueEntryArtist
+                _TextQueueHelp, _TextQueueHelp2, _TextQueueEntryTitle, _TextQueueEntryArtist, _TextStageTitle, _TextStageArtist, _TextStagePosition, _TextNextLabel,
+                _TextNextTitle, _TextNextArtist
             };
             _ThemeLyrics = new string[] { _LyricMain, _LyricSub, _LyricMainBar };
             _ThemeButtons = new string[]
@@ -204,6 +243,18 @@ namespace Vocaluxe.Screens
 
             _LyricElements.Clear();
             _LyricElements.AddRange(new IMenuElement[] { _Statics[_StaticLyrics], _Lyrics[_LyricMain], _Lyrics[_LyricSub] });
+
+            _StageElements.Clear();
+            _StageElements.AddRange(new IMenuElement[] { _Statics[_StaticStageCover], _Texts[_TextStageTitle], _Texts[_TextStageArtist] });
+            _StageUiElements.Clear();
+            _StageUiElements.Add(_Texts[_TextStagePosition]);
+            _StageX = _Statics[_StaticStageCover].X + _Statics[_StaticStageCover].W / 2f;
+            _StageShiftWidth = panel.X / 2f - _StageX;
+
+            _NextElements.Clear();
+            _NextElements.AddRange(new IMenuElement[]
+                { _Statics[_StaticNextBG], _Statics[_StaticNextCover], _Texts[_TextNextLabel], _Texts[_TextNextTitle], _Texts[_TextNextArtist] });
+            _Texts[_TextNextLabel].Text = "TR_SCREENJUKEBOXPLAYER_NEXT";
 
             _InfoElements.Clear();
             _InfoElements.AddRange(new IMenuElement[]
@@ -245,7 +296,14 @@ namespace Vocaluxe.Screens
             _QueueOpen = false;
             _Search = string.Empty;
             _UiAlpha = 1f;
-            _InfoAlpha = 1f;
+            _InfoAlpha = 0f;
+            _StageAlpha = 0f;
+            _StageShift = 0f;
+            _StageEntry = null;
+            _NextAlpha = 0f;
+            _NextEntry = null;
+            _SeekTarget = -1f;
+            _Dragging = false;
             _CurrentLine = -1;
             _InputTimer.Restart();
             _InfoTimer.Restart();
@@ -274,6 +332,7 @@ namespace Vocaluxe.Screens
         {
             base.OnClose();
             _DisposeAll();
+            CConfig.SaveConfig();
         }
 
         public override bool HandleInput(SKeyEvent keyEvent)
@@ -285,6 +344,12 @@ namespace Vocaluxe.Screens
 
             var hidden = _UiAlpha < 0.5f && _IsUiIdle();
             _InputTimer.Restart();
+            if (!_QueueOpen && !keyEvent.KeyPressed && keyEvent.ModShift && (keyEvent.Key == Keys.Left || keyEvent.Key == Keys.Right))
+            {
+                _SeekBy(keyEvent.Key == Keys.Left ? -_SeekStep : _SeekStep);
+                return true;
+            }
+
             if (hidden)
             {
                 return true;
@@ -336,6 +401,11 @@ namespace Vocaluxe.Screens
                 return true;
             }
 
+            if (_HandleTimeBarMouse(mouseEvent))
+            {
+                return true;
+            }
+
             if (_QueueOpen && _HandleQueueMouse(mouseEvent))
             {
                 return true;
@@ -378,11 +448,14 @@ namespace Vocaluxe.Screens
                 return true;
             }
 
+            _UpdateSeek();
             _UpdatePlayback();
             _UpdateFadingTracks();
             _UpdateLyrics();
             _UpdateQueueLayout();
             _UpdateUi(delta);
+            _UpdateStage(delta);
+            _UpdateNext(delta);
             _UpdateControls();
             return true;
         }
@@ -395,9 +468,11 @@ namespace Vocaluxe.Screens
                 background.Visible = !hasBackground;
             }
 
-            var groups = new[] { _LyricElements, _InfoElements, _BarElements, _QueueElements };
-            var alphas = new[] { 1f, _InfoAlpha, _UiAlpha, _QueueOpen ? _UiAlpha : 0f };
-            var offsets = new[] { _LyricBarOffset * _UiAlpha, 0f, 0f, 0f };
+            var stageOffset = _StageIdleOffset * (1f - _UiAlpha);
+            var lyricOffset = _LyricBarOffset * _UiAlpha;
+            var groups = new[] { _StageElements, _StageUiElements, _LyricElements, _InfoElements, _NextElements, _BarElements, _QueueElements };
+            var alphas = new[] { _StageAlpha, _StageAlpha * _UiAlpha, 1f, _InfoAlpha, _NextAlpha, _UiAlpha, _QueueOpen ? _UiAlpha : 0f };
+            var offsets = new[] { stageOffset, stageOffset, lyricOffset, 0f, lyricOffset, 0f, 0f };
             var visible = new List<IMenuElement>[groups.Length];
             for (var i = 0; i < groups.Length; i++)
             {
@@ -553,7 +628,57 @@ namespace Vocaluxe.Screens
                 track.Background = CDraw.AddTexture(Path.Combine(song.Folder, song.BackgroundFileNames[0]));
             }
 
+            if (track.Background == null && (!CJukebox.ShowVideo || !track.Player.SongHasVideo))
+            {
+                track.HasStage = true;
+                track.Background = _CreateBackdrop(song);
+            }
+
             return track;
+        }
+
+        private static CTextureRef _CreateBackdrop(CSong song)
+        {
+            if (string.IsNullOrEmpty(song.Cover))
+            {
+                return null;
+            }
+
+            try
+            {
+                using (var cover = CHelper.LoadBitmap(Path.Combine(song.Folder, song.Cover)))
+                {
+                    if (cover == null)
+                    {
+                        return null;
+                    }
+
+                    using (var image = SKImage.FromBitmap(cover))
+                    using (var bitmap = new SKBitmap(_BackdropW, _BackdropH, SKColorType.Bgra8888, SKAlphaType.Premul))
+                    {
+                        using (var canvas = new SKCanvas(bitmap))
+                        using (var filter = SKImageFilter.CreateBlur(_BackdropBlur, _BackdropBlur))
+                        using (var paint = new SKPaint { ImageFilter = filter })
+                        {
+                            const float border = 3f * _BackdropBlur;
+                            var scale = Math.Max((_BackdropW + 2f * border) / cover.Width, (_BackdropH + 2f * border) / cover.Height);
+                            var w = cover.Width * scale;
+                            var h = cover.Height * scale;
+                            canvas.Clear(SKColors.Black);
+                            canvas.DrawImage(image, SKRect.Create((_BackdropW - w) / 2f, (_BackdropH - h) / 2f, w, h),
+                                new SKSamplingOptions(SKFilterMode.Linear, SKMipmapMode.Linear), paint);
+                            canvas.DrawColor(new SKColor(0, 0, 0, _BackdropDim), SKBlendMode.SrcOver);
+                        }
+
+                        return CDraw.AddTexture(bitmap);
+                    }
+                }
+            }
+            catch (Exception e)
+            {
+                CLog.Error(e, "Error creating the jukebox background for {Song}", CLog.Params(song.Artist + " - " + song.Title));
+                return null;
+            }
         }
 
         private bool _StartTrack(CJukeboxEntry entry)
@@ -573,6 +698,8 @@ namespace Vocaluxe.Screens
             }
 
             _Current = track;
+            _SeekTarget = -1f;
+            _Dragging = false;
             if (track == null)
             {
                 return false;
@@ -623,6 +750,7 @@ namespace Vocaluxe.Screens
 
             if (_Current.Player.Position - _Current.Start > _RestartThreshold || !CJukebox.Previous())
             {
+                _SeekTarget = -1f;
                 _Current.Player.SetPosition(_Current.Start);
                 _CurrentLine = -1;
                 return;
@@ -631,16 +759,75 @@ namespace Vocaluxe.Screens
             _StartTrack(CJukebox.CurrentEntry);
         }
 
+        private static float _GetEnd(CTrack track)
+        {
+            return track.End > 0f ? track.End : track.Player.Length;
+        }
+
+        private void _SeekBy(float seconds)
+        {
+            if (_Current != null)
+            {
+                _SetSeekTarget((_SeekTarget >= 0f ? _SeekTarget : _Current.Player.Position) + seconds);
+            }
+        }
+
+        private void _SetSeekTarget(float position)
+        {
+            var last = _GetEnd(_Current) - CBase.Settings.GetSoundPlayerFadeTime() - _SeekEndSpace;
+            _SeekTarget = Math.Max(_Current.Start, Math.Min(last, position));
+            _SeekTimer.Restart();
+        }
+
+        private void _UpdateSeek()
+        {
+            if (_Current == null || _SeekTarget < 0f || _SeekTimer.Elapsed.TotalSeconds < _SeekDelay)
+            {
+                return;
+            }
+
+            _Current.Player.SetPosition(_SeekTarget);
+            _SeekTarget = -1f;
+            _CurrentLine = -1;
+        }
+
+        private bool _HandleTimeBarMouse(SMouseEvent mouseEvent)
+        {
+            if (_Current == null || _Current.End <= _Current.Start)
+            {
+                return false;
+            }
+
+            var bar = _Statics[_StaticTimeBarBG].Rect;
+            if (mouseEvent.LB)
+            {
+                _Dragging = mouseEvent.X >= bar.X && mouseEvent.X <= bar.X + bar.W && mouseEvent.Y >= bar.Y - _TimeBarTolerance &&
+                            mouseEvent.Y <= bar.Y + bar.H + _TimeBarTolerance;
+            }
+            else if (!mouseEvent.LBH)
+            {
+                _Dragging = false;
+            }
+
+            if (!_Dragging)
+            {
+                return false;
+            }
+
+            _SetSeekTarget(_Current.Start + (_Current.End - _Current.Start) * (mouseEvent.X - bar.X) / bar.W);
+            return true;
+        }
+
         private void _UpdatePlayback()
         {
-            if (_Current == null || _Paused)
+            if (_Current == null || _Paused || _SeekTarget >= 0f)
             {
                 return;
             }
 
             var player = _Current.Player;
             var position = player.Position;
-            var end = _Current.End > 0f ? _Current.End : player.Length;
+            var end = _GetEnd(_Current);
             var fadeTime = CBase.Settings.GetSoundPlayerFadeTime();
 
             if (_Preloaded == null && !_PreloadTried && end - position < _PreloadTime && CJukebox.Current + 1 < CJukebox.Queue.Count)
@@ -755,6 +942,7 @@ namespace Vocaluxe.Screens
             }
 
             _Current.Player.SetPosition(CJukebox.GetFirstNoteTime(_Current.Entry.Song) - _SkipIntroLeadTime);
+            _SeekTarget = -1f;
             _CurrentLine = -1;
         }
 
@@ -1189,6 +1377,7 @@ namespace Vocaluxe.Screens
         private void _UpdateSongPosition()
         {
             _Texts[_TextInfoPosition].Text = (CJukebox.Current + 1) + " / " + CJukebox.Queue.Count;
+            _Texts[_TextStagePosition].Text = _Texts[_TextInfoPosition].Text;
         }
 
         private void _UpdateLyrics()
@@ -1309,8 +1498,62 @@ namespace Vocaluxe.Screens
             var uiTarget = _IsUiIdle() ? 0f : 1f;
             _UiAlpha = _Approach(_UiAlpha, uiTarget, delta * _UiFadeSpeed);
 
-            var infoTarget = uiTarget > 0f || _InfoTimer.Elapsed.TotalSeconds < _InfoDuration ? 1f : 0f;
-            _InfoAlpha = _Approach(_InfoAlpha, infoTarget, delta * _UiFadeSpeed);
+            var infoVisible = _Current != null && !_Current.HasStage && (uiTarget > 0f || _InfoTimer.Elapsed.TotalSeconds < _InfoDuration);
+            _InfoAlpha = _Approach(_InfoAlpha, infoVisible ? 1f : 0f, delta * _UiFadeSpeed);
+        }
+
+        private void _UpdateStage(float delta)
+        {
+            _StageShift = _Approach(_StageShift, _QueueOpen ? 1f : 0f, delta * _StageFadeSpeed);
+            var x = _StageX + _StageShiftWidth * _StageShift * _StageShift * (3f - 2f * _StageShift);
+            _Statics[_StaticStageCover].X = x - _Statics[_StaticStageCover].W / 2f;
+            _Texts[_TextStageTitle].X = x;
+            _Texts[_TextStageArtist].X = x;
+            _Texts[_TextStagePosition].X = x;
+
+            var entry = _Current != null && _Current.HasStage ? _Current.Entry : null;
+            if (_StageEntry == entry)
+            {
+                _StageAlpha = _Approach(_StageAlpha, entry != null ? 1f : 0f, delta * _StageFadeSpeed);
+                return;
+            }
+
+            _StageAlpha = _Approach(_StageAlpha, 0f, delta * _StageFadeSpeed);
+            if (_StageAlpha > 0f)
+            {
+                return;
+            }
+
+            _StageEntry = entry;
+            var song = entry == null ? null : entry.Song;
+            if (song != null)
+            {
+                _Statics[_StaticStageCover].Texture = song.CoverTextureBig;
+                _Texts[_TextStageTitle].Text = song.Title;
+                _Texts[_TextStageArtist].Text = song.Artist;
+            }
+        }
+
+        private void _UpdateNext(float delta)
+        {
+            var visible = false;
+            if (_Current != null && !_QueueOpen)
+            {
+                var end = _GetEnd(_Current);
+                var remaining = end - CBase.Settings.GetSoundPlayerFadeTime() - (_SeekTarget >= 0f ? _SeekTarget : _Current.Player.Position);
+                var entry = CJukebox.AnnouncedEntry;
+                var song = entry == null || entry == _Current.Entry ? null : entry.Song;
+                visible = song != null && remaining > 0f && remaining < _NextDuration && end - _Current.Start > 2f * _NextDuration;
+                if (visible && entry != _NextEntry)
+                {
+                    _NextEntry = entry;
+                    _Statics[_StaticNextCover].Texture = song.CoverTextureBig;
+                    _Texts[_TextNextTitle].Text = song.Title;
+                    _Texts[_TextNextArtist].Text = song.Artist;
+                }
+            }
+
+            _NextAlpha = _Approach(_NextAlpha, visible ? 1f : 0f, delta * _UiFadeSpeed);
         }
 
         private static float _Approach(float value, float target, float step)
@@ -1351,7 +1594,7 @@ namespace Vocaluxe.Screens
             }
 
             var length = Math.Max(0f, _Current.End - _Current.Start);
-            var elapsed = Math.Max(0f, Math.Min(length, _Current.Player.Position - _Current.Start));
+            var elapsed = Math.Max(0f, Math.Min(length, (_SeekTarget >= 0f ? _SeekTarget : _Current.Player.Position) - _Current.Start));
             _Texts[_TextTimeElapsed].Text = _FormatTime(elapsed);
             _Texts[_TextTimeTotal].Text = _FormatTime(length);
             _Statics[_StaticTimeBarFill].W = length > 0f ? _TimeBarWidth * elapsed / length : 0f;

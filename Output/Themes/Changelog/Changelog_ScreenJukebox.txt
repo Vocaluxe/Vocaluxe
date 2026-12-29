@@ -1,6 +1,11 @@
 ScreenJukebox
 
 ++++++++++
+Version 2:
+
+The settings are shown in the same panel as in the party modes, the selected row uses the color "SelectSlideSelColor". The rows are placed by the program, every row needs its own Y position in the theme
+
+++++++++++
 Version 1:
 
 New screen: jukebox settings (source, order, section, lyrics, audio mode and video) before the playback starts

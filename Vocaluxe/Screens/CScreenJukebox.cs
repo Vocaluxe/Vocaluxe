@@ -21,6 +21,7 @@ using System.Linq;
 using Vocaluxe.Base;
 using VocaluxeLib;
 using VocaluxeLib.Menu;
+using VocaluxeLib.PartyModes;
 
 namespace Vocaluxe.Screens
 {
@@ -28,7 +29,7 @@ namespace Vocaluxe.Screens
     {
         protected override int _ScreenVersion
         {
-            get { return 1; }
+            get { return 2; }
         }
 
         private const string _SelectSlideSource = "SelectSlideSource";
@@ -55,6 +56,9 @@ namespace Vocaluxe.Screens
         private const string _ButtonBack = "ButtonBack";
         private const string _ButtonStart = "ButtonStart";
 
+        private const int _MaxVisibleRows = 8;
+        private const string _PanelColor = "SelectSlideSelColor";
+
         private static readonly ESongSource[] _Sources = { ESongSource.TR_SONGSOURCE_ALLSONGS, ESongSource.TR_SONGSOURCE_CATEGORY, ESongSource.TR_SONGSOURCE_PLAYLIST };
         private static readonly EAudioMode[] _AudioModes = { EAudioMode.TR_AUDIOMODE_NORMAL, EAudioMode.TR_AUDIOMODE_INSTRUMENTAL };
 
@@ -65,8 +69,7 @@ namespace Vocaluxe.Screens
             { _TextLyrics, _SelectSlideLyrics }, { _TextAudioMode, _SelectSlideAudioMode }, { _TextVideo, _SelectSlideVideo }
         };
 
-        private readonly List<float> _RowSlots = new List<float>();
-        private float _TextOffsetY;
+        private CPartySettingsPanel _SettingsPanel;
         private List<int> _PlaylistIds = new List<int>();
         private ESongSorting[] _Sortings;
 
@@ -90,18 +93,20 @@ namespace Vocaluxe.Screens
         {
             base.LoadTheme(xmlPath);
 
-            _RowSlots.Clear();
-            for (var i = 0; i < _Rows.GetLength(0); i++)
+            var rows = Enumerable.Range(0, _Rows.GetLength(0)).ToList();
+            var white = new SColorF(1f, 1f, 1f, 1f);
+            SColorF color;
+            if (!CBase.Themes.GetColor(_PanelColor, PartyModeId, out color))
             {
-                var y = _SelectSlides[_Rows[i, 1]].Y;
-                if (!_RowSlots.Contains(y))
-                {
-                    _RowSlots.Add(y);
-                }
+                color = white;
             }
 
-            _RowSlots.Sort();
-            _TextOffsetY = _Texts[_TextSource].Y - _SelectSlides[_SelectSlideSource].Y;
+            _SettingsPanel = new CPartySettingsPanel(PartyModeId, color, rows.Select(row => _SelectSlides[_Rows[row, 1]]),
+                rows.Select(row => _Texts[_Rows[row, 0]]), _MaxVisibleRows, white);
+            foreach (var element in _SettingsPanel.Statics)
+            {
+                _AddStatic(element);
+            }
 
             _SelectSlides[_SelectSlideSource].Clear();
             foreach (var source in _Sources)
@@ -144,8 +149,21 @@ namespace Vocaluxe.Screens
             _SelectSlides[_SelectSlideLyrics].Selection = CJukebox.ShowLyrics ? (int)EOffOn.TR_CONFIG_ON : (int)EOffOn.TR_CONFIG_OFF;
             _SelectSlides[_SelectSlideVideo].Selection = CJukebox.ShowVideo ? (int)EOffOn.TR_CONFIG_ON : (int)EOffOn.TR_CONFIG_OFF;
 
+            _SettingsPanel.ApplyStyle();
             _UpdateLayout();
             _SelectElement(_Buttons[_ButtonStart].Visible ? _Buttons[_ButtonStart] : _Buttons[_ButtonBack]);
+        }
+
+        public override void OnClose()
+        {
+            base.OnClose();
+            CConfig.SaveConfig();
+        }
+
+        public override void Draw()
+        {
+            _SettingsPanel.Update();
+            base.Draw();
         }
 
         public override bool HandleInput(SKeyEvent keyEvent)
@@ -231,19 +249,18 @@ namespace Vocaluxe.Screens
             CJukebox.Source = _Sources[Math.Max(0, _SelectSlides[_SelectSlideSource].Selection)];
 
             var playlist = _SelectSlides[_SelectSlidePlaylist].Selection;
-            CJukebox.PlaylistId = playlist >= 0 && playlist < _PlaylistIds.Count ? _PlaylistIds[playlist] : -1;
+            _SetPlaylist(playlist >= 0 && playlist < _PlaylistIds.Count ? _PlaylistIds[playlist] : -1);
 
             var sorting = _Sortings[Math.Max(0, _SelectSlides[_SelectSlideSorting].Selection)];
             if (sorting != CJukebox.Sorting)
             {
                 CJukebox.Sorting = sorting;
-                CJukebox.Category = 0;
                 CSongs.Sort(CJukebox.Sorting, EOffOn.TR_CONFIG_ON, CConfig.Config.Game.IgnoreArticles, string.Empty, EDuetOptions.All, -1);
                 _FillCategories();
             }
             else
             {
-                CJukebox.Category = Math.Max(0, _SelectSlides[_SelectSlideCategory].Selection);
+                _SetCategory(_SelectSlides[_SelectSlideCategory].Selection);
             }
 
             CJukebox.Order = (EJukeboxOrder)_SelectSlides[_SelectSlideOrder].Selection;
@@ -266,25 +283,49 @@ namespace Vocaluxe.Screens
             }
 
             var selection = _PlaylistIds.IndexOf(CJukebox.PlaylistId);
-            _SelectSlides[_SelectSlidePlaylist].Selection = Math.Max(0, selection);
-            CJukebox.PlaylistId = _PlaylistIds.Count > 0 ? _PlaylistIds[Math.Max(0, selection)] : -1;
+            if (selection < 0)
+            {
+                selection = Math.Max(0, names.IndexOf(CConfig.Config.Jukebox.Playlist));
+            }
+
+            _SelectSlides[_SelectSlidePlaylist].Selection = selection;
+            _SetPlaylist(selection < _PlaylistIds.Count ? _PlaylistIds[selection] : -1);
         }
 
         private void _FillCategories()
         {
+            var selection = 0;
             _SelectSlides[_SelectSlideCategory].Clear();
             for (var i = 0; i < CSongs.NumCategories; i++)
             {
                 var category = CSongs.GetCategoryByIndex(i);
                 _SelectSlides[_SelectSlideCategory].AddValue(category.Name + " (" + category.Songs.Count + ")", null, i);
+                if (category.Name == CConfig.Config.Jukebox.Category)
+                {
+                    selection = i;
+                }
             }
 
-            if (CJukebox.Category >= CSongs.NumCategories)
+            _SelectSlides[_SelectSlideCategory].Selection = selection;
+            _SetCategory(selection);
+        }
+
+        private static void _SetPlaylist(int playlistId)
+        {
+            CJukebox.PlaylistId = playlistId;
+            if (playlistId >= 0)
             {
-                CJukebox.Category = 0;
+                CConfig.Config.Jukebox.Playlist = CPlaylists.GetName(playlistId);
             }
+        }
 
-            _SelectSlides[_SelectSlideCategory].Selection = CJukebox.Category;
+        private static void _SetCategory(int index)
+        {
+            CJukebox.Category = Math.Max(0, index);
+            if (CJukebox.Category < CSongs.NumCategories)
+            {
+                CConfig.Config.Jukebox.Category = CSongs.GetCategoryByIndex(CJukebox.Category).Name;
+            }
         }
 
         private void _UpdateLayout()
@@ -293,20 +334,9 @@ namespace Vocaluxe.Screens
             _SelectSlides[_SelectSlideSorting].Visible = CJukebox.Source == ESongSource.TR_SONGSOURCE_CATEGORY;
             _SelectSlides[_SelectSlideCategory].Visible = CJukebox.Source == ESongSource.TR_SONGSOURCE_CATEGORY;
 
-            var slot = 0;
             for (var i = 0; i < _Rows.GetLength(0); i++)
             {
-                var slide = _SelectSlides[_Rows[i, 1]];
-                var text = _Texts[_Rows[i, 0]];
-                text.Visible = slide.Visible;
-                if (!slide.Visible || slot >= _RowSlots.Count)
-                {
-                    continue;
-                }
-
-                slide.Y = _RowSlots[slot];
-                text.Y = _RowSlots[slot] + _TextOffsetY;
-                slot++;
+                _Texts[_Rows[i, 0]].Visible = _SelectSlides[_Rows[i, 1]].Visible;
             }
 
             var numSongs = CJukebox.GetSongIds().Count;
