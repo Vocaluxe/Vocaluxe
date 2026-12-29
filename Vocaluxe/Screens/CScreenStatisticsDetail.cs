@@ -37,7 +37,7 @@ namespace Vocaluxe.Screens
     {
         protected override int _ScreenVersion
         {
-            get { return 2; }
+            get { return 3; }
         }
 
         private sealed class CRow
@@ -53,17 +53,23 @@ namespace Vocaluxe.Screens
         private const int _NumColumns = 4;
         private const int _NumListEntries = 100;
         private const int _NumRecentEntries = 1000;
+        private const float _DateColumnW = 150f;
+        private const float _DateColumnSpace = 18f;
 
         private const string _TextTitle = "TextTitle";
         private const string _TextFilter = "TextFilter";
         private const string _TextSummary = "TextSummary";
+        private const string _TextHint = "TextHint";
+        private const string _StaticRowSelection = "StaticRowSelection";
 
         private static readonly string[] _OverviewFilters =
             { "TR_SCREENSTATISTICS_MOSTSUNG", "TR_SCREENSTATISTICS_GENRES", "TR_SCREENSTATISTICS_LANGUAGES", "TR_SCREENSTATISTICS_NEVERSUNG" };
-        private static readonly string[] _PlayerFilters = { "TR_SCREENSTATISTICS_MOSTSONGS", "TR_SCREENSTATISTICS_BESTAVERAGE" };
+        private static readonly string[] _PlayerFilters = { "TR_SCREENSTATISTICS_MOSTSONGS", "TR_SCREENSTATISTICS_BESTAVERAGE", "TR_SCREENSTATISTICS_MOSTHIGHSCORES" };
         private static readonly string[] _RankColors = { "Top1Color", "Top2Color", "Top3Color" };
 
-        public static EStatisticsPage Page { get; set; } = EStatisticsPage.Overview;
+        public static EStatisticsPage Page { get; private set; } = EStatisticsPage.Overview;
+        private static int _StartFilter;
+        private static bool _Reset = true;
 
         private string[] _TextHeader;
         private string[,] _TextCell;
@@ -86,6 +92,7 @@ namespace Vocaluxe.Screens
         private int _NumFilters = 1;
         private int _Filter;
         private int _Offset;
+        private int _Selection;
 
         public override EMusicType CurrentMusicType
         {
@@ -109,8 +116,8 @@ namespace Vocaluxe.Screens
                 }
             }
 
-            _ThemeTexts = new[] { _TextTitle, _TextFilter, _TextSummary }.Concat(_TextHeader).Concat(_TextCell.Cast<string>()).ToArray();
-            _ThemeStatics = _StaticRank.Concat(_StaticAvatar).ToArray();
+            _ThemeTexts = new[] { _TextTitle, _TextFilter, _TextSummary, _TextHint }.Concat(_TextHeader).Concat(_TextCell.Cast<string>()).ToArray();
+            _ThemeStatics = _StaticRank.Concat(_StaticAvatar).Concat(new[] { _StaticRowSelection }).ToArray();
             _ThemeProgressBars = _ProgressBarRow;
         }
 
@@ -133,15 +140,36 @@ namespace Vocaluxe.Screens
             _FirstColumnAlign = _Texts[_TextCell[0, 0]].Align;
         }
 
+        public static void Open(EStatisticsPage page, int filter = 0)
+        {
+            Page = page;
+            _StartFilter = filter;
+            _Reset = true;
+            CGraphics.FadeTo(EScreen.StatisticsDetail);
+        }
+
         public override void OnShow()
         {
             base.OnShow();
 
-            _Filter = 0;
-            _Offset = 0;
+            var showLastPlayer = !_Reset && Page == EStatisticsPage.Players;
+            if (_Reset)
+            {
+                _Filter = _StartFilter;
+                _Offset = 0;
+                _Selection = 0;
+                _Reset = false;
+            }
+
             _PlayerNames = CDataBase.LoadPlayerStatistics().Select(player => player.PlayerName).ToList();
             _NeverSung = CStatistics.GetNeverSung(_NumListEntries);
             _Update();
+
+            if (showLastPlayer)
+            {
+                _Selection = Math.Max(0, _Rows.FindIndex(row => row.Player == CScreenStatisticsPlayer.PlayerName));
+                _Move(0);
+            }
         }
 
         public override bool HandleInput(SKeyEvent keyEvent)
@@ -164,24 +192,35 @@ namespace Vocaluxe.Screens
                     break;
 
                 case Keys.Up:
-                    _Scroll(-1);
+                    _Move(-1);
                     break;
 
                 case Keys.Down:
-                    _Scroll(1);
+                    _Move(1);
                     break;
 
                 case Keys.PageUp:
-                    _Scroll(-_NumRows);
+                    _Move(-_NumRows);
                     break;
 
                 case Keys.PageDown:
-                    _Scroll(_NumRows);
+                    _Move(_NumRows);
+                    break;
+
+                case Keys.Enter:
+                    if (Page == EStatisticsPage.Players)
+                    {
+                        _OpenPlayer();
+                    }
+                    else
+                    {
+                        CGraphics.FadeTo(EScreen.Statistics);
+                    }
+
                     break;
 
                 case Keys.Escape:
                 case Keys.Back:
-                case Keys.Enter:
                     CGraphics.FadeTo(EScreen.Statistics);
                     break;
             }
@@ -196,6 +235,24 @@ namespace Vocaluxe.Screens
             if (mouseEvent.Wheel != 0)
             {
                 _Scroll(mouseEvent.Wheel);
+            }
+
+            if (Page == EStatisticsPage.Players)
+            {
+                for (var r = 0; r < _NumRows && _Offset + r < _Rows.Count; r++)
+                {
+                    if (!CHelper.IsInBounds(_GetRowRect(r), mouseEvent))
+                    {
+                        continue;
+                    }
+
+                    _Selection = _Offset + r;
+                    _UpdateSelection();
+                    if (mouseEvent.LB)
+                    {
+                        _OpenPlayer();
+                    }
+                }
             }
 
             if (mouseEvent.LB && CHelper.IsInBounds(_Texts[_TextFilter].Rect, mouseEvent))
@@ -225,7 +282,50 @@ namespace Vocaluxe.Screens
 
             _Filter = (_Filter + step + _NumFilters) % _NumFilters;
             _Offset = 0;
+            _Selection = 0;
             _Update();
+        }
+
+        private void _Move(int step)
+        {
+            if (Page != EStatisticsPage.Players)
+            {
+                _Scroll(step);
+                return;
+            }
+
+            _Selection = Math.Max(0, Math.Min(_Rows.Count - 1, _Selection + step));
+            _Offset = Math.Max(_Selection - _NumRows + 1, Math.Min(_Selection, _Offset));
+            _UpdateRows();
+        }
+
+        private void _OpenPlayer()
+        {
+            if (_Selection >= _Rows.Count)
+            {
+                return;
+            }
+
+            CScreenStatisticsPlayer.PlayerName = _Rows[_Selection].Player;
+            CGraphics.FadeTo(EScreen.StatisticsPlayer);
+        }
+
+        private SRectF _GetRowRect(int row)
+        {
+            var rect = _Statics[_StaticRowSelection].Rect;
+            rect.Y = _Statics[_StaticRank[row]].Y + (_Statics[_StaticRank[row]].H - rect.H) / 2f;
+            return rect;
+        }
+
+        private void _UpdateSelection()
+        {
+            var selection = _Statics[_StaticRowSelection];
+            var row = _Selection - _Offset;
+            selection.Visible = Page == EStatisticsPage.Players && _Selection < _Rows.Count && row >= 0 && row < _NumRows;
+            if (selection.Visible)
+            {
+                selection.Y = _GetRowRect(row).Y;
+            }
         }
 
         private void _Scroll(int step)
@@ -238,6 +338,7 @@ namespace Vocaluxe.Screens
         {
             _Rows.Clear();
             _Texts[_TextSummary].Text = string.Empty;
+            _Texts[_TextHint].Text = Page == EStatisticsPage.Players ? "TR_SCREENSTATISTICS_PLAYERSHINT" : "TR_SCREENSTATISTICS_DETAILHINT";
             string filterText;
 
             switch (Page)
@@ -382,6 +483,30 @@ namespace Vocaluxe.Screens
                 return;
             }
 
+            if (_Filter == 2)
+            {
+                _Headers = new[] { "#", "TR_SCREENSTATISTICS_COL_PLAYER", "TR_SCREENSTATISTICS_COL_SONGS", "TR_SCREENSTATISTICS_HIGHSCORES" };
+                var maxHighscores = players.Count > 0 ? Math.Max(1, players.Max(player => player.NumHighscores)) : 1;
+                foreach (var player in players.OrderByDescending(player => player.NumHighscores).ThenByDescending(player => player.AverageScore))
+                {
+                    _Rows.Add(new CRow
+                    {
+                        Cells = new[]
+                        {
+                            rank.ToString(), player.PlayerName,
+                            string.Format(CLanguage.Translate("TR_SCREENSTATISTICS_PLAYERDETAIL"), player.NumSongs.ToString("N0"), player.BestScore.ToString()),
+                            player.NumHighscores.ToString("N0")
+                        },
+                        Rank = rank++,
+                        Bar = player.NumHighscores / (float)maxHighscores,
+                        Player = player.PlayerName,
+                        AvatarBeforeMain = true
+                    });
+                }
+
+                return;
+            }
+
             _Headers = new[] { "#", "TR_SCREENSTATISTICS_COL_PLAYER", "TR_SCREENSTATISTICS_COL_SONGS", "TR_SCREENSTATISTICS_COL_AVERAGE" };
             foreach (var player in players.OrderByDescending(player => player.AverageScore).ThenByDescending(player => player.NumSongs))
             {
@@ -403,20 +528,34 @@ namespace Vocaluxe.Screens
 
         private void _UpdateRows()
         {
+            _UpdateSelection();
+
             for (var c = 0; c < _NumColumns; c++)
             {
                 _Texts[_TextHeader[c]].Text = _Headers[c];
             }
 
-            var mainX = string.IsNullOrEmpty(_Headers[0]) ? _ListLeft : _MainColumnX;
+            var dateColumn = Page == EStatisticsPage.Recent;
+            float mainX;
+            if (string.IsNullOrEmpty(_Headers[0]))
+            {
+                mainX = _ListLeft;
+            }
+            else if (dateColumn)
+            {
+                mainX = _ListLeft + _DateColumnW + _DateColumnSpace;
+            }
+            else
+            {
+                mainX = Page == EStatisticsPage.Players ? _MainColumnX : _AvatarMainX;
+            }
             _Texts[_TextHeader[1]].X = mainX;
 
-            var dateColumn = Page == EStatisticsPage.Recent;
             foreach (var text in Enumerable.Range(0, _NumRows).Select(r => _Texts[_TextCell[r, 0]]).Concat(new[] { _Texts[_TextHeader[0]] }))
             {
                 text.Align = dateColumn ? EAlignment.Left : _FirstColumnAlign;
                 text.X = dateColumn ? _ListLeft : _FirstColumnX;
-                text.W = dateColumn ? _AvatarMainX - _ListLeft - 10 : _FirstColumnW;
+                text.W = dateColumn ? _DateColumnW : _FirstColumnW;
             }
 
             for (var r = 0; r < _NumRows; r++)

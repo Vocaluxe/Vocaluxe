@@ -45,6 +45,7 @@ namespace Vocaluxe.Lib.Database
         public int NumDuets;
         public double AverageScore;
         public int BestScore;
+        public int NumHighscores;
     }
 
     public class CHighscoreDB : CDatabaseBase
@@ -551,18 +552,28 @@ namespace Vocaluxe.Lib.Database
                                                       "FROM Scores sc INNER JOIN Songs so ON sc.SongId = so.id ";
         private const string _RecentScoresQuery = _StatisticsScoresQuery + "ORDER BY sc.Date DESC, sc.id DESC LIMIT @Count";
         private const string _TopScoresQuery = _StatisticsScoresQuery + "WHERE sc.Difficulty = @Difficulty ORDER BY sc.Score DESC, sc.Date ASC LIMIT @Count";
+        private const string _PlayerScoresQuery = _StatisticsScoresQuery + "WHERE sc.PlayerName = @PlayerName ORDER BY sc.Date DESC, sc.id DESC";
 
         public List<SDBStatisticsScore> LoadRecentScores(int count)
         {
-            return _LoadStatisticsScores(count, null);
+            return _LoadStatisticsScores(_RecentScoresQuery, command => command.Parameters.AddWithValue("@Count", count));
         }
 
         public List<SDBStatisticsScore> LoadTopScores(EGameDifficulty difficulty, int count)
         {
-            return _LoadStatisticsScores(count, difficulty);
+            return _LoadStatisticsScores(_TopScoresQuery, command =>
+            {
+                command.Parameters.AddWithValue("@Count", count);
+                command.Parameters.AddWithValue("@Difficulty", (int)difficulty);
+            });
         }
 
-        private List<SDBStatisticsScore> _LoadStatisticsScores(int count, EGameDifficulty? difficulty)
+        public List<SDBStatisticsScore> LoadPlayerScores(string playerName)
+        {
+            return _LoadStatisticsScores(_PlayerScoresQuery, command => command.Parameters.AddWithValue("@PlayerName", playerName));
+        }
+
+        private List<SDBStatisticsScore> _LoadStatisticsScores(string query, Action<SqliteCommand> addParameters)
         {
             var scores = new List<SDBStatisticsScore>();
             using (var connection = new SqliteConnection())
@@ -581,12 +592,8 @@ namespace Vocaluxe.Lib.Database
                 using (var command = new SqliteCommand())
                 {
                     command.Connection = connection;
-                    command.CommandText = difficulty.HasValue ? _TopScoresQuery : _RecentScoresQuery;
-                    command.Parameters.AddWithValue("@Count", count);
-                    if (difficulty.HasValue)
-                    {
-                        command.Parameters.AddWithValue("@Difficulty", (int)difficulty.Value);
-                    }
+                    command.CommandText = query;
+                    addParameters(command);
 
                     using (var reader = command.ExecuteReader())
                     {
@@ -629,7 +636,8 @@ namespace Vocaluxe.Lib.Database
                 using (var command = new SqliteCommand())
                 {
                     command.Connection = connection;
-                    command.CommandText = "SELECT PlayerName, COUNT(*), SUM(Duet), AVG(Score), MAX(Score) FROM Scores " +
+                    command.CommandText = "SELECT PlayerName, COUNT(*), SUM(Duet), AVG(Score), MAX(Score), SUM(Place = 1) FROM " +
+                                          "(SELECT *, ROW_NUMBER() OVER (PARTITION BY SongId ORDER BY Score DESC, Date ASC, id ASC) AS Place FROM Scores) " +
                                           "GROUP BY PlayerName ORDER BY COUNT(*) DESC, AVG(Score) DESC";
 
                     using (var reader = command.ExecuteReader())
@@ -642,7 +650,8 @@ namespace Vocaluxe.Lib.Database
                                 NumSongs = reader.GetInt32(1),
                                 NumDuets = reader.GetInt32(2),
                                 AverageScore = reader.GetDouble(3),
-                                BestScore = reader.GetInt32(4)
+                                BestScore = reader.GetInt32(4),
+                                NumHighscores = reader.GetInt32(5)
                             });
                         }
                     }

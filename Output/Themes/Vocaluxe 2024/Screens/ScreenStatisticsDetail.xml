@@ -2,7 +2,7 @@
 <Screen xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
   <Informations>
     <ScreenName>ScreenStatisticsDetail</ScreenName>
-    <ScreenVersion>2</ScreenVersion>
+    <ScreenVersion>3</ScreenVersion>
   </Informations>
   <Backgrounds>
     <Background Name="Background1">
@@ -32,7 +32,7 @@
         <X>90</X>
         <Y>185</Y>
         <W>1740</W>
-        <H>790</H>
+        <H>771</H>
         <Z>1</Z>
       </Rect>
     </Static>
@@ -40,10 +40,10 @@
       <Skin>ButtonTile</Skin>
       <Color Name="ButtonMainColor" />
       <Rect>
-        <X>100</X>
-        <Y>241</Y>
-        <W>1720</W>
-        <H>52</H>
+        <X>90</X>
+        <Y>236</Y>
+        <W>1740</W>
+        <H>60</H>
         <Z>0.8</Z>
       </Rect>
     </Static>
@@ -51,10 +51,10 @@
       <Skin>ButtonTile</Skin>
       <Color Name="ButtonMainColor" />
       <Rect>
-        <X>100</X>
-        <Y>361</Y>
-        <W>1720</W>
-        <H>52</H>
+        <X>90</X>
+        <Y>356</Y>
+        <W>1740</W>
+        <H>60</H>
         <Z>0.8</Z>
       </Rect>
     </Static>
@@ -62,10 +62,10 @@
       <Skin>ButtonTile</Skin>
       <Color Name="ButtonMainColor" />
       <Rect>
-        <X>100</X>
-        <Y>481</Y>
-        <W>1720</W>
-        <H>52</H>
+        <X>90</X>
+        <Y>476</Y>
+        <W>1740</W>
+        <H>60</H>
         <Z>0.8</Z>
       </Rect>
     </Static>
@@ -73,10 +73,10 @@
       <Skin>ButtonTile</Skin>
       <Color Name="ButtonMainColor" />
       <Rect>
-        <X>100</X>
-        <Y>601</Y>
-        <W>1720</W>
-        <H>52</H>
+        <X>90</X>
+        <Y>596</Y>
+        <W>1740</W>
+        <H>60</H>
         <Z>0.8</Z>
       </Rect>
     </Static>
@@ -84,10 +84,10 @@
       <Skin>ButtonTile</Skin>
       <Color Name="ButtonMainColor" />
       <Rect>
-        <X>100</X>
-        <Y>721</Y>
-        <W>1720</W>
-        <H>52</H>
+        <X>90</X>
+        <Y>716</Y>
+        <W>1740</W>
+        <H>60</H>
         <Z>0.8</Z>
       </Rect>
     </Static>
@@ -95,10 +95,10 @@
       <Skin>ButtonTile</Skin>
       <Color Name="ButtonMainColor" />
       <Rect>
-        <X>100</X>
-        <Y>841</Y>
-        <W>1720</W>
-        <H>52</H>
+        <X>90</X>
+        <Y>836</Y>
+        <W>1740</W>
+        <H>60</H>
         <Z>0.8</Z>
       </Rect>
     </Static>
@@ -117,7 +117,7 @@
       <Skin />
       <Color Name="Visible" />
       <Rect>
-        <X>300</X>
+        <X>206</X>
         <Y>242</Y>
         <W>48</W>
         <H>48</H>
@@ -139,7 +139,7 @@
       <Skin />
       <Color Name="Visible" />
       <Rect>
-        <X>300</X>
+        <X>206</X>
         <Y>302</Y>
         <W>48</W>
         <H>48</H>
@@ -161,7 +161,7 @@
       <Skin />
       <Color Name="Visible" />
       <Rect>
-        <X>300</X>
+        <X>206</X>
         <Y>362</Y>
         <W>48</W>
         <H>48</H>
@@ -183,7 +183,7 @@
       <Skin />
       <Color Name="Visible" />
       <Rect>
-        <X>300</X>
+        <X>206</X>
         <Y>422</Y>
         <W>48</W>
         <H>48</H>
@@ -205,7 +205,7 @@
       <Skin />
       <Color Name="Visible" />
       <Rect>
-        <X>300</X>
+        <X>206</X>
         <Y>482</Y>
         <W>48</W>
         <H>48</H>
@@ -227,7 +227,7 @@
       <Skin />
       <Color Name="Visible" />
       <Rect>
-        <X>300</X>
+        <X>206</X>
         <Y>542</Y>
         <W>48</W>
         <H>48</H>
@@ -249,7 +249,7 @@
       <Skin />
       <Color Name="Visible" />
       <Rect>
-        <X>300</X>
+        <X>206</X>
         <Y>602</Y>
         <W>48</W>
         <H>48</H>
@@ -271,7 +271,7 @@
       <Skin />
       <Color Name="Visible" />
       <Rect>
-        <X>300</X>
+        <X>206</X>
         <Y>662</Y>
         <W>48</W>
         <H>48</H>
@@ -293,7 +293,7 @@
       <Skin />
       <Color Name="Visible" />
       <Rect>
-        <X>300</X>
+        <X>206</X>
         <Y>722</Y>
         <W>48</W>
         <H>48</H>
@@ -315,7 +315,7 @@
       <Skin />
       <Color Name="Visible" />
       <Rect>
-        <X>300</X>
+        <X>206</X>
         <Y>782</Y>
         <W>48</W>
         <H>48</H>
@@ -337,7 +337,7 @@
       <Skin />
       <Color Name="Visible" />
       <Rect>
-        <X>300</X>
+        <X>206</X>
         <Y>842</Y>
         <W>48</W>
         <H>48</H>
@@ -359,11 +359,22 @@
       <Skin />
       <Color Name="Visible" />
       <Rect>
-        <X>300</X>
+        <X>206</X>
         <Y>902</Y>
         <W>48</W>
         <H>48</H>
         <Z>0</Z>
+      </Rect>
+    </Static>
+    <Static Name="StaticRowSelection">
+      <Skin>ButtonTile</Skin>
+      <Color Name="ButtonSelColor" />
+      <Rect>
+        <X>90</X>
+        <Y>236</Y>
+        <W>1740</W>
+        <H>60</H>
+        <Z>0.7</Z>
       </Rect>
     </Static>
   </Statics>
@@ -439,11 +450,11 @@
       <Text />
     </Text>
     <Text Name="TextHeader2">
-      <X>360</X>
+      <X>266</X>
       <Y>195</Y>
       <Z>-1</Z>
       <H>32</H>
-      <MaxW>640</MaxW>
+      <MaxW>734</MaxW>
       <Color Name="TextColor" />
       <SelColor Name="TextSelColor" />
       <Align>Left</Align>
@@ -482,7 +493,7 @@
     </Text>
     <Text Name="TextRow1Column1">
       <X>150</X>
-      <Y>246.0</Y>
+      <Y>249.4</Y>
       <Z>-1</Z>
       <H>36</H>
       <MaxW>0</MaxW>
@@ -495,11 +506,11 @@
       <Text />
     </Text>
     <Text Name="TextRow1Column2">
-      <X>360</X>
-      <Y>245.0</Y>
+      <X>266</X>
+      <Y>248.5</Y>
       <Z>-1</Z>
       <H>38</H>
-      <MaxW>640</MaxW>
+      <MaxW>734</MaxW>
       <Color Name="TextColor" />
       <SelColor Name="TextSelColor" />
       <Align>Left</Align>
@@ -510,7 +521,7 @@
     </Text>
     <Text Name="TextRow1Column3">
       <X>1080</X>
-      <Y>247.0</Y>
+      <Y>250.4</Y>
       <Z>-1</Z>
       <H>34</H>
       <MaxW>300</MaxW>
@@ -524,7 +535,7 @@
     </Text>
     <Text Name="TextRow1Column4">
       <X>1800</X>
-      <Y>245.0</Y>
+      <Y>248.5</Y>
       <Z>-1</Z>
       <H>38</H>
       <MaxW>0</MaxW>
@@ -538,7 +549,7 @@
     </Text>
     <Text Name="TextRow2Column1">
       <X>150</X>
-      <Y>306.0</Y>
+      <Y>309.4</Y>
       <Z>-1</Z>
       <H>36</H>
       <MaxW>0</MaxW>
@@ -551,11 +562,11 @@
       <Text />
     </Text>
     <Text Name="TextRow2Column2">
-      <X>360</X>
-      <Y>305.0</Y>
+      <X>266</X>
+      <Y>308.5</Y>
       <Z>-1</Z>
       <H>38</H>
-      <MaxW>640</MaxW>
+      <MaxW>734</MaxW>
       <Color Name="TextColor" />
       <SelColor Name="TextSelColor" />
       <Align>Left</Align>
@@ -566,7 +577,7 @@
     </Text>
     <Text Name="TextRow2Column3">
       <X>1080</X>
-      <Y>307.0</Y>
+      <Y>310.4</Y>
       <Z>-1</Z>
       <H>34</H>
       <MaxW>300</MaxW>
@@ -580,7 +591,7 @@
     </Text>
     <Text Name="TextRow2Column4">
       <X>1800</X>
-      <Y>305.0</Y>
+      <Y>308.5</Y>
       <Z>-1</Z>
       <H>38</H>
       <MaxW>0</MaxW>
@@ -594,7 +605,7 @@
     </Text>
     <Text Name="TextRow3Column1">
       <X>150</X>
-      <Y>366.0</Y>
+      <Y>369.4</Y>
       <Z>-1</Z>
       <H>36</H>
       <MaxW>0</MaxW>
@@ -607,11 +618,11 @@
       <Text />
     </Text>
     <Text Name="TextRow3Column2">
-      <X>360</X>
-      <Y>365.0</Y>
+      <X>266</X>
+      <Y>368.5</Y>
       <Z>-1</Z>
       <H>38</H>
-      <MaxW>640</MaxW>
+      <MaxW>734</MaxW>
       <Color Name="TextColor" />
       <SelColor Name="TextSelColor" />
       <Align>Left</Align>
@@ -622,7 +633,7 @@
     </Text>
     <Text Name="TextRow3Column3">
       <X>1080</X>
-      <Y>367.0</Y>
+      <Y>370.4</Y>
       <Z>-1</Z>
       <H>34</H>
       <MaxW>300</MaxW>
@@ -636,7 +647,7 @@
     </Text>
     <Text Name="TextRow3Column4">
       <X>1800</X>
-      <Y>365.0</Y>
+      <Y>368.5</Y>
       <Z>-1</Z>
       <H>38</H>
       <MaxW>0</MaxW>
@@ -650,7 +661,7 @@
     </Text>
     <Text Name="TextRow4Column1">
       <X>150</X>
-      <Y>426.0</Y>
+      <Y>429.4</Y>
       <Z>-1</Z>
       <H>36</H>
       <MaxW>0</MaxW>
@@ -663,11 +674,11 @@
       <Text />
     </Text>
     <Text Name="TextRow4Column2">
-      <X>360</X>
-      <Y>425.0</Y>
+      <X>266</X>
+      <Y>428.5</Y>
       <Z>-1</Z>
       <H>38</H>
-      <MaxW>640</MaxW>
+      <MaxW>734</MaxW>
       <Color Name="TextColor" />
       <SelColor Name="TextSelColor" />
       <Align>Left</Align>
@@ -678,7 +689,7 @@
     </Text>
     <Text Name="TextRow4Column3">
       <X>1080</X>
-      <Y>427.0</Y>
+      <Y>430.4</Y>
       <Z>-1</Z>
       <H>34</H>
       <MaxW>300</MaxW>
@@ -692,7 +703,7 @@
     </Text>
     <Text Name="TextRow4Column4">
       <X>1800</X>
-      <Y>425.0</Y>
+      <Y>428.5</Y>
       <Z>-1</Z>
       <H>38</H>
       <MaxW>0</MaxW>
@@ -706,7 +717,7 @@
     </Text>
     <Text Name="TextRow5Column1">
       <X>150</X>
-      <Y>486.0</Y>
+      <Y>489.4</Y>
       <Z>-1</Z>
       <H>36</H>
       <MaxW>0</MaxW>
@@ -719,11 +730,11 @@
       <Text />
     </Text>
     <Text Name="TextRow5Column2">
-      <X>360</X>
-      <Y>485.0</Y>
+      <X>266</X>
+      <Y>488.5</Y>
       <Z>-1</Z>
       <H>38</H>
-      <MaxW>640</MaxW>
+      <MaxW>734</MaxW>
       <Color Name="TextColor" />
       <SelColor Name="TextSelColor" />
       <Align>Left</Align>
@@ -734,7 +745,7 @@
     </Text>
     <Text Name="TextRow5Column3">
       <X>1080</X>
-      <Y>487.0</Y>
+      <Y>490.4</Y>
       <Z>-1</Z>
       <H>34</H>
       <MaxW>300</MaxW>
@@ -748,7 +759,7 @@
     </Text>
     <Text Name="TextRow5Column4">
       <X>1800</X>
-      <Y>485.0</Y>
+      <Y>488.5</Y>
       <Z>-1</Z>
       <H>38</H>
       <MaxW>0</MaxW>
@@ -762,7 +773,7 @@
     </Text>
     <Text Name="TextRow6Column1">
       <X>150</X>
-      <Y>546.0</Y>
+      <Y>549.4</Y>
       <Z>-1</Z>
       <H>36</H>
       <MaxW>0</MaxW>
@@ -775,11 +786,11 @@
       <Text />
     </Text>
     <Text Name="TextRow6Column2">
-      <X>360</X>
-      <Y>545.0</Y>
+      <X>266</X>
+      <Y>548.5</Y>
       <Z>-1</Z>
       <H>38</H>
-      <MaxW>640</MaxW>
+      <MaxW>734</MaxW>
       <Color Name="TextColor" />
       <SelColor Name="TextSelColor" />
       <Align>Left</Align>
@@ -790,7 +801,7 @@
     </Text>
     <Text Name="TextRow6Column3">
       <X>1080</X>
-      <Y>547.0</Y>
+      <Y>550.4</Y>
       <Z>-1</Z>
       <H>34</H>
       <MaxW>300</MaxW>
@@ -804,7 +815,7 @@
     </Text>
     <Text Name="TextRow6Column4">
       <X>1800</X>
-      <Y>545.0</Y>
+      <Y>548.5</Y>
       <Z>-1</Z>
       <H>38</H>
       <MaxW>0</MaxW>
@@ -818,7 +829,7 @@
     </Text>
     <Text Name="TextRow7Column1">
       <X>150</X>
-      <Y>606.0</Y>
+      <Y>609.4</Y>
       <Z>-1</Z>
       <H>36</H>
       <MaxW>0</MaxW>
@@ -831,11 +842,11 @@
       <Text />
     </Text>
     <Text Name="TextRow7Column2">
-      <X>360</X>
-      <Y>605.0</Y>
+      <X>266</X>
+      <Y>608.5</Y>
       <Z>-1</Z>
       <H>38</H>
-      <MaxW>640</MaxW>
+      <MaxW>734</MaxW>
       <Color Name="TextColor" />
       <SelColor Name="TextSelColor" />
       <Align>Left</Align>
@@ -846,7 +857,7 @@
     </Text>
     <Text Name="TextRow7Column3">
       <X>1080</X>
-      <Y>607.0</Y>
+      <Y>610.4</Y>
       <Z>-1</Z>
       <H>34</H>
       <MaxW>300</MaxW>
@@ -860,7 +871,7 @@
     </Text>
     <Text Name="TextRow7Column4">
       <X>1800</X>
-      <Y>605.0</Y>
+      <Y>608.5</Y>
       <Z>-1</Z>
       <H>38</H>
       <MaxW>0</MaxW>
@@ -874,7 +885,7 @@
     </Text>
     <Text Name="TextRow8Column1">
       <X>150</X>
-      <Y>666.0</Y>
+      <Y>669.4</Y>
       <Z>-1</Z>
       <H>36</H>
       <MaxW>0</MaxW>
@@ -887,11 +898,11 @@
       <Text />
     </Text>
     <Text Name="TextRow8Column2">
-      <X>360</X>
-      <Y>665.0</Y>
+      <X>266</X>
+      <Y>668.5</Y>
       <Z>-1</Z>
       <H>38</H>
-      <MaxW>640</MaxW>
+      <MaxW>734</MaxW>
       <Color Name="TextColor" />
       <SelColor Name="TextSelColor" />
       <Align>Left</Align>
@@ -902,7 +913,7 @@
     </Text>
     <Text Name="TextRow8Column3">
       <X>1080</X>
-      <Y>667.0</Y>
+      <Y>670.4</Y>
       <Z>-1</Z>
       <H>34</H>
       <MaxW>300</MaxW>
@@ -916,7 +927,7 @@
     </Text>
     <Text Name="TextRow8Column4">
       <X>1800</X>
-      <Y>665.0</Y>
+      <Y>668.5</Y>
       <Z>-1</Z>
       <H>38</H>
       <MaxW>0</MaxW>
@@ -930,7 +941,7 @@
     </Text>
     <Text Name="TextRow9Column1">
       <X>150</X>
-      <Y>726.0</Y>
+      <Y>729.4</Y>
       <Z>-1</Z>
       <H>36</H>
       <MaxW>0</MaxW>
@@ -943,11 +954,11 @@
       <Text />
     </Text>
     <Text Name="TextRow9Column2">
-      <X>360</X>
-      <Y>725.0</Y>
+      <X>266</X>
+      <Y>728.5</Y>
       <Z>-1</Z>
       <H>38</H>
-      <MaxW>640</MaxW>
+      <MaxW>734</MaxW>
       <Color Name="TextColor" />
       <SelColor Name="TextSelColor" />
       <Align>Left</Align>
@@ -958,7 +969,7 @@
     </Text>
     <Text Name="TextRow9Column3">
       <X>1080</X>
-      <Y>727.0</Y>
+      <Y>730.4</Y>
       <Z>-1</Z>
       <H>34</H>
       <MaxW>300</MaxW>
@@ -972,7 +983,7 @@
     </Text>
     <Text Name="TextRow9Column4">
       <X>1800</X>
-      <Y>725.0</Y>
+      <Y>728.5</Y>
       <Z>-1</Z>
       <H>38</H>
       <MaxW>0</MaxW>
@@ -986,7 +997,7 @@
     </Text>
     <Text Name="TextRow10Column1">
       <X>150</X>
-      <Y>786.0</Y>
+      <Y>789.4</Y>
       <Z>-1</Z>
       <H>36</H>
       <MaxW>0</MaxW>
@@ -999,11 +1010,11 @@
       <Text />
     </Text>
     <Text Name="TextRow10Column2">
-      <X>360</X>
-      <Y>785.0</Y>
+      <X>266</X>
+      <Y>788.5</Y>
       <Z>-1</Z>
       <H>38</H>
-      <MaxW>640</MaxW>
+      <MaxW>734</MaxW>
       <Color Name="TextColor" />
       <SelColor Name="TextSelColor" />
       <Align>Left</Align>
@@ -1014,7 +1025,7 @@
     </Text>
     <Text Name="TextRow10Column3">
       <X>1080</X>
-      <Y>787.0</Y>
+      <Y>790.4</Y>
       <Z>-1</Z>
       <H>34</H>
       <MaxW>300</MaxW>
@@ -1028,7 +1039,7 @@
     </Text>
     <Text Name="TextRow10Column4">
       <X>1800</X>
-      <Y>785.0</Y>
+      <Y>788.5</Y>
       <Z>-1</Z>
       <H>38</H>
       <MaxW>0</MaxW>
@@ -1042,7 +1053,7 @@
     </Text>
     <Text Name="TextRow11Column1">
       <X>150</X>
-      <Y>846.0</Y>
+      <Y>849.4</Y>
       <Z>-1</Z>
       <H>36</H>
       <MaxW>0</MaxW>
@@ -1055,11 +1066,11 @@
       <Text />
     </Text>
     <Text Name="TextRow11Column2">
-      <X>360</X>
-      <Y>845.0</Y>
+      <X>266</X>
+      <Y>848.5</Y>
       <Z>-1</Z>
       <H>38</H>
-      <MaxW>640</MaxW>
+      <MaxW>734</MaxW>
       <Color Name="TextColor" />
       <SelColor Name="TextSelColor" />
       <Align>Left</Align>
@@ -1070,7 +1081,7 @@
     </Text>
     <Text Name="TextRow11Column3">
       <X>1080</X>
-      <Y>847.0</Y>
+      <Y>850.4</Y>
       <Z>-1</Z>
       <H>34</H>
       <MaxW>300</MaxW>
@@ -1084,7 +1095,7 @@
     </Text>
     <Text Name="TextRow11Column4">
       <X>1800</X>
-      <Y>845.0</Y>
+      <Y>848.5</Y>
       <Z>-1</Z>
       <H>38</H>
       <MaxW>0</MaxW>
@@ -1098,7 +1109,7 @@
     </Text>
     <Text Name="TextRow12Column1">
       <X>150</X>
-      <Y>906.0</Y>
+      <Y>909.4</Y>
       <Z>-1</Z>
       <H>36</H>
       <MaxW>0</MaxW>
@@ -1111,11 +1122,11 @@
       <Text />
     </Text>
     <Text Name="TextRow12Column2">
-      <X>360</X>
-      <Y>905.0</Y>
+      <X>266</X>
+      <Y>908.5</Y>
       <Z>-1</Z>
       <H>38</H>
-      <MaxW>640</MaxW>
+      <MaxW>734</MaxW>
       <Color Name="TextColor" />
       <SelColor Name="TextSelColor" />
       <Align>Left</Align>
@@ -1126,7 +1137,7 @@
     </Text>
     <Text Name="TextRow12Column3">
       <X>1080</X>
-      <Y>907.0</Y>
+      <Y>910.4</Y>
       <Z>-1</Z>
       <H>34</H>
       <MaxW>300</MaxW>
@@ -1140,7 +1151,7 @@
     </Text>
     <Text Name="TextRow12Column4">
       <X>1800</X>
-      <Y>905.0</Y>
+      <Y>908.5</Y>
       <Z>-1</Z>
       <H>38</H>
       <MaxW>0</MaxW>
@@ -1173,7 +1184,7 @@
       </ProgressColors>
       <Rect>
         <X>1410</X>
-        <Y>258</Y>
+        <Y>260</Y>
         <W>190</W>
         <H>12</H>
         <Z>0</Z>
@@ -1198,7 +1209,7 @@
       </ProgressColors>
       <Rect>
         <X>1410</X>
-        <Y>318</Y>
+        <Y>320</Y>
         <W>190</W>
         <H>12</H>
         <Z>0</Z>
@@ -1223,7 +1234,7 @@
       </ProgressColors>
       <Rect>
         <X>1410</X>
-        <Y>378</Y>
+        <Y>380</Y>
         <W>190</W>
         <H>12</H>
         <Z>0</Z>
@@ -1248,7 +1259,7 @@
       </ProgressColors>
       <Rect>
         <X>1410</X>
-        <Y>438</Y>
+        <Y>440</Y>
         <W>190</W>
         <H>12</H>
         <Z>0</Z>
@@ -1273,7 +1284,7 @@
       </ProgressColors>
       <Rect>
         <X>1410</X>
-        <Y>498</Y>
+        <Y>500</Y>
         <W>190</W>
         <H>12</H>
         <Z>0</Z>
@@ -1298,7 +1309,7 @@
       </ProgressColors>
       <Rect>
         <X>1410</X>
-        <Y>558</Y>
+        <Y>560</Y>
         <W>190</W>
         <H>12</H>
         <Z>0</Z>
@@ -1323,7 +1334,7 @@
       </ProgressColors>
       <Rect>
         <X>1410</X>
-        <Y>618</Y>
+        <Y>620</Y>
         <W>190</W>
         <H>12</H>
         <Z>0</Z>
@@ -1348,7 +1359,7 @@
       </ProgressColors>
       <Rect>
         <X>1410</X>
-        <Y>678</Y>
+        <Y>680</Y>
         <W>190</W>
         <H>12</H>
         <Z>0</Z>
@@ -1373,7 +1384,7 @@
       </ProgressColors>
       <Rect>
         <X>1410</X>
-        <Y>738</Y>
+        <Y>740</Y>
         <W>190</W>
         <H>12</H>
         <Z>0</Z>
@@ -1398,7 +1409,7 @@
       </ProgressColors>
       <Rect>
         <X>1410</X>
-        <Y>798</Y>
+        <Y>800</Y>
         <W>190</W>
         <H>12</H>
         <Z>0</Z>
@@ -1423,7 +1434,7 @@
       </ProgressColors>
       <Rect>
         <X>1410</X>
-        <Y>858</Y>
+        <Y>860</Y>
         <W>190</W>
         <H>12</H>
         <Z>0</Z>
@@ -1448,7 +1459,7 @@
       </ProgressColors>
       <Rect>
         <X>1410</X>
-        <Y>918</Y>
+        <Y>920</Y>
         <W>190</W>
         <H>12</H>
         <Z>0</Z>

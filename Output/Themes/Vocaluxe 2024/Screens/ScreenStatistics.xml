@@ -2,7 +2,7 @@
 <Screen xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
   <Informations>
     <ScreenName>ScreenStatistics</ScreenName>
-    <ScreenVersion>2</ScreenVersion>
+    <ScreenVersion>3</ScreenVersion>
   </Informations>
   <Backgrounds>
     <Background Name="Background1">
@@ -31,7 +31,7 @@
       <Rect>
         <X>90</X>
         <Y>165</Y>
-        <W>855</W>
+        <W>560</W>
         <H>405</H>
         <Z>1</Z>
       </Rect>
@@ -40,9 +40,9 @@
       <Skin>ButtonTile</Skin>
       <Color Name="ButtonMainColor" />
       <Rect>
-        <X>975</X>
+        <X>680</X>
         <Y>165</Y>
-        <W>855</W>
+        <W>1150</W>
         <H>405</H>
         <Z>1</Z>
       </Rect>
@@ -53,7 +53,7 @@
       <Rect>
         <X>90</X>
         <Y>600</Y>
-        <W>855</W>
+        <W>560</W>
         <H>405</H>
         <Z>1</Z>
       </Rect>
@@ -62,9 +62,20 @@
       <Skin>ButtonTile</Skin>
       <Color Name="ButtonMainColor" />
       <Rect>
-        <X>975</X>
+        <X>680</X>
         <Y>600</Y>
-        <W>855</W>
+        <W>560</W>
+        <H>405</H>
+        <Z>1</Z>
+      </Rect>
+    </Static>
+    <Static Name="StaticTile5">
+      <Skin>ButtonTile</Skin>
+      <Color Name="ButtonMainColor" />
+      <Rect>
+        <X>1270</X>
+        <Y>600</Y>
+        <W>560</W>
         <H>405</H>
         <Z>1</Z>
       </Rect>
@@ -75,184 +86,250 @@
       <Rect>
         <X>90</X>
         <Y>165</Y>
-        <W>855</W>
+        <W>560</W>
         <H>405</H>
         <Z>0.5</Z>
       </Rect>
     </Static>
-    <Static Name="StaticAvatar1">
+    <Static Name="StaticRingBackground">
+      <Skin>PartyCircle</Skin>
+      <Color Name="BackgroundColorAlpha" />
+      <Rect>
+        <X>120</X>
+        <Y>265</Y>
+        <W>240</W>
+        <H>240</H>
+        <Z>0</Z>
+      </Rect>
+    </Static>
+    <Static Name="StaticRing">
+      <Skin>PartyCircle</Skin>
+      <Color Name="ButtonSelColor" />
+      <Rect>
+        <X>120</X>
+        <Y>265</Y>
+        <W>240</W>
+        <H>240</H>
+        <Z>-0.2</Z>
+      </Rect>
+    </Static>
+    <Static Name="StaticMostSungCover1">
       <Skin />
       <Color Name="Visible" />
       <Rect>
-        <X>1005</X>
-        <Y>660</Y>
-        <W>60</W>
-        <H>60</H>
+        <X>710</X>
+        <Y>232</Y>
+        <W>235</W>
+        <H>235</H>
+        <Z>0</Z>
+      </Rect>
+    </Static>
+    <Static Name="StaticMostSungRank1">
+      <Skin>PartyCircle</Skin>
+      <Color Name="BackgroundColorAlpha" />
+      <Rect>
+        <X>718</X>
+        <Y>240</Y>
+        <W>48</W>
+        <H>48</H>
+        <Z>-0.5</Z>
+      </Rect>
+    </Static>
+    <Static Name="StaticMostSungCover2">
+      <Skin />
+      <Color Name="Visible" />
+      <Rect>
+        <X>995</X>
+        <Y>232</Y>
+        <W>235</W>
+        <H>235</H>
+        <Z>0</Z>
+      </Rect>
+    </Static>
+    <Static Name="StaticMostSungRank2">
+      <Skin>PartyCircle</Skin>
+      <Color Name="BackgroundColorAlpha" />
+      <Rect>
+        <X>1003</X>
+        <Y>240</Y>
+        <W>48</W>
+        <H>48</H>
+        <Z>-0.5</Z>
+      </Rect>
+    </Static>
+    <Static Name="StaticMostSungCover3">
+      <Skin />
+      <Color Name="Visible" />
+      <Rect>
+        <X>1280</X>
+        <Y>232</Y>
+        <W>235</W>
+        <H>235</H>
+        <Z>0</Z>
+      </Rect>
+    </Static>
+    <Static Name="StaticMostSungRank3">
+      <Skin>PartyCircle</Skin>
+      <Color Name="BackgroundColorAlpha" />
+      <Rect>
+        <X>1288</X>
+        <Y>240</Y>
+        <W>48</W>
+        <H>48</H>
+        <Z>-0.5</Z>
+      </Rect>
+    </Static>
+    <Static Name="StaticMostSungCover4">
+      <Skin />
+      <Color Name="Visible" />
+      <Rect>
+        <X>1565</X>
+        <Y>232</Y>
+        <W>235</W>
+        <H>235</H>
+        <Z>0</Z>
+      </Rect>
+    </Static>
+    <Static Name="StaticMostSungRank4">
+      <Skin>PartyCircle</Skin>
+      <Color Name="BackgroundColorAlpha" />
+      <Rect>
+        <X>1573</X>
+        <Y>240</Y>
+        <W>48</W>
+        <H>48</H>
+        <Z>-0.5</Z>
+      </Rect>
+    </Static>
+    <Static Name="StaticBestAvatar1">
+      <Skin>NoAvatar</Skin>
+      <Color Name="Visible" />
+      <Rect>
+        <X>120</X>
+        <Y>697</Y>
+        <W>54</W>
+        <H>54</H>
+        <Z>0</Z>
+      </Rect>
+    </Static>
+    <Static Name="StaticBestAvatar2">
+      <Skin>NoAvatar</Skin>
+      <Color Name="Visible" />
+      <Rect>
+        <X>120</X>
+        <Y>809</Y>
+        <W>54</W>
+        <H>54</H>
+        <Z>0</Z>
+      </Rect>
+    </Static>
+    <Static Name="StaticBestAvatar3">
+      <Skin>NoAvatar</Skin>
+      <Color Name="Visible" />
+      <Rect>
+        <X>120</X>
+        <Y>921</Y>
+        <W>54</W>
+        <H>54</H>
+        <Z>0</Z>
+      </Rect>
+    </Static>
+    <Static Name="StaticRecentCover1">
+      <Skin />
+      <Color Name="Visible" />
+      <Rect>
+        <X>710</X>
+        <Y>665</Y>
+        <W>54</W>
+        <H>54</H>
+        <Z>0</Z>
+      </Rect>
+    </Static>
+    <Static Name="StaticRecentCover2">
+      <Skin />
+      <Color Name="Visible" />
+      <Rect>
+        <X>710</X>
+        <Y>730</Y>
+        <W>54</W>
+        <H>54</H>
+        <Z>0</Z>
+      </Rect>
+    </Static>
+    <Static Name="StaticRecentCover3">
+      <Skin />
+      <Color Name="Visible" />
+      <Rect>
+        <X>710</X>
+        <Y>795</Y>
+        <W>54</W>
+        <H>54</H>
+        <Z>0</Z>
+      </Rect>
+    </Static>
+    <Static Name="StaticRecentCover4">
+      <Skin />
+      <Color Name="Visible" />
+      <Rect>
+        <X>710</X>
+        <Y>860</Y>
+        <W>54</W>
+        <H>54</H>
+        <Z>0</Z>
+      </Rect>
+    </Static>
+    <Static Name="StaticRecentCover5">
+      <Skin />
+      <Color Name="Visible" />
+      <Rect>
+        <X>710</X>
+        <Y>925</Y>
+        <W>54</W>
+        <H>54</H>
+        <Z>0</Z>
+      </Rect>
+    </Static>
+    <Static Name="StaticAvatar1">
+      <Skin>NoAvatar</Skin>
+      <Color Name="Visible" />
+      <Rect>
+        <X>1300</X>
+        <Y>668</Y>
+        <W>64</W>
+        <H>64</H>
         <Z>0</Z>
       </Rect>
     </Static>
     <Static Name="StaticAvatar2">
-      <Skin />
+      <Skin>NoAvatar</Skin>
       <Color Name="Visible" />
       <Rect>
-        <X>1005</X>
-        <Y>740</Y>
-        <W>60</W>
-        <H>60</H>
+        <X>1300</X>
+        <Y>748</Y>
+        <W>64</W>
+        <H>64</H>
         <Z>0</Z>
       </Rect>
     </Static>
     <Static Name="StaticAvatar3">
-      <Skin />
+      <Skin>NoAvatar</Skin>
       <Color Name="Visible" />
       <Rect>
-        <X>1005</X>
-        <Y>820</Y>
-        <W>60</W>
-        <H>60</H>
+        <X>1300</X>
+        <Y>828</Y>
+        <W>64</W>
+        <H>64</H>
         <Z>0</Z>
       </Rect>
     </Static>
     <Static Name="StaticAvatar4">
-      <Skin />
+      <Skin>NoAvatar</Skin>
       <Color Name="Visible" />
       <Rect>
-        <X>1005</X>
-        <Y>900</Y>
-        <W>60</W>
-        <H>60</H>
-        <Z>0</Z>
-      </Rect>
-    </Static>
-    <Static Name="StaticBestColumn1">
-      <Skin>ButtonTile</Skin>
-      <Color Name="ButtonMainColor" />
-      <Rect>
-        <X>119</X>
-        <Y>678</Y>
-        <W>257</W>
-        <H>300</H>
-        <Z>0.8</Z>
-      </Rect>
-    </Static>
-    <Static Name="StaticBestMedal11">
-      <Skin>Star</Skin>
-      <Color Name="Top1Color" />
-      <Rect>
-        <X>131</X>
-        <Y>748</Y>
-        <W>26</W>
-        <H>26</H>
-        <Z>0</Z>
-      </Rect>
-    </Static>
-    <Static Name="StaticBestMedal12">
-      <Skin>Star</Skin>
-      <Color Name="Top2Color" />
-      <Rect>
-        <X>131</X>
-        <Y>826</Y>
-        <W>26</W>
-        <H>26</H>
-        <Z>0</Z>
-      </Rect>
-    </Static>
-    <Static Name="StaticBestMedal13">
-      <Skin>Star</Skin>
-      <Color Name="Top3Color" />
-      <Rect>
-        <X>131</X>
-        <Y>904</Y>
-        <W>26</W>
-        <H>26</H>
-        <Z>0</Z>
-      </Rect>
-    </Static>
-    <Static Name="StaticBestColumn2">
-      <Skin>ButtonTile</Skin>
-      <Color Name="ButtonMainColor" />
-      <Rect>
-        <X>389</X>
-        <Y>678</Y>
-        <W>257</W>
-        <H>300</H>
-        <Z>0.8</Z>
-      </Rect>
-    </Static>
-    <Static Name="StaticBestMedal21">
-      <Skin>Star</Skin>
-      <Color Name="Top1Color" />
-      <Rect>
-        <X>401</X>
-        <Y>748</Y>
-        <W>26</W>
-        <H>26</H>
-        <Z>0</Z>
-      </Rect>
-    </Static>
-    <Static Name="StaticBestMedal22">
-      <Skin>Star</Skin>
-      <Color Name="Top2Color" />
-      <Rect>
-        <X>401</X>
-        <Y>826</Y>
-        <W>26</W>
-        <H>26</H>
-        <Z>0</Z>
-      </Rect>
-    </Static>
-    <Static Name="StaticBestMedal23">
-      <Skin>Star</Skin>
-      <Color Name="Top3Color" />
-      <Rect>
-        <X>401</X>
-        <Y>904</Y>
-        <W>26</W>
-        <H>26</H>
-        <Z>0</Z>
-      </Rect>
-    </Static>
-    <Static Name="StaticBestColumn3">
-      <Skin>ButtonTile</Skin>
-      <Color Name="ButtonMainColor" />
-      <Rect>
-        <X>659</X>
-        <Y>678</Y>
-        <W>257</W>
-        <H>300</H>
-        <Z>0.8</Z>
-      </Rect>
-    </Static>
-    <Static Name="StaticBestMedal31">
-      <Skin>Star</Skin>
-      <Color Name="Top1Color" />
-      <Rect>
-        <X>671</X>
-        <Y>748</Y>
-        <W>26</W>
-        <H>26</H>
-        <Z>0</Z>
-      </Rect>
-    </Static>
-    <Static Name="StaticBestMedal32">
-      <Skin>Star</Skin>
-      <Color Name="Top2Color" />
-      <Rect>
-        <X>671</X>
-        <Y>826</Y>
-        <W>26</W>
-        <H>26</H>
-        <Z>0</Z>
-      </Rect>
-    </Static>
-    <Static Name="StaticBestMedal33">
-      <Skin>Star</Skin>
-      <Color Name="Top3Color" />
-      <Rect>
-        <X>671</X>
-        <Y>904</Y>
-        <W>26</W>
-        <H>26</H>
+        <X>1300</X>
+        <Y>908</Y>
+        <W>64</W>
+        <H>64</H>
         <Z>0</Z>
       </Rect>
     </Static>
@@ -291,7 +368,7 @@
       <Y>183</Y>
       <Z>-1</Z>
       <H>40</H>
-      <MaxW>0</MaxW>
+      <MaxW>500</MaxW>
       <Color Name="TextColor" />
       <SelColor Name="TextSelColor" />
       <Align>Left</Align>
@@ -301,25 +378,25 @@
       <Text>TR_SCREENSTATISTICS_OVERVIEW</Text>
     </Text>
     <Text Name="TextTileTitle2">
-      <X>1005</X>
+      <X>710</X>
       <Y>183</Y>
       <Z>-1</Z>
       <H>40</H>
-      <MaxW>0</MaxW>
+      <MaxW>1090</MaxW>
       <Color Name="TextColor" />
       <SelColor Name="TextSelColor" />
       <Align>Left</Align>
       <ResizeAlign>Center</ResizeAlign>
       <Style>Bold</Style>
       <Font>Outline</Font>
-      <Text>TR_SCREENSTATISTICS_RECENT</Text>
+      <Text>TR_SCREENSTATISTICS_MOSTSUNG</Text>
     </Text>
     <Text Name="TextTileTitle3">
       <X>120</X>
       <Y>618</Y>
       <Z>-1</Z>
       <H>40</H>
-      <MaxW>0</MaxW>
+      <MaxW>500</MaxW>
       <Color Name="TextColor" />
       <SelColor Name="TextSelColor" />
       <Align>Left</Align>
@@ -329,11 +406,25 @@
       <Text>TR_SCREENSTATISTICS_BEST</Text>
     </Text>
     <Text Name="TextTileTitle4">
-      <X>1005</X>
+      <X>710</X>
       <Y>618</Y>
       <Z>-1</Z>
       <H>40</H>
-      <MaxW>0</MaxW>
+      <MaxW>500</MaxW>
+      <Color Name="TextColor" />
+      <SelColor Name="TextSelColor" />
+      <Align>Left</Align>
+      <ResizeAlign>Center</ResizeAlign>
+      <Style>Bold</Style>
+      <Font>Outline</Font>
+      <Text>TR_SCREENSTATISTICS_RECENT</Text>
+    </Text>
+    <Text Name="TextTileTitle5">
+      <X>1300</X>
+      <Y>618</Y>
+      <Z>-1</Z>
+      <H>40</H>
+      <MaxW>500</MaxW>
       <Color Name="TextColor" />
       <SelColor Name="TextSelColor" />
       <Align>Left</Align>
@@ -342,12 +433,40 @@
       <Font>Outline</Font>
       <Text>TR_SCREENSTATISTICS_PLAYERS</Text>
     </Text>
-    <Text Name="TextSongsValue">
-      <X>120</X>
-      <Y>232</Y>
+    <Text Name="TextRingValue">
+      <X>240</X>
+      <Y>340</Y>
       <Z>-1</Z>
       <H>60</H>
-      <MaxW>0</MaxW>
+      <MaxW>170</MaxW>
+      <Color Name="TextColor" />
+      <SelColor Name="TextSelColor" />
+      <Align>Center</Align>
+      <ResizeAlign>Center</ResizeAlign>
+      <Style>Bold</Style>
+      <Font>Outline</Font>
+      <Text />
+    </Text>
+    <Text Name="TextRingLabel">
+      <X>240</X>
+      <Y>402</Y>
+      <Z>-1</Z>
+      <H>28</H>
+      <MaxW>160</MaxW>
+      <Color Name="TextColor" />
+      <SelColor Name="TextSelColor" />
+      <Align>Center</Align>
+      <ResizeAlign>Center</ResizeAlign>
+      <Style>Normal</Style>
+      <Font>Outline</Font>
+      <Text>TR_SCREENSTATISTICS_SUNG</Text>
+    </Text>
+    <Text Name="TextSongsValue">
+      <X>400</X>
+      <Y>245</Y>
+      <Z>-1</Z>
+      <H>54</H>
+      <MaxW>220</MaxW>
       <Color Name="TextColor" />
       <SelColor Name="TextSelColor" />
       <Align>Left</Align>
@@ -357,11 +476,11 @@
       <Text />
     </Text>
     <Text Name="TextLabel1">
-      <X>120</X>
-      <Y>296</Y>
+      <X>400</X>
+      <Y>301</Y>
       <Z>-1</Z>
-      <H>30</H>
-      <MaxW>0</MaxW>
+      <H>28</H>
+      <MaxW>220</MaxW>
       <Color Name="TextColor" />
       <SelColor Name="TextSelColor" />
       <Align>Left</Align>
@@ -371,11 +490,11 @@
       <Text>TR_SCREENSTATISTICS_SONGS</Text>
     </Text>
     <Text Name="TextSungValue">
-      <X>390</X>
-      <Y>232</Y>
+      <X>400</X>
+      <Y>343</Y>
       <Z>-1</Z>
-      <H>60</H>
-      <MaxW>0</MaxW>
+      <H>54</H>
+      <MaxW>220</MaxW>
       <Color Name="TextColor" />
       <SelColor Name="TextSelColor" />
       <Align>Left</Align>
@@ -385,11 +504,11 @@
       <Text />
     </Text>
     <Text Name="TextLabel2">
-      <X>390</X>
-      <Y>296</Y>
+      <X>400</X>
+      <Y>399</Y>
       <Z>-1</Z>
-      <H>30</H>
-      <MaxW>0</MaxW>
+      <H>28</H>
+      <MaxW>220</MaxW>
       <Color Name="TextColor" />
       <SelColor Name="TextSelColor" />
       <Align>Left</Align>
@@ -399,11 +518,11 @@
       <Text>TR_SCREENSTATISTICS_SUNG</Text>
     </Text>
     <Text Name="TextPlayersValue">
-      <X>660</X>
-      <Y>232</Y>
+      <X>400</X>
+      <Y>441</Y>
       <Z>-1</Z>
-      <H>60</H>
-      <MaxW>0</MaxW>
+      <H>54</H>
+      <MaxW>220</MaxW>
       <Color Name="TextColor" />
       <SelColor Name="TextSelColor" />
       <Align>Left</Align>
@@ -413,11 +532,11 @@
       <Text />
     </Text>
     <Text Name="TextLabel3">
-      <X>660</X>
-      <Y>296</Y>
+      <X>400</X>
+      <Y>497</Y>
       <Z>-1</Z>
-      <H>30</H>
-      <MaxW>0</MaxW>
+      <H>28</H>
+      <MaxW>220</MaxW>
       <Color Name="TextColor" />
       <SelColor Name="TextSelColor" />
       <Align>Left</Align>
@@ -426,277 +545,11 @@
       <Font>Outline</Font>
       <Text>TR_SCREENSTATISTICS_PLAYERCOUNT</Text>
     </Text>
-    <Text Name="TextCoverage">
-      <X>120</X>
-      <Y>344</Y>
+    <Text Name="TextMostSungRank1">
+      <X>742</X>
+      <Y>247</Y>
       <Z>-1</Z>
       <H>34</H>
-      <MaxW>0</MaxW>
-      <Color Name="TextColor" />
-      <SelColor Name="TextSelColor" />
-      <Align>Left</Align>
-      <ResizeAlign>Center</ResizeAlign>
-      <Style>Bold</Style>
-      <Font>Outline</Font>
-      <Text />
-    </Text>
-    <Text Name="TextMostSungTitle">
-      <X>120</X>
-      <Y>424</Y>
-      <Z>-1</Z>
-      <H>30</H>
-      <MaxW>0</MaxW>
-      <Color Name="TextColor" />
-      <SelColor Name="TextSelColor" />
-      <Align>Left</Align>
-      <ResizeAlign>Center</ResizeAlign>
-      <Style>Normal</Style>
-      <Font>Outline</Font>
-      <Text>TR_SCREENSTATISTICS_MOSTSUNG</Text>
-    </Text>
-    <Text Name="TextMostSung1">
-      <X>120</X>
-      <Y>460</Y>
-      <Z>-1</Z>
-      <H>34</H>
-      <MaxW>795</MaxW>
-      <Color Name="TextColor" />
-      <SelColor Name="TextSelColor" />
-      <Align>Left</Align>
-      <ResizeAlign>Center</ResizeAlign>
-      <Style>Bold</Style>
-      <Font>Outline</Font>
-      <Text />
-    </Text>
-    <Text Name="TextMostSung2">
-      <X>120</X>
-      <Y>502</Y>
-      <Z>-1</Z>
-      <H>34</H>
-      <MaxW>795</MaxW>
-      <Color Name="TextColor" />
-      <SelColor Name="TextSelColor" />
-      <Align>Left</Align>
-      <ResizeAlign>Center</ResizeAlign>
-      <Style>Bold</Style>
-      <Font>Outline</Font>
-      <Text />
-    </Text>
-    <Text Name="TextRecentDate1">
-      <X>1005</X>
-      <Y>232</Y>
-      <Z>-1</Z>
-      <H>34</H>
-      <MaxW>140</MaxW>
-      <Color Name="TextColor" />
-      <SelColor Name="TextSelColor" />
-      <Align>Left</Align>
-      <ResizeAlign>Center</ResizeAlign>
-      <Style>Normal</Style>
-      <Font>Outline</Font>
-      <Text />
-    </Text>
-    <Text Name="TextRecentSong1">
-      <X>1155</X>
-      <Y>232</Y>
-      <Z>-1</Z>
-      <H>34</H>
-      <MaxW>560</MaxW>
-      <Color Name="TextColor" />
-      <SelColor Name="TextSelColor" />
-      <Align>Left</Align>
-      <ResizeAlign>Center</ResizeAlign>
-      <Style>Bold</Style>
-      <Font>Outline</Font>
-      <Text />
-    </Text>
-    <Text Name="TextRecentScore1">
-      <X>1800</X>
-      <Y>232</Y>
-      <Z>-1</Z>
-      <H>34</H>
-      <MaxW>0</MaxW>
-      <Color Name="TextColor" />
-      <SelColor Name="TextSelColor" />
-      <Align>Right</Align>
-      <ResizeAlign>Center</ResizeAlign>
-      <Style>Bold</Style>
-      <Font>Outline</Font>
-      <Text />
-    </Text>
-    <Text Name="TextRecentDate2">
-      <X>1005</X>
-      <Y>296</Y>
-      <Z>-1</Z>
-      <H>34</H>
-      <MaxW>140</MaxW>
-      <Color Name="TextColor" />
-      <SelColor Name="TextSelColor" />
-      <Align>Left</Align>
-      <ResizeAlign>Center</ResizeAlign>
-      <Style>Normal</Style>
-      <Font>Outline</Font>
-      <Text />
-    </Text>
-    <Text Name="TextRecentSong2">
-      <X>1155</X>
-      <Y>296</Y>
-      <Z>-1</Z>
-      <H>34</H>
-      <MaxW>560</MaxW>
-      <Color Name="TextColor" />
-      <SelColor Name="TextSelColor" />
-      <Align>Left</Align>
-      <ResizeAlign>Center</ResizeAlign>
-      <Style>Bold</Style>
-      <Font>Outline</Font>
-      <Text />
-    </Text>
-    <Text Name="TextRecentScore2">
-      <X>1800</X>
-      <Y>296</Y>
-      <Z>-1</Z>
-      <H>34</H>
-      <MaxW>0</MaxW>
-      <Color Name="TextColor" />
-      <SelColor Name="TextSelColor" />
-      <Align>Right</Align>
-      <ResizeAlign>Center</ResizeAlign>
-      <Style>Bold</Style>
-      <Font>Outline</Font>
-      <Text />
-    </Text>
-    <Text Name="TextRecentDate3">
-      <X>1005</X>
-      <Y>360</Y>
-      <Z>-1</Z>
-      <H>34</H>
-      <MaxW>140</MaxW>
-      <Color Name="TextColor" />
-      <SelColor Name="TextSelColor" />
-      <Align>Left</Align>
-      <ResizeAlign>Center</ResizeAlign>
-      <Style>Normal</Style>
-      <Font>Outline</Font>
-      <Text />
-    </Text>
-    <Text Name="TextRecentSong3">
-      <X>1155</X>
-      <Y>360</Y>
-      <Z>-1</Z>
-      <H>34</H>
-      <MaxW>560</MaxW>
-      <Color Name="TextColor" />
-      <SelColor Name="TextSelColor" />
-      <Align>Left</Align>
-      <ResizeAlign>Center</ResizeAlign>
-      <Style>Bold</Style>
-      <Font>Outline</Font>
-      <Text />
-    </Text>
-    <Text Name="TextRecentScore3">
-      <X>1800</X>
-      <Y>360</Y>
-      <Z>-1</Z>
-      <H>34</H>
-      <MaxW>0</MaxW>
-      <Color Name="TextColor" />
-      <SelColor Name="TextSelColor" />
-      <Align>Right</Align>
-      <ResizeAlign>Center</ResizeAlign>
-      <Style>Bold</Style>
-      <Font>Outline</Font>
-      <Text />
-    </Text>
-    <Text Name="TextRecentDate4">
-      <X>1005</X>
-      <Y>424</Y>
-      <Z>-1</Z>
-      <H>34</H>
-      <MaxW>140</MaxW>
-      <Color Name="TextColor" />
-      <SelColor Name="TextSelColor" />
-      <Align>Left</Align>
-      <ResizeAlign>Center</ResizeAlign>
-      <Style>Normal</Style>
-      <Font>Outline</Font>
-      <Text />
-    </Text>
-    <Text Name="TextRecentSong4">
-      <X>1155</X>
-      <Y>424</Y>
-      <Z>-1</Z>
-      <H>34</H>
-      <MaxW>560</MaxW>
-      <Color Name="TextColor" />
-      <SelColor Name="TextSelColor" />
-      <Align>Left</Align>
-      <ResizeAlign>Center</ResizeAlign>
-      <Style>Bold</Style>
-      <Font>Outline</Font>
-      <Text />
-    </Text>
-    <Text Name="TextRecentScore4">
-      <X>1800</X>
-      <Y>424</Y>
-      <Z>-1</Z>
-      <H>34</H>
-      <MaxW>0</MaxW>
-      <Color Name="TextColor" />
-      <SelColor Name="TextSelColor" />
-      <Align>Right</Align>
-      <ResizeAlign>Center</ResizeAlign>
-      <Style>Bold</Style>
-      <Font>Outline</Font>
-      <Text />
-    </Text>
-    <Text Name="TextRecentDate5">
-      <X>1005</X>
-      <Y>488</Y>
-      <Z>-1</Z>
-      <H>34</H>
-      <MaxW>140</MaxW>
-      <Color Name="TextColor" />
-      <SelColor Name="TextSelColor" />
-      <Align>Left</Align>
-      <ResizeAlign>Center</ResizeAlign>
-      <Style>Normal</Style>
-      <Font>Outline</Font>
-      <Text />
-    </Text>
-    <Text Name="TextRecentSong5">
-      <X>1155</X>
-      <Y>488</Y>
-      <Z>-1</Z>
-      <H>34</H>
-      <MaxW>560</MaxW>
-      <Color Name="TextColor" />
-      <SelColor Name="TextSelColor" />
-      <Align>Left</Align>
-      <ResizeAlign>Center</ResizeAlign>
-      <Style>Bold</Style>
-      <Font>Outline</Font>
-      <Text />
-    </Text>
-    <Text Name="TextRecentScore5">
-      <X>1800</X>
-      <Y>488</Y>
-      <Z>-1</Z>
-      <H>34</H>
-      <MaxW>0</MaxW>
-      <Color Name="TextColor" />
-      <SelColor Name="TextSelColor" />
-      <Align>Right</Align>
-      <ResizeAlign>Center</ResizeAlign>
-      <Style>Bold</Style>
-      <Font>Outline</Font>
-      <Text />
-    </Text>
-    <Text Name="TextDifficulty1">
-      <X>249</X>
-      <Y>688</Y>
-      <Z>-1</Z>
-      <H>32</H>
       <MaxW>0</MaxW>
       <Color Name="TextColor" />
       <SelColor Name="TextSelColor" />
@@ -704,14 +557,14 @@
       <ResizeAlign>Center</ResizeAlign>
       <Style>Bold</Style>
       <Font>Outline</Font>
-      <Text>TR_CONFIG_EASY</Text>
+      <Text />
     </Text>
-    <Text Name="TextBestName11">
-      <X>167</X>
-      <Y>742</Y>
+    <Text Name="TextMostSungTitle1">
+      <X>710</X>
+      <Y>475</Y>
       <Z>-1</Z>
-      <H>36</H>
-      <MaxW>110</MaxW>
+      <H>34</H>
+      <MaxW>235</MaxW>
       <Color Name="TextColor" />
       <SelColor Name="TextSelColor" />
       <Align>Left</Align>
@@ -720,11 +573,25 @@
       <Font>Outline</Font>
       <Text />
     </Text>
-    <Text Name="TextBestScore11">
-      <X>366</X>
-      <Y>742</Y>
+    <Text Name="TextMostSungArtist1">
+      <X>710</X>
+      <Y>515</Y>
       <Z>-1</Z>
-      <H>36</H>
+      <H>28</H>
+      <MaxW>160</MaxW>
+      <Color Name="TextColor" />
+      <SelColor Name="TextSelColor" />
+      <Align>Left</Align>
+      <ResizeAlign>Center</ResizeAlign>
+      <Style>Normal</Style>
+      <Font>Outline</Font>
+      <Text />
+    </Text>
+    <Text Name="TextMostSungCount1">
+      <X>945</X>
+      <Y>511</Y>
+      <Z>-1</Z>
+      <H>34</H>
       <MaxW>0</MaxW>
       <Color Name="TextColor" />
       <SelColor Name="TextSelColor" />
@@ -734,12 +601,26 @@
       <Font>Outline</Font>
       <Text />
     </Text>
-    <Text Name="TextBestName12">
-      <X>167</X>
-      <Y>820</Y>
+    <Text Name="TextMostSungRank2">
+      <X>1027</X>
+      <Y>247</Y>
       <Z>-1</Z>
-      <H>36</H>
-      <MaxW>110</MaxW>
+      <H>34</H>
+      <MaxW>0</MaxW>
+      <Color Name="TextColor" />
+      <SelColor Name="TextSelColor" />
+      <Align>Center</Align>
+      <ResizeAlign>Center</ResizeAlign>
+      <Style>Bold</Style>
+      <Font>Outline</Font>
+      <Text />
+    </Text>
+    <Text Name="TextMostSungTitle2">
+      <X>995</X>
+      <Y>475</Y>
+      <Z>-1</Z>
+      <H>34</H>
+      <MaxW>235</MaxW>
       <Color Name="TextColor" />
       <SelColor Name="TextSelColor" />
       <Align>Left</Align>
@@ -748,11 +629,25 @@
       <Font>Outline</Font>
       <Text />
     </Text>
-    <Text Name="TextBestScore12">
-      <X>366</X>
-      <Y>820</Y>
+    <Text Name="TextMostSungArtist2">
+      <X>995</X>
+      <Y>515</Y>
       <Z>-1</Z>
-      <H>36</H>
+      <H>28</H>
+      <MaxW>160</MaxW>
+      <Color Name="TextColor" />
+      <SelColor Name="TextSelColor" />
+      <Align>Left</Align>
+      <ResizeAlign>Center</ResizeAlign>
+      <Style>Normal</Style>
+      <Font>Outline</Font>
+      <Text />
+    </Text>
+    <Text Name="TextMostSungCount2">
+      <X>1230</X>
+      <Y>511</Y>
+      <Z>-1</Z>
+      <H>34</H>
       <MaxW>0</MaxW>
       <Color Name="TextColor" />
       <SelColor Name="TextSelColor" />
@@ -762,12 +657,26 @@
       <Font>Outline</Font>
       <Text />
     </Text>
-    <Text Name="TextBestName13">
-      <X>167</X>
-      <Y>898</Y>
+    <Text Name="TextMostSungRank3">
+      <X>1312</X>
+      <Y>247</Y>
       <Z>-1</Z>
-      <H>36</H>
-      <MaxW>110</MaxW>
+      <H>34</H>
+      <MaxW>0</MaxW>
+      <Color Name="TextColor" />
+      <SelColor Name="TextSelColor" />
+      <Align>Center</Align>
+      <ResizeAlign>Center</ResizeAlign>
+      <Style>Bold</Style>
+      <Font>Outline</Font>
+      <Text />
+    </Text>
+    <Text Name="TextMostSungTitle3">
+      <X>1280</X>
+      <Y>475</Y>
+      <Z>-1</Z>
+      <H>34</H>
+      <MaxW>235</MaxW>
       <Color Name="TextColor" />
       <SelColor Name="TextSelColor" />
       <Align>Left</Align>
@@ -776,40 +685,199 @@
       <Font>Outline</Font>
       <Text />
     </Text>
-    <Text Name="TextBestScore13">
-      <X>366</X>
-      <Y>898</Y>
+    <Text Name="TextMostSungArtist3">
+      <X>1280</X>
+      <Y>515</Y>
       <Z>-1</Z>
-      <H>36</H>
+      <H>28</H>
+      <MaxW>160</MaxW>
+      <Color Name="TextColor" />
+      <SelColor Name="TextSelColor" />
+      <Align>Left</Align>
+      <ResizeAlign>Center</ResizeAlign>
+      <Style>Normal</Style>
+      <Font>Outline</Font>
+      <Text />
+    </Text>
+    <Text Name="TextMostSungCount3">
+      <X>1515</X>
+      <Y>511</Y>
+      <Z>-1</Z>
+      <H>34</H>
       <MaxW>0</MaxW>
       <Color Name="TextColor" />
       <SelColor Name="TextSelColor" />
       <Align>Right</Align>
       <ResizeAlign>Center</ResizeAlign>
       <Style>Bold</Style>
+      <Font>Outline</Font>
+      <Text />
+    </Text>
+    <Text Name="TextMostSungRank4">
+      <X>1597</X>
+      <Y>247</Y>
+      <Z>-1</Z>
+      <H>34</H>
+      <MaxW>0</MaxW>
+      <Color Name="TextColor" />
+      <SelColor Name="TextSelColor" />
+      <Align>Center</Align>
+      <ResizeAlign>Center</ResizeAlign>
+      <Style>Bold</Style>
+      <Font>Outline</Font>
+      <Text />
+    </Text>
+    <Text Name="TextMostSungTitle4">
+      <X>1565</X>
+      <Y>475</Y>
+      <Z>-1</Z>
+      <H>34</H>
+      <MaxW>235</MaxW>
+      <Color Name="TextColor" />
+      <SelColor Name="TextSelColor" />
+      <Align>Left</Align>
+      <ResizeAlign>Center</ResizeAlign>
+      <Style>Bold</Style>
+      <Font>Outline</Font>
+      <Text />
+    </Text>
+    <Text Name="TextMostSungArtist4">
+      <X>1565</X>
+      <Y>515</Y>
+      <Z>-1</Z>
+      <H>28</H>
+      <MaxW>160</MaxW>
+      <Color Name="TextColor" />
+      <SelColor Name="TextSelColor" />
+      <Align>Left</Align>
+      <ResizeAlign>Center</ResizeAlign>
+      <Style>Normal</Style>
+      <Font>Outline</Font>
+      <Text />
+    </Text>
+    <Text Name="TextMostSungCount4">
+      <X>1800</X>
+      <Y>511</Y>
+      <Z>-1</Z>
+      <H>34</H>
+      <MaxW>0</MaxW>
+      <Color Name="TextColor" />
+      <SelColor Name="TextSelColor" />
+      <Align>Right</Align>
+      <ResizeAlign>Center</ResizeAlign>
+      <Style>Bold</Style>
+      <Font>Outline</Font>
+      <Text />
+    </Text>
+    <Text Name="TextMostSungNoData">
+      <X>710</X>
+      <Y>232</Y>
+      <Z>-1</Z>
+      <H>34</H>
+      <MaxW>0</MaxW>
+      <Color Name="TextColor" />
+      <SelColor Name="TextSelColor" />
+      <Align>Left</Align>
+      <ResizeAlign>Center</ResizeAlign>
+      <Style>Normal</Style>
+      <Font>Outline</Font>
+      <Text>TR_SCREENSTATISTICS_NODATA</Text>
+    </Text>
+    <Text Name="TextBestNoData">
+      <X>120</X>
+      <Y>667</Y>
+      <Z>-1</Z>
+      <H>34</H>
+      <MaxW>0</MaxW>
+      <Color Name="TextColor" />
+      <SelColor Name="TextSelColor" />
+      <Align>Left</Align>
+      <ResizeAlign>Center</ResizeAlign>
+      <Style>Normal</Style>
+      <Font>Outline</Font>
+      <Text>TR_SCREENSTATISTICS_NODATA</Text>
+    </Text>
+    <Text Name="TextDifficulty1">
+      <X>120</X>
+      <Y>666</Y>
+      <Z>-1</Z>
+      <H>26</H>
+      <MaxW>500</MaxW>
+      <Color Name="TextAccentColor" />
+      <SelColor Name="TextSelColor" />
+      <Align>Left</Align>
+      <ResizeAlign>Center</ResizeAlign>
+      <Style>Bold</Style>
+      <Font>Outline</Font>
+      <Text />
+    </Text>
+    <Text Name="TextBestName1">
+      <X>190</X>
+      <Y>694</Y>
+      <Z>-1</Z>
+      <H>32</H>
+      <MaxW>310</MaxW>
+      <Color Name="TextColor" />
+      <SelColor Name="TextSelColor" />
+      <Align>Left</Align>
+      <ResizeAlign>Center</ResizeAlign>
+      <Style>Bold</Style>
+      <Font>Outline</Font>
+      <Text />
+    </Text>
+    <Text Name="TextBestScore1">
+      <X>620</X>
+      <Y>694</Y>
+      <Z>-1</Z>
+      <H>34</H>
+      <MaxW>0</MaxW>
+      <Color Name="TextColor" />
+      <SelColor Name="TextSelColor" />
+      <Align>Right</Align>
+      <ResizeAlign>Center</ResizeAlign>
+      <Style>Bold</Style>
+      <Font>Outline</Font>
+      <Text />
+    </Text>
+    <Text Name="TextBestInfo1">
+      <X>190</X>
+      <Y>726</Y>
+      <Z>-1</Z>
+      <H>24</H>
+      <MaxW>430</MaxW>
+      <Color>
+        <R>0.98</R>
+        <G>0.98</G>
+        <B>0.98</B>
+        <A>0.7</A>
+      </Color>
+      <SelColor Name="TextSelColor" />
+      <Align>Left</Align>
+      <ResizeAlign>Center</ResizeAlign>
+      <Style>Normal</Style>
       <Font>Outline</Font>
       <Text />
     </Text>
     <Text Name="TextDifficulty2">
-      <X>519</X>
-      <Y>688</Y>
+      <X>120</X>
+      <Y>778</Y>
+      <Z>-1</Z>
+      <H>26</H>
+      <MaxW>500</MaxW>
+      <Color Name="TextAccentColor" />
+      <SelColor Name="TextSelColor" />
+      <Align>Left</Align>
+      <ResizeAlign>Center</ResizeAlign>
+      <Style>Bold</Style>
+      <Font>Outline</Font>
+      <Text />
+    </Text>
+    <Text Name="TextBestName2">
+      <X>190</X>
+      <Y>806</Y>
       <Z>-1</Z>
       <H>32</H>
-      <MaxW>0</MaxW>
-      <Color Name="TextColor" />
-      <SelColor Name="TextSelColor" />
-      <Align>Center</Align>
-      <ResizeAlign>Center</ResizeAlign>
-      <Style>Bold</Style>
-      <Font>Outline</Font>
-      <Text>TR_CONFIG_NORMAL</Text>
-    </Text>
-    <Text Name="TextBestName21">
-      <X>437</X>
-      <Y>742</Y>
-      <Z>-1</Z>
-      <H>36</H>
-      <MaxW>110</MaxW>
+      <MaxW>310</MaxW>
       <Color Name="TextColor" />
       <SelColor Name="TextSelColor" />
       <Align>Left</Align>
@@ -818,11 +886,11 @@
       <Font>Outline</Font>
       <Text />
     </Text>
-    <Text Name="TextBestScore21">
-      <X>636</X>
-      <Y>742</Y>
+    <Text Name="TextBestScore2">
+      <X>620</X>
+      <Y>806</Y>
       <Z>-1</Z>
-      <H>36</H>
+      <H>34</H>
       <MaxW>0</MaxW>
       <Color Name="TextColor" />
       <SelColor Name="TextSelColor" />
@@ -832,82 +900,45 @@
       <Font>Outline</Font>
       <Text />
     </Text>
-    <Text Name="TextBestName22">
-      <X>437</X>
-      <Y>820</Y>
+    <Text Name="TextBestInfo2">
+      <X>190</X>
+      <Y>838</Y>
       <Z>-1</Z>
-      <H>36</H>
-      <MaxW>110</MaxW>
-      <Color Name="TextColor" />
+      <H>24</H>
+      <MaxW>430</MaxW>
+      <Color>
+        <R>0.98</R>
+        <G>0.98</G>
+        <B>0.98</B>
+        <A>0.7</A>
+      </Color>
       <SelColor Name="TextSelColor" />
       <Align>Left</Align>
       <ResizeAlign>Center</ResizeAlign>
-      <Style>Bold</Style>
-      <Font>Outline</Font>
-      <Text />
-    </Text>
-    <Text Name="TextBestScore22">
-      <X>636</X>
-      <Y>820</Y>
-      <Z>-1</Z>
-      <H>36</H>
-      <MaxW>0</MaxW>
-      <Color Name="TextColor" />
-      <SelColor Name="TextSelColor" />
-      <Align>Right</Align>
-      <ResizeAlign>Center</ResizeAlign>
-      <Style>Bold</Style>
-      <Font>Outline</Font>
-      <Text />
-    </Text>
-    <Text Name="TextBestName23">
-      <X>437</X>
-      <Y>898</Y>
-      <Z>-1</Z>
-      <H>36</H>
-      <MaxW>110</MaxW>
-      <Color Name="TextColor" />
-      <SelColor Name="TextSelColor" />
-      <Align>Left</Align>
-      <ResizeAlign>Center</ResizeAlign>
-      <Style>Bold</Style>
-      <Font>Outline</Font>
-      <Text />
-    </Text>
-    <Text Name="TextBestScore23">
-      <X>636</X>
-      <Y>898</Y>
-      <Z>-1</Z>
-      <H>36</H>
-      <MaxW>0</MaxW>
-      <Color Name="TextColor" />
-      <SelColor Name="TextSelColor" />
-      <Align>Right</Align>
-      <ResizeAlign>Center</ResizeAlign>
-      <Style>Bold</Style>
+      <Style>Normal</Style>
       <Font>Outline</Font>
       <Text />
     </Text>
     <Text Name="TextDifficulty3">
-      <X>789</X>
-      <Y>688</Y>
+      <X>120</X>
+      <Y>890</Y>
+      <Z>-1</Z>
+      <H>26</H>
+      <MaxW>500</MaxW>
+      <Color Name="TextAccentColor" />
+      <SelColor Name="TextSelColor" />
+      <Align>Left</Align>
+      <ResizeAlign>Center</ResizeAlign>
+      <Style>Bold</Style>
+      <Font>Outline</Font>
+      <Text />
+    </Text>
+    <Text Name="TextBestName3">
+      <X>190</X>
+      <Y>918</Y>
       <Z>-1</Z>
       <H>32</H>
-      <MaxW>0</MaxW>
-      <Color Name="TextColor" />
-      <SelColor Name="TextSelColor" />
-      <Align>Center</Align>
-      <ResizeAlign>Center</ResizeAlign>
-      <Style>Bold</Style>
-      <Font>Outline</Font>
-      <Text>TR_CONFIG_HARD</Text>
-    </Text>
-    <Text Name="TextBestName31">
-      <X>707</X>
-      <Y>742</Y>
-      <Z>-1</Z>
-      <H>36</H>
-      <MaxW>110</MaxW>
+      <MaxW>310</MaxW>
       <Color Name="TextColor" />
       <SelColor Name="TextSelColor" />
       <Align>Left</Align>
@@ -916,11 +947,11 @@
       <Font>Outline</Font>
       <Text />
     </Text>
-    <Text Name="TextBestScore31">
-      <X>906</X>
-      <Y>742</Y>
+    <Text Name="TextBestScore3">
+      <X>620</X>
+      <Y>918</Y>
       <Z>-1</Z>
-      <H>36</H>
+      <H>34</H>
       <MaxW>0</MaxW>
       <Color Name="TextColor" />
       <SelColor Name="TextSelColor" />
@@ -930,12 +961,31 @@
       <Font>Outline</Font>
       <Text />
     </Text>
-    <Text Name="TextBestName32">
-      <X>707</X>
-      <Y>820</Y>
+    <Text Name="TextBestInfo3">
+      <X>190</X>
+      <Y>950</Y>
       <Z>-1</Z>
-      <H>36</H>
-      <MaxW>110</MaxW>
+      <H>24</H>
+      <MaxW>430</MaxW>
+      <Color>
+        <R>0.98</R>
+        <G>0.98</G>
+        <B>0.98</B>
+        <A>0.7</A>
+      </Color>
+      <SelColor Name="TextSelColor" />
+      <Align>Left</Align>
+      <ResizeAlign>Center</ResizeAlign>
+      <Style>Normal</Style>
+      <Font>Outline</Font>
+      <Text />
+    </Text>
+    <Text Name="TextRecentTitle1">
+      <X>780</X>
+      <Y>662</Y>
+      <Z>-1</Z>
+      <H>32</H>
+      <MaxW>300</MaxW>
       <Color Name="TextColor" />
       <SelColor Name="TextSelColor" />
       <Align>Left</Align>
@@ -944,11 +994,25 @@
       <Font>Outline</Font>
       <Text />
     </Text>
-    <Text Name="TextBestScore32">
-      <X>906</X>
-      <Y>820</Y>
+    <Text Name="TextRecentInfo1">
+      <X>780</X>
+      <Y>694</Y>
       <Z>-1</Z>
-      <H>36</H>
+      <H>26</H>
+      <MaxW>300</MaxW>
+      <Color Name="TextColor" />
+      <SelColor Name="TextSelColor" />
+      <Align>Left</Align>
+      <ResizeAlign>Center</ResizeAlign>
+      <Style>Normal</Style>
+      <Font>Outline</Font>
+      <Text />
+    </Text>
+    <Text Name="TextRecentScore1">
+      <X>1210</X>
+      <Y>662</Y>
+      <Z>-1</Z>
+      <H>34</H>
       <MaxW>0</MaxW>
       <Color Name="TextColor" />
       <SelColor Name="TextSelColor" />
@@ -958,12 +1022,12 @@
       <Font>Outline</Font>
       <Text />
     </Text>
-    <Text Name="TextBestName33">
-      <X>707</X>
-      <Y>898</Y>
+    <Text Name="TextRecentTitle2">
+      <X>780</X>
+      <Y>727</Y>
       <Z>-1</Z>
-      <H>36</H>
-      <MaxW>110</MaxW>
+      <H>32</H>
+      <MaxW>300</MaxW>
       <Color Name="TextColor" />
       <SelColor Name="TextSelColor" />
       <Align>Left</Align>
@@ -972,11 +1036,25 @@
       <Font>Outline</Font>
       <Text />
     </Text>
-    <Text Name="TextBestScore33">
-      <X>906</X>
-      <Y>898</Y>
+    <Text Name="TextRecentInfo2">
+      <X>780</X>
+      <Y>759</Y>
       <Z>-1</Z>
-      <H>36</H>
+      <H>26</H>
+      <MaxW>300</MaxW>
+      <Color Name="TextColor" />
+      <SelColor Name="TextSelColor" />
+      <Align>Left</Align>
+      <ResizeAlign>Center</ResizeAlign>
+      <Style>Normal</Style>
+      <Font>Outline</Font>
+      <Text />
+    </Text>
+    <Text Name="TextRecentScore2">
+      <X>1210</X>
+      <Y>727</Y>
+      <Z>-1</Z>
+      <H>34</H>
       <MaxW>0</MaxW>
       <Color Name="TextColor" />
       <SelColor Name="TextSelColor" />
@@ -985,26 +1063,180 @@
       <Style>Bold</Style>
       <Font>Outline</Font>
       <Text />
+    </Text>
+    <Text Name="TextRecentTitle3">
+      <X>780</X>
+      <Y>792</Y>
+      <Z>-1</Z>
+      <H>32</H>
+      <MaxW>300</MaxW>
+      <Color Name="TextColor" />
+      <SelColor Name="TextSelColor" />
+      <Align>Left</Align>
+      <ResizeAlign>Center</ResizeAlign>
+      <Style>Bold</Style>
+      <Font>Outline</Font>
+      <Text />
+    </Text>
+    <Text Name="TextRecentInfo3">
+      <X>780</X>
+      <Y>824</Y>
+      <Z>-1</Z>
+      <H>26</H>
+      <MaxW>300</MaxW>
+      <Color Name="TextColor" />
+      <SelColor Name="TextSelColor" />
+      <Align>Left</Align>
+      <ResizeAlign>Center</ResizeAlign>
+      <Style>Normal</Style>
+      <Font>Outline</Font>
+      <Text />
+    </Text>
+    <Text Name="TextRecentScore3">
+      <X>1210</X>
+      <Y>792</Y>
+      <Z>-1</Z>
+      <H>34</H>
+      <MaxW>0</MaxW>
+      <Color Name="TextColor" />
+      <SelColor Name="TextSelColor" />
+      <Align>Right</Align>
+      <ResizeAlign>Center</ResizeAlign>
+      <Style>Bold</Style>
+      <Font>Outline</Font>
+      <Text />
+    </Text>
+    <Text Name="TextRecentTitle4">
+      <X>780</X>
+      <Y>857</Y>
+      <Z>-1</Z>
+      <H>32</H>
+      <MaxW>300</MaxW>
+      <Color Name="TextColor" />
+      <SelColor Name="TextSelColor" />
+      <Align>Left</Align>
+      <ResizeAlign>Center</ResizeAlign>
+      <Style>Bold</Style>
+      <Font>Outline</Font>
+      <Text />
+    </Text>
+    <Text Name="TextRecentInfo4">
+      <X>780</X>
+      <Y>889</Y>
+      <Z>-1</Z>
+      <H>26</H>
+      <MaxW>300</MaxW>
+      <Color Name="TextColor" />
+      <SelColor Name="TextSelColor" />
+      <Align>Left</Align>
+      <ResizeAlign>Center</ResizeAlign>
+      <Style>Normal</Style>
+      <Font>Outline</Font>
+      <Text />
+    </Text>
+    <Text Name="TextRecentScore4">
+      <X>1210</X>
+      <Y>857</Y>
+      <Z>-1</Z>
+      <H>34</H>
+      <MaxW>0</MaxW>
+      <Color Name="TextColor" />
+      <SelColor Name="TextSelColor" />
+      <Align>Right</Align>
+      <ResizeAlign>Center</ResizeAlign>
+      <Style>Bold</Style>
+      <Font>Outline</Font>
+      <Text />
+    </Text>
+    <Text Name="TextRecentTitle5">
+      <X>780</X>
+      <Y>922</Y>
+      <Z>-1</Z>
+      <H>32</H>
+      <MaxW>300</MaxW>
+      <Color Name="TextColor" />
+      <SelColor Name="TextSelColor" />
+      <Align>Left</Align>
+      <ResizeAlign>Center</ResizeAlign>
+      <Style>Bold</Style>
+      <Font>Outline</Font>
+      <Text />
+    </Text>
+    <Text Name="TextRecentInfo5">
+      <X>780</X>
+      <Y>954</Y>
+      <Z>-1</Z>
+      <H>26</H>
+      <MaxW>300</MaxW>
+      <Color Name="TextColor" />
+      <SelColor Name="TextSelColor" />
+      <Align>Left</Align>
+      <ResizeAlign>Center</ResizeAlign>
+      <Style>Normal</Style>
+      <Font>Outline</Font>
+      <Text />
+    </Text>
+    <Text Name="TextRecentScore5">
+      <X>1210</X>
+      <Y>922</Y>
+      <Z>-1</Z>
+      <H>34</H>
+      <MaxW>0</MaxW>
+      <Color Name="TextColor" />
+      <SelColor Name="TextSelColor" />
+      <Align>Right</Align>
+      <ResizeAlign>Center</ResizeAlign>
+      <Style>Bold</Style>
+      <Font>Outline</Font>
+      <Text />
+    </Text>
+    <Text Name="TextRecentNoData">
+      <X>710</X>
+      <Y>667</Y>
+      <Z>-1</Z>
+      <H>34</H>
+      <MaxW>0</MaxW>
+      <Color Name="TextColor" />
+      <SelColor Name="TextSelColor" />
+      <Align>Left</Align>
+      <ResizeAlign>Center</ResizeAlign>
+      <Style>Normal</Style>
+      <Font>Outline</Font>
+      <Text>TR_SCREENSTATISTICS_NODATA</Text>
     </Text>
     <Text Name="TextPlayerName1">
-      <X>1085</X>
-      <Y>670</Y>
+      <X>1382</X>
+      <Y>665</Y>
       <Z>-1</Z>
-      <H>38</H>
-      <MaxW>540</MaxW>
+      <H>36</H>
+      <MaxW>250</MaxW>
       <Color Name="TextColor" />
       <SelColor Name="TextSelColor" />
       <Align>Left</Align>
       <ResizeAlign>Center</ResizeAlign>
       <Style>Bold</Style>
+      <Font>Outline</Font>
+      <Text />
+    </Text>
+    <Text Name="TextPlayerInfo1">
+      <X>1382</X>
+      <Y>701</Y>
+      <Z>-1</Z>
+      <H>28</H>
+      <MaxW>250</MaxW>
+      <Color Name="TextColor" />
+      <SelColor Name="TextSelColor" />
+      <Align>Left</Align>
+      <ResizeAlign>Center</ResizeAlign>
+      <Style>Normal</Style>
       <Font>Outline</Font>
       <Text />
     </Text>
     <Text Name="TextPlayerAverage1">
       <X>1800</X>
-      <Y>670</Y>
+      <Y>667</Y>
       <Z>-1</Z>
-      <H>38</H>
+      <H>34</H>
       <MaxW>0</MaxW>
       <Color Name="TextColor" />
       <SelColor Name="TextSelColor" />
@@ -1015,11 +1247,11 @@
       <Text />
     </Text>
     <Text Name="TextPlayerName2">
-      <X>1085</X>
-      <Y>750</Y>
+      <X>1382</X>
+      <Y>745</Y>
       <Z>-1</Z>
-      <H>38</H>
-      <MaxW>540</MaxW>
+      <H>36</H>
+      <MaxW>250</MaxW>
       <Color Name="TextColor" />
       <SelColor Name="TextSelColor" />
       <Align>Left</Align>
@@ -1028,11 +1260,25 @@
       <Font>Outline</Font>
       <Text />
     </Text>
+    <Text Name="TextPlayerInfo2">
+      <X>1382</X>
+      <Y>781</Y>
+      <Z>-1</Z>
+      <H>28</H>
+      <MaxW>250</MaxW>
+      <Color Name="TextColor" />
+      <SelColor Name="TextSelColor" />
+      <Align>Left</Align>
+      <ResizeAlign>Center</ResizeAlign>
+      <Style>Normal</Style>
+      <Font>Outline</Font>
+      <Text />
+    </Text>
     <Text Name="TextPlayerAverage2">
       <X>1800</X>
-      <Y>750</Y>
+      <Y>747</Y>
       <Z>-1</Z>
-      <H>38</H>
+      <H>34</H>
       <MaxW>0</MaxW>
       <Color Name="TextColor" />
       <SelColor Name="TextSelColor" />
@@ -1043,11 +1289,11 @@
       <Text />
     </Text>
     <Text Name="TextPlayerName3">
-      <X>1085</X>
-      <Y>830</Y>
+      <X>1382</X>
+      <Y>825</Y>
       <Z>-1</Z>
-      <H>38</H>
-      <MaxW>540</MaxW>
+      <H>36</H>
+      <MaxW>250</MaxW>
       <Color Name="TextColor" />
       <SelColor Name="TextSelColor" />
       <Align>Left</Align>
@@ -1056,11 +1302,25 @@
       <Font>Outline</Font>
       <Text />
     </Text>
+    <Text Name="TextPlayerInfo3">
+      <X>1382</X>
+      <Y>861</Y>
+      <Z>-1</Z>
+      <H>28</H>
+      <MaxW>250</MaxW>
+      <Color Name="TextColor" />
+      <SelColor Name="TextSelColor" />
+      <Align>Left</Align>
+      <ResizeAlign>Center</ResizeAlign>
+      <Style>Normal</Style>
+      <Font>Outline</Font>
+      <Text />
+    </Text>
     <Text Name="TextPlayerAverage3">
       <X>1800</X>
-      <Y>830</Y>
+      <Y>827</Y>
       <Z>-1</Z>
-      <H>38</H>
+      <H>34</H>
       <MaxW>0</MaxW>
       <Color Name="TextColor" />
       <SelColor Name="TextSelColor" />
@@ -1071,11 +1331,11 @@
       <Text />
     </Text>
     <Text Name="TextPlayerName4">
-      <X>1085</X>
-      <Y>910</Y>
+      <X>1382</X>
+      <Y>905</Y>
       <Z>-1</Z>
-      <H>38</H>
-      <MaxW>540</MaxW>
+      <H>36</H>
+      <MaxW>250</MaxW>
       <Color Name="TextColor" />
       <SelColor Name="TextSelColor" />
       <Align>Left</Align>
@@ -1084,11 +1344,25 @@
       <Font>Outline</Font>
       <Text />
     </Text>
+    <Text Name="TextPlayerInfo4">
+      <X>1382</X>
+      <Y>941</Y>
+      <Z>-1</Z>
+      <H>28</H>
+      <MaxW>250</MaxW>
+      <Color Name="TextColor" />
+      <SelColor Name="TextSelColor" />
+      <Align>Left</Align>
+      <ResizeAlign>Center</ResizeAlign>
+      <Style>Normal</Style>
+      <Font>Outline</Font>
+      <Text />
+    </Text>
     <Text Name="TextPlayerAverage4">
       <X>1800</X>
-      <Y>910</Y>
+      <Y>907</Y>
       <Z>-1</Z>
-      <H>38</H>
+      <H>34</H>
       <MaxW>0</MaxW>
       <Color Name="TextColor" />
       <SelColor Name="TextSelColor" />
@@ -1100,7 +1374,7 @@
     </Text>
   </Texts>
   <ProgressBars>
-    <ProgressBar Name="ProgressBarCoverage">
+    <ProgressBar Name="ProgressBarRecent1">
       <SkinBackground>PointsBarBG</SkinBackground>
       <SkinForeground />
       <SkinProgressLeft />
@@ -1118,10 +1392,210 @@
         </ProgressColor>
       </ProgressColors>
       <Rect>
-        <X>120</X>
-        <Y>388</Y>
-        <W>795</W>
-        <H>18</H>
+        <X>1100</X>
+        <Y>703</Y>
+        <W>110</W>
+        <H>10</H>
+        <Z>-1</Z>
+      </Rect>
+    </ProgressBar>
+    <ProgressBar Name="ProgressBarRecent2">
+      <SkinBackground>PointsBarBG</SkinBackground>
+      <SkinForeground />
+      <SkinProgressLeft />
+      <SkinProgressMid />
+      <SkinProgressRight />
+      <ColorBackground Name="StaticColorAlpha" />
+      <ColorForeground Name="Invisible" />
+      <Direction>Right</Direction>
+      <AnimateMovement>TR_CONFIG_OFF</AnimateMovement>
+      <AnimateColoring>TR_CONFIG_OFF</AnimateColoring>
+      <ProgressColors>
+        <ProgressColor>
+          <From>0</From>
+          <Color Name="ButtonSelColor" />
+        </ProgressColor>
+      </ProgressColors>
+      <Rect>
+        <X>1100</X>
+        <Y>768</Y>
+        <W>110</W>
+        <H>10</H>
+        <Z>-1</Z>
+      </Rect>
+    </ProgressBar>
+    <ProgressBar Name="ProgressBarRecent3">
+      <SkinBackground>PointsBarBG</SkinBackground>
+      <SkinForeground />
+      <SkinProgressLeft />
+      <SkinProgressMid />
+      <SkinProgressRight />
+      <ColorBackground Name="StaticColorAlpha" />
+      <ColorForeground Name="Invisible" />
+      <Direction>Right</Direction>
+      <AnimateMovement>TR_CONFIG_OFF</AnimateMovement>
+      <AnimateColoring>TR_CONFIG_OFF</AnimateColoring>
+      <ProgressColors>
+        <ProgressColor>
+          <From>0</From>
+          <Color Name="ButtonSelColor" />
+        </ProgressColor>
+      </ProgressColors>
+      <Rect>
+        <X>1100</X>
+        <Y>833</Y>
+        <W>110</W>
+        <H>10</H>
+        <Z>-1</Z>
+      </Rect>
+    </ProgressBar>
+    <ProgressBar Name="ProgressBarRecent4">
+      <SkinBackground>PointsBarBG</SkinBackground>
+      <SkinForeground />
+      <SkinProgressLeft />
+      <SkinProgressMid />
+      <SkinProgressRight />
+      <ColorBackground Name="StaticColorAlpha" />
+      <ColorForeground Name="Invisible" />
+      <Direction>Right</Direction>
+      <AnimateMovement>TR_CONFIG_OFF</AnimateMovement>
+      <AnimateColoring>TR_CONFIG_OFF</AnimateColoring>
+      <ProgressColors>
+        <ProgressColor>
+          <From>0</From>
+          <Color Name="ButtonSelColor" />
+        </ProgressColor>
+      </ProgressColors>
+      <Rect>
+        <X>1100</X>
+        <Y>898</Y>
+        <W>110</W>
+        <H>10</H>
+        <Z>-1</Z>
+      </Rect>
+    </ProgressBar>
+    <ProgressBar Name="ProgressBarRecent5">
+      <SkinBackground>PointsBarBG</SkinBackground>
+      <SkinForeground />
+      <SkinProgressLeft />
+      <SkinProgressMid />
+      <SkinProgressRight />
+      <ColorBackground Name="StaticColorAlpha" />
+      <ColorForeground Name="Invisible" />
+      <Direction>Right</Direction>
+      <AnimateMovement>TR_CONFIG_OFF</AnimateMovement>
+      <AnimateColoring>TR_CONFIG_OFF</AnimateColoring>
+      <ProgressColors>
+        <ProgressColor>
+          <From>0</From>
+          <Color Name="ButtonSelColor" />
+        </ProgressColor>
+      </ProgressColors>
+      <Rect>
+        <X>1100</X>
+        <Y>963</Y>
+        <W>110</W>
+        <H>10</H>
+        <Z>-1</Z>
+      </Rect>
+    </ProgressBar>
+    <ProgressBar Name="ProgressBarPlayer1">
+      <SkinBackground>PointsBarBG</SkinBackground>
+      <SkinForeground />
+      <SkinProgressLeft />
+      <SkinProgressMid />
+      <SkinProgressRight />
+      <ColorBackground Name="StaticColorAlpha" />
+      <ColorForeground Name="Invisible" />
+      <Direction>Right</Direction>
+      <AnimateMovement>TR_CONFIG_OFF</AnimateMovement>
+      <AnimateColoring>TR_CONFIG_OFF</AnimateColoring>
+      <ProgressColors>
+        <ProgressColor>
+          <From>0</From>
+          <Color Name="ButtonSelColor" />
+        </ProgressColor>
+      </ProgressColors>
+      <Rect>
+        <X>1650</X>
+        <Y>712</Y>
+        <W>150</W>
+        <H>10</H>
+        <Z>-1</Z>
+      </Rect>
+    </ProgressBar>
+    <ProgressBar Name="ProgressBarPlayer2">
+      <SkinBackground>PointsBarBG</SkinBackground>
+      <SkinForeground />
+      <SkinProgressLeft />
+      <SkinProgressMid />
+      <SkinProgressRight />
+      <ColorBackground Name="StaticColorAlpha" />
+      <ColorForeground Name="Invisible" />
+      <Direction>Right</Direction>
+      <AnimateMovement>TR_CONFIG_OFF</AnimateMovement>
+      <AnimateColoring>TR_CONFIG_OFF</AnimateColoring>
+      <ProgressColors>
+        <ProgressColor>
+          <From>0</From>
+          <Color Name="ButtonSelColor" />
+        </ProgressColor>
+      </ProgressColors>
+      <Rect>
+        <X>1650</X>
+        <Y>792</Y>
+        <W>150</W>
+        <H>10</H>
+        <Z>-1</Z>
+      </Rect>
+    </ProgressBar>
+    <ProgressBar Name="ProgressBarPlayer3">
+      <SkinBackground>PointsBarBG</SkinBackground>
+      <SkinForeground />
+      <SkinProgressLeft />
+      <SkinProgressMid />
+      <SkinProgressRight />
+      <ColorBackground Name="StaticColorAlpha" />
+      <ColorForeground Name="Invisible" />
+      <Direction>Right</Direction>
+      <AnimateMovement>TR_CONFIG_OFF</AnimateMovement>
+      <AnimateColoring>TR_CONFIG_OFF</AnimateColoring>
+      <ProgressColors>
+        <ProgressColor>
+          <From>0</From>
+          <Color Name="ButtonSelColor" />
+        </ProgressColor>
+      </ProgressColors>
+      <Rect>
+        <X>1650</X>
+        <Y>872</Y>
+        <W>150</W>
+        <H>10</H>
+        <Z>-1</Z>
+      </Rect>
+    </ProgressBar>
+    <ProgressBar Name="ProgressBarPlayer4">
+      <SkinBackground>PointsBarBG</SkinBackground>
+      <SkinForeground />
+      <SkinProgressLeft />
+      <SkinProgressMid />
+      <SkinProgressRight />
+      <ColorBackground Name="StaticColorAlpha" />
+      <ColorForeground Name="Invisible" />
+      <Direction>Right</Direction>
+      <AnimateMovement>TR_CONFIG_OFF</AnimateMovement>
+      <AnimateColoring>TR_CONFIG_OFF</AnimateColoring>
+      <ProgressColors>
+        <ProgressColor>
+          <From>0</From>
+          <Color Name="ButtonSelColor" />
+        </ProgressColor>
+      </ProgressColors>
+      <Rect>
+        <X>1650</X>
+        <Y>952</Y>
+        <W>150</W>
+        <H>10</H>
         <Z>-1</Z>
       </Rect>
     </ProgressBar>

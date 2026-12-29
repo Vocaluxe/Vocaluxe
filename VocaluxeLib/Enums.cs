@@ -443,6 +443,7 @@ namespace VocaluxeLib
         Party,
         Statistics,
         StatisticsDetail,
+        StatisticsPlayer,
         Jukebox,
         JukeboxPlayer,
         WebQueue,

@@ -1,6 +1,23 @@
 ScreenStatistics
 
 ++++++++++
+Version 3:
+
+New layout with five tiles (overview, most sung, best list, recently sung, players)
+
+New:
+<StaticTile5>
+<StaticRing> and <StaticRingBackground>: ring with the sung part of the collection, <TextRingValue>
+<StaticMostSungCover$N$>, <StaticMostSungRank$N$>, <TextMostSungRank$N$>, <TextMostSungTitle$N$>, <TextMostSungArtist$N$>, <TextMostSungCount$N$>, <TextMostSungNoData>
+<StaticRecentCover$N$>, <TextRecentTitle$N$>, <TextRecentInfo$N$>, <ProgressBarRecent$N$>, <TextRecentNoData>
+<StaticBestAvatar$N$>, <TextBestName$N$>, <TextBestScore$N$>: first place of difficulty N, <TextBestInfo$N$>: names of the second and third place, <TextDifficulty$N$>: heading of difficulty N (new skin color TextAccentColor), <TextBestNoData>
+<TextPlayerInfo$N$>, <ProgressBarPlayer$N$>
+
+Removed:
+<TextCoverage>, <ProgressBarCoverage>, <TextMostSung$N$>, <TextRecentDate$N$>, <TextRecentSong$N$>
+<StaticBestColumn$N$>, <StaticBestMedal$N$$M$>, <TextBestName$N$$M$>, <TextBestScore$N$$M$>
+
+++++++++++
 Version 2:
 
 Change (same look as the party mode selection):
