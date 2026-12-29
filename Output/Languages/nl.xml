@@ -119,6 +119,8 @@
   <string name="TR_SCREENSTATISTICS_TITLE">Statistieken</string>
   <string name="TR_SCREENSTATISTICS_HINT">Navigeren = Tegel kiezen • Enter = Details openen • ESC = Terug naar het hoofdmenu</string>
   <string name="TR_SCREENSTATISTICS_DETAILHINT">Links/Rechts = Weergave wisselen • Omhoog/Omlaag = Scrollen • ESC = Terug naar de statistieken</string>
+  <string name="TR_SCREENSTATISTICS_PLAYERSHINT">Links/Rechts = Weergave wisselen • Omhoog/Omlaag = Speler kiezen • Enter = Profiel openen • ESC = Terug naar de statistieken</string>
+  <string name="TR_SCREENSTATISTICS_PROFILEHINT">Links/Rechts = Speler wisselen • ESC = Terug naar de spelerslijst</string>
   <string name="TR_SCREENSTATISTICS_OVERVIEW">Overzicht</string>
   <string name="TR_SCREENSTATISTICS_RECENT">Onlangs gezongen</string>
   <string name="TR_SCREENSTATISTICS_BEST">Ranglijst</string>
@@ -126,13 +128,11 @@
   <string name="TR_SCREENSTATISTICS_SONGS">Liedjes</string>
   <string name="TR_SCREENSTATISTICS_SUNG">gezongen</string>
   <string name="TR_SCREENSTATISTICS_PLAYERCOUNT">Spelers</string>
-  <string name="TR_SCREENSTATISTICS_COVERAGE">Collectie gezongen: {0} %</string>
   <string name="TR_SCREENSTATISTICS_MOSTSUNG">Meest gezongen</string>
   <string name="TR_SCREENSTATISTICS_GENRES">Genres</string>
   <string name="TR_SCREENSTATISTICS_LANGUAGES">Talen</string>
   <string name="TR_SCREENSTATISTICS_NEVERSUNG">Nooit gezongen</string>
   <string name="TR_SCREENSTATISTICS_ALLPLAYERS">Alle spelers</string>
-  <string name="TR_SCREENSTATISTICS_PLAYERSONGS">{0} · {1} liedjes</string>
   <string name="TR_SCREENSTATISTICS_AVERAGE">Ø {0}</string>
   <string name="TR_SCREENSTATISTICS_PLAYERDETAIL">{0} liedjes · beste {1}</string>
   <string name="TR_SCREENSTATISTICS_MOSTSONGS">Meeste liedjes</string>
@@ -143,6 +143,13 @@
   <string name="TR_SCREENSTATISTICS_TODAY">Vandaag</string>
   <string name="TR_SCREENSTATISTICS_YESTERDAY">Gisteren</string>
   <string name="TR_SCREENSTATISTICS_NODATA">Nog geen gegevens</string>
+  <string name="TR_SCREENSTATISTICS_BESTSCORE">Beste score</string>
+  <string name="TR_SCREENSTATISTICS_HIGHSCORES">Highscores</string>
+  <string name="TR_SCREENSTATISTICS_MOSTHIGHSCORES">Meeste highscores</string>
+  <string name="TR_SCREENSTATISTICS_DUETS">Duetten</string>
+  <string name="TR_SCREENSTATISTICS_FAVORITESONG">Favoriete liedje</string>
+  <string name="TR_SCREENSTATISTICS_HISTORY">Laatste resultaten</string>
+  <string name="TR_SCREENSTATISTICS_BESTRESULTS">Beste resultaten</string>
   <string name="TR_SCREENSTATISTICS_COL_SONG">Liedje</string>
   <string name="TR_SCREENSTATISTICS_COL_TIMES">Keer</string>
   <string name="TR_SCREENSTATISTICS_COL_GENRE">Genre</string>
@@ -190,6 +197,7 @@
   <string name="TR_JUKEBOX_SECTION_90">90 seconden</string>
   <string name="TR_SCREENJUKEBOXPLAYER_SKIPINTRO">Intro overslaan</string>
   <string name="TR_SCREENJUKEBOXPLAYER_SING">Nu zingen</string>
+  <string name="TR_SCREENJUKEBOXPLAYER_NEXT">Hierna</string>
   <string name="TR_SCREENJUKEBOXPLAYER_QUEUE">Wachtrij</string>
   <string name="TR_SCREENJUKEBOXPLAYER_SEARCH">Typ om te zoeken</string>
   <string name="TR_SCREENJUKEBOXPLAYER_QUEUEHELP">Enter: Hierna afspelen, nogmaals Enter: Nu afspelen</string>
