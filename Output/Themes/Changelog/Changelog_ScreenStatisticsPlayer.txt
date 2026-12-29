@@ -1,0 +1,6 @@
+ScreenStatisticsPlayer
+
+++++++++++
+Version 1:
+
+New screen: profile of a player (key figures, favorite song, latest and best results)

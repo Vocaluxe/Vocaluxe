@@ -124,6 +124,11 @@ namespace Vocaluxe.Base
             return date.ToString(full ? "dd.MM.yyyy" : "dd.MM.");
         }
 
+        public static CSong FindSong(string artist, string title)
+        {
+            return CSongs.AllSongs.FirstOrDefault(song => song.Artist == artist && song.Title == title);
+        }
+
         public static CTextureRef GetAvatar(string playerName)
         {
             var profile = CProfiles.GetProfiles().FirstOrDefault(pr => pr.PlayerName == playerName && pr.Avatar != null);

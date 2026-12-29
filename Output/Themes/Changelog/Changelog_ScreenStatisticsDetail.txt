@@ -1,6 +1,16 @@
 ScreenStatisticsDetail
 
 ++++++++++
+Version 3:
+
+New:
+<StaticRowSelection>: selected row of the player list
+
+Change:
+<StaticRowStripe$N$> are as high as the rows (evenly spaced), texts and progress bars of the rows are vertically centered, <StaticList> ends with the last row
+<StaticAvatar$N$>, <TextHeader2> and <TextRow$N$Column2> moved to the left: more space for the song titles
+
+++++++++++
 Version 2:
 (2026 Oct 18)
 

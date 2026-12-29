@@ -104,6 +104,11 @@ namespace Vocaluxe.Base
             return _HighscoreDB == null ? new List<SDBStatisticsScore>() : _HighscoreDB.LoadTopScores(difficulty, count);
         }
 
+        public static List<SDBStatisticsScore> LoadPlayerScores(string playerName)
+        {
+            return _HighscoreDB == null ? new List<SDBStatisticsScore>() : _HighscoreDB.LoadPlayerScores(playerName);
+        }
+
         public static List<SDBPlayerStatistics> LoadPlayerStatistics()
         {
             return _HighscoreDB == null ? new List<SDBPlayerStatistics>() : _HighscoreDB.LoadPlayerStatistics();

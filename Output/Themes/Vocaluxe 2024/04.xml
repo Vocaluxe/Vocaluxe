@@ -164,6 +164,12 @@
       <B>0.980</B>
       <A>1.000</A>
     </TextSelColor>
+    <TextAccentColor>
+      <R>0.450</R>
+      <G>0.750</G>
+      <B>1.000</B>
+      <A>1.000</A>
+    </TextAccentColor>
     <TextWarningColor>
       <R>1.000</R>
       <G>0.000</G>
