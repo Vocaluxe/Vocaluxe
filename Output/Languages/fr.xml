@@ -119,6 +119,8 @@
   <string name="TR_SCREENSTATISTICS_TITLE">Statistiques</string>
   <string name="TR_SCREENSTATISTICS_HINT">Navigation = Sélectionner une tuile • Entrée = Ouvrir les détails • Échap = Retour au menu principal</string>
   <string name="TR_SCREENSTATISTICS_DETAILHINT">Gauche/Droite = Changer de vue • Haut/Bas = Défiler • Échap = Retour aux statistiques</string>
+  <string name="TR_SCREENSTATISTICS_PLAYERSHINT">Gauche/Droite = Changer de vue • Haut/Bas = Sélectionner un joueur • Entrée = Ouvrir le profil • Échap = Retour aux statistiques</string>
+  <string name="TR_SCREENSTATISTICS_PROFILEHINT">Gauche/Droite = Changer de joueur • Échap = Retour à la liste des joueurs</string>
   <string name="TR_SCREENSTATISTICS_OVERVIEW">Vue d’ensemble</string>
   <string name="TR_SCREENSTATISTICS_RECENT">Récemment chantées</string>
   <string name="TR_SCREENSTATISTICS_BEST">Meilleures</string>
@@ -126,13 +128,11 @@
   <string name="TR_SCREENSTATISTICS_SONGS">Chansons</string>
   <string name="TR_SCREENSTATISTICS_SUNG">chantées</string>
   <string name="TR_SCREENSTATISTICS_PLAYERCOUNT">Joueurs</string>
-  <string name="TR_SCREENSTATISTICS_COVERAGE">Collection chantée : {0} %</string>
   <string name="TR_SCREENSTATISTICS_MOSTSUNG">Les plus chantées</string>
   <string name="TR_SCREENSTATISTICS_GENRES">Genres</string>
   <string name="TR_SCREENSTATISTICS_LANGUAGES">Langues</string>
   <string name="TR_SCREENSTATISTICS_NEVERSUNG">Jamais chantées</string>
   <string name="TR_SCREENSTATISTICS_ALLPLAYERS">Tous les joueurs</string>
-  <string name="TR_SCREENSTATISTICS_PLAYERSONGS">{0} · {1} chansons</string>
   <string name="TR_SCREENSTATISTICS_AVERAGE">Ø {0}</string>
   <string name="TR_SCREENSTATISTICS_PLAYERDETAIL">{0} chansons · meilleur {1}</string>
   <string name="TR_SCREENSTATISTICS_MOSTSONGS">Plus de chansons</string>
@@ -143,6 +143,13 @@
   <string name="TR_SCREENSTATISTICS_TODAY">Aujourd’hui</string>
   <string name="TR_SCREENSTATISTICS_YESTERDAY">Hier</string>
   <string name="TR_SCREENSTATISTICS_NODATA">Aucune donnée pour le moment</string>
+  <string name="TR_SCREENSTATISTICS_BESTSCORE">Meilleur score</string>
+  <string name="TR_SCREENSTATISTICS_HIGHSCORES">Records</string>
+  <string name="TR_SCREENSTATISTICS_MOSTHIGHSCORES">Le plus de records</string>
+  <string name="TR_SCREENSTATISTICS_DUETS">Duos</string>
+  <string name="TR_SCREENSTATISTICS_FAVORITESONG">Chanson préférée</string>
+  <string name="TR_SCREENSTATISTICS_HISTORY">Derniers résultats</string>
+  <string name="TR_SCREENSTATISTICS_BESTRESULTS">Meilleurs résultats</string>
   <string name="TR_SCREENSTATISTICS_COL_SONG">Chanson</string>
   <string name="TR_SCREENSTATISTICS_COL_TIMES">Fois</string>
   <string name="TR_SCREENSTATISTICS_COL_GENRE">Genre</string>
@@ -190,6 +197,7 @@
   <string name="TR_JUKEBOX_SECTION_90">90 secondes</string>
   <string name="TR_SCREENJUKEBOXPLAYER_SKIPINTRO">Passer l’intro</string>
   <string name="TR_SCREENJUKEBOXPLAYER_SING">Chanter maintenant</string>
+  <string name="TR_SCREENJUKEBOXPLAYER_NEXT">À suivre</string>
   <string name="TR_SCREENJUKEBOXPLAYER_QUEUE">File d’attente</string>
   <string name="TR_SCREENJUKEBOXPLAYER_SEARCH">Tapez pour rechercher</string>
   <string name="TR_SCREENJUKEBOXPLAYER_QUEUEHELP">Entrée : Lire le suivant, Entrée à nouveau : Lire maintenant</string>
